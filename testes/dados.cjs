@@ -17,6 +17,7 @@ assert.equal(new Set(cities.map(c=>c.cidade)).size,28);
 const keys = new Map();
 const types = ['capitulos','priorados','castelos','clubes'];
 const statuses = ['Regular','Inativo','Em Observação'];
+const chapterIds = new Set(cities.flatMap(c=>c.capitulos.map(u=>u.numero)));
 const regional = Array.from({length:6},()=>types.map(()=>0));
 const byStatus = types.map(()=>statuses.map(()=>0));
 for (const c of cities) {
@@ -29,8 +30,13 @@ for (const c of cities) {
   for(const [i,type] of types.entries()) {
     regional[c.regiao-1][i]+=c[type].length;
     for(const unit of c[type]){
-      assert.deepEqual(Object.keys(unit).sort(),['nome','numero','status']);
       const key=type+unit.numero;
+      const fields=['nome','numero','status'];
+      if(type==='castelos'||type==='clubes'){
+        fields.unshift('capitulo');
+        assert(Number.isInteger(unit.capitulo) && chapterIds.has(unit.capitulo),key+' sem capítulo válido');
+      }
+      assert.deepEqual(Object.keys(unit).sort(),fields);
       assert(unit.nome && Number.isInteger(unit.numero) && !keys.has(key),key);
       assert(statuses.includes(unit.status),key);
       byStatus[i][statuses.indexOf(unit.status)]++;
@@ -39,6 +45,9 @@ for (const c of cities) {
   }
 }
 assert.equal(keys.size,68);
+const belem=cities.find(c=>c.cidade==='Belém');
+assert.equal(belem.castelos.find(u=>u.numero===62).capitulo,85);
+assert.equal(belem.clubes.find(u=>u.numero===382).capitulo,142);
 const groups=cities.map(c=>types.flatMap(type=>c[type]));
 assert.equal(groups.filter(g=>g.some(u=>u.status==='Inativo')).length,13);
 assert.equal(groups.filter(g=>g.length && g.every(u=>u.status==='Inativo')).length,8);

@@ -122,6 +122,9 @@ input::placeholder{color:var(--muted)}
 .unit{gap:7px;font-size:13px;font-weight:750;color:var(--muted)}
 .unit svg{width:17px;height:17px}
 .card>.unit:first-child{color:var(--gold)}
+.chapter-link{display:flex;align-items:flex-start;gap:6px;color:var(--muted);font-size:12px;font-weight:650;line-height:1.45}
+.chapter-link svg{width:15px;height:15px;margin-top:1px}
+#ficha .chapter-link{margin-top:5px}
 .card-bottom{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:18px;padding:4px 9px;font:800 11px/1.4 Manrope,Arial,sans-serif;flex:none}
 .badge:before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}

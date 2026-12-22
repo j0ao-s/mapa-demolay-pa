@@ -16,6 +16,9 @@ const byType = {
 };
 const statusClass = {'Regular':'regular', 'Inativo':'inativo'};
 const badge = status => `<span class="badge ${statusClass[status]}">${status}</span>`;
+const chapterLine = u => u.chapter
+  ? `<span class="chapter-link">${icon('temple')}<span>Capítulo ${u.chapter.nome} nº ${u.chapter.numero}</span></span>`
+  : '';
 const dialog = $('detalhe');
 let cities, units, map, state, markers, filtered, active, regions;
 let region = 0;
@@ -248,7 +251,7 @@ function showCity(c, selectedKey) {
   for(const [type,{title,symbol}] of Object.entries(byType)) {
     const group=items.filter(u=>u.type===type);
     if(group.length)html+=`<h3 class="unit">${icon(symbol)}${title}${group.length>1?'s':''}</h3>`+
-      group.map(u=>`<p class="${u.id===selectedKey?'highlight':''}"><span>${u.nome} <b>nº ${u.numero}</b></span>${badge(u.status)}</p>`).join('');
+      group.map(u=>`<p class="${u.id===selectedKey?'highlight':''}"><span>${u.nome} <b>nº ${u.numero}</b>${chapterLine(u)}</span>${badge(u.status)}</p>`).join('');
   }
   $('ficha').innerHTML=html+'</div>';
   document.querySelector(`[data-id="${c.ibge}"]`)?.classList.add('selected');
@@ -277,7 +280,7 @@ function list() {
     return `<section><h3 class="group-title"><i class="dot" style="--color:${colors[r]}"></i>${r}ª Região</h3>
       <div class="cards">${group.map(u=>`<button class="card" data-city="${u.city.ibge}" data-unit="${u.id}">
       <span class="unit">${icon(byType[u.type].symbol)}${byType[u.type].title} nº ${u.numero}</span>
-      ${icon('right')}<strong>${u.nome}</strong>
+      ${icon('right')}<strong>${u.nome}</strong>${chapterLine(u)}
       <span class="card-bottom"><span class="unit">${icon('pin')}${u.city.cidade}</span>${badge(u.status)}</span>
       </button>`).join('')}</div></section>`;
   }).join('')||'<p>Nenhuma unidade encontrada. Tente outro nome ou limpe os filtros.</p>';
@@ -321,17 +324,25 @@ function reset(){
 
 async function start(){
   const [data,geo,context]=await Promise.all(['unidades','para','contexto'].map(async name=>{
-    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=3':''));
+    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=5':''));
     if(!response.ok)throw new Error(response.statusText);
     return response.json();
   }));
   cities=data;
   regions=[...new Set(cities.map(c=>c.regiao))].sort();
-  units=cities.flatMap(city=>Object.keys(byType).flatMap(type=>city[type].map(u=>({
-    ...u,city,type,id:type+u.numero,
-    status:u.status==='Em Observação' ? 'Regular' : u.status,
-    key:plain(`${u.nome} ${u.numero} ${city.cidade}`)
-  }))));
+  const chapters=new Map(cities.flatMap(c=>c.capitulos.map(chapter=>[chapter.numero,chapter])));
+  units=cities.flatMap(city=>Object.keys(byType).flatMap(type=>city[type].map(u=>{
+    const chapter=chapters.get(u.capitulo);
+    if((type==='clubes'||type==='castelos') && !chapter){
+      throw new Error(`Capítulo ausente ou inválido em ${type} nº ${u.numero}`);
+    }
+    const parent=chapter ? `Capítulo ${chapter.nome} ${chapter.numero}` : '';
+    return {
+      ...u,city,type,chapter,id:type+u.numero,
+      status:u.status==='Em Observação' ? 'Regular' : u.status,
+      key:plain(`${u.nome} ${u.numero} ${city.cidade} ${parent}`)
+    };
+  })));
   counters([regions.length,...Object.keys(byType).map(type=>units.filter(u=>u.type===type).length),cities.length]);
   $('regioes').innerHTML=[0,...regions].map(r=>`<button class="region" data-region="${r}">
     ${r?`<i class="dot" style="--color:${colors[r]}"></i>${r}ª Região`:icon('layers')+'Todas as regiões'}

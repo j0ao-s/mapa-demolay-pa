@@ -14,9 +14,9 @@ Para testar localmente, execute `python3 -m http.server 3000` na raiz do projeto
 
 ## Atualização
 
-Edite [dados/unidades.json](dados/unidades.json). Cada cidade tem código IBGE, nome, número da região, coordenadas em latitude e longitude e listas de capítulos, priorados, castelos e clubes. Cada organização tem nome, número e status. A combinação do tipo com o número identifica a organização. Os filtros e contadores usam essas listas. Ajuste também os totais de referência nos testes, no HTML e na imagem de compartilhamento quando o cadastro mudar.
+Edite [dados/unidades.json](dados/unidades.json). Cada cidade tem código IBGE, nome, número da região, coordenadas em latitude e longitude e listas de capítulos, priorados, castelos e clubes. Cada organização tem nome, número e status. A combinação do tipo com o número identifica a organização. Todo clube e castelo precisa do campo numérico `capitulo`, que aponta para o número de um capítulo cadastrado. O nome do capítulo é obtido dessa referência. Os filtros e contadores usam essas listas. Ajuste também os totais de referência nos testes, no HTML e na imagem de compartilhamento quando o cadastro mudar.
 
-Os filtros de organização, status e região atuam juntos no mapa e no diretório. A busca por nome, número ou município restringe a lista do diretório. Os totais do cabeçalho representam a base completa.
+Os filtros de organização, status e região atuam juntos no mapa e no diretório. A busca por nome, número ou município restringe a lista do diretório. O nome e o número do capítulo também encontram seus clubes e castelos. Os totais do cabeçalho representam a base completa.
 
 Os status seguem a coluna ATIVO e as correções do organizador, com 47 registros “Regular”, 19 “Inativo” e 2 “Em Observação”. O site agrupa “Em Observação” em “Regular” nos filtros, nas contagens e nos detalhes. Assim, exibe 49 organizações regulares e 19 inativas. A região é a do município. Guarde as planilhas de origem fora do repositório público.
 

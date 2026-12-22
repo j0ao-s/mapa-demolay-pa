@@ -79,44 +79,52 @@
       {
         "numero": 6,
         "nome": "Lucival de Barros Barbalho",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 422
       },
       {
         "numero": 62,
         "nome": "Guardiões da Harmonia",
-        "status": "Inativo"
+        "status": "Inativo",
+        "capitulo": 85
       },
       {
         "numero": 111,
         "nome": "Antônio Pereira Mendes",
-        "status": "Inativo"
+        "status": "Inativo",
+        "capitulo": 85
       },
       {
         "numero": 346,
         "nome": "Dom Quixote",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 142
       }
     ],
     "clubes": [
       {
         "numero": 4,
         "nome": "Harmonia e Fraternidade",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 85
       },
       {
         "numero": 10,
         "nome": "Capítulo Fênix",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 422
       },
       {
         "numero": 382,
         "nome": "Eneida de Moraes",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 142
       },
       {
         "numero": 507,
         "nome": "Lauro Sodré do Grão Pará",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 1012
       }
     ]
   },
@@ -160,7 +168,8 @@
       {
         "numero": 437,
         "nome": "Ágape de Virtudes",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 913
       }
     ]
   },
@@ -209,14 +218,16 @@
       {
         "numero": 350,
         "nome": "Tio Bené",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 220
       }
     ],
     "clubes": [
       {
         "numero": 3,
         "nome": "Oriente de Virtudes",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 220
       }
     ]
   },
@@ -378,7 +389,8 @@
       {
         "numero": 137,
         "nome": "Príncipes do Tapajós",
-        "status": "Inativo"
+        "status": "Inativo",
+        "capitulo": 739
       }
     ],
     "clubes": []
@@ -460,14 +472,16 @@
       {
         "numero": 466,
         "nome": "Guardiões do Xingu",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 910
       }
     ],
     "clubes": [
       {
         "numero": 8,
         "nome": "Silvino Palma",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 910
       }
     ]
   },
@@ -542,7 +556,8 @@
       {
         "numero": 303,
         "nome": "Ágape II",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 158
       }
     ]
   },
@@ -567,7 +582,8 @@
       {
         "numero": 469,
         "nome": "Aurora Real",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 1199
       }
     ]
   },
@@ -597,7 +613,8 @@
       {
         "numero": 124,
         "nome": "Pablo Emanuel",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 61
       }
     ],
     "clubes": []
@@ -642,7 +659,8 @@
       {
         "numero": 346,
         "nome": "Socorro Yumi",
-        "status": "Inativo"
+        "status": "Inativo",
+        "capitulo": 285
       }
     ]
   },
@@ -673,7 +691,8 @@
       {
         "numero": 472,
         "nome": "Aleksandro Santos Lima",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 1204
       }
     ]
   },
@@ -703,14 +722,16 @@
       {
         "numero": 347,
         "nome": "Hugo de Payens",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 576
       }
     ],
     "clubes": [
       {
         "numero": 568,
         "nome": "Samuel Cardoso Câmara",
-        "status": "Regular"
+        "status": "Regular",
+        "capitulo": 576
       }
     ]
   },

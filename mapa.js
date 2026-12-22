@@ -8,10 +8,17 @@ const theme = document.documentElement;
 const colors = ['', '#2876d1', '#d74546', '#14875d', '#dc691b', '#8954cb', '#c38a0a'];
 const fills = ['', '#579dff', '#ff6766', '#4bc596', '#ff9b51', '#ac7bef', '#f8c743'];
 const plain = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const byType = {capitulos: 'Capítulo', priorados: 'Priorado'};
+const byType = {
+  capitulos: {title:'Capítulo',symbol:'temple'},
+  priorados: {title:'Priorado',symbol:'shield'},
+  castelos: {title:'Castelo',symbol:'castle'},
+  clubes: {title:'Clube',symbol:'club'}
+};
+const statusClass = {'Regular':'regular', 'Inativo':'inativo', 'Em Observação':'observacao'};
+const badge = status => `<span class="badge ${statusClass[status]}">${status}</span>`;
 const dialog = $('detalhe');
 let cities, units, map, state, markers, filtered, active, regions;
-let category = 'todas', region = 0;
+let region = 0;
 const areas = new Map();
 const yieldFrame = () => new Promise(resolve => requestAnimationFrame(()=>setTimeout(resolve,0)));
 const measure = document.createElement('canvas').getContext('2d');
@@ -129,14 +136,22 @@ function fullscreen(on) {
   if (on) map.scrollWheelZoom.enable();
   else map.scrollWheelZoom.disable();
 }
-const visible = c => filtered.some(u=>u.city===c);
+const resultsByCity = new Map();
+const visible = c => resultsByCity.has(c);
+const inactive = c => visible(c) && resultsByCity.get(c).every(u=>u.status==='Inativo');
 function paint(c) {
-  const show = visible(c);
+  const show = visible(c), gray = inactive(c);
   const el=areas.get(c.ibge).getElement();
-  if(el) el.style.pointerEvents=show?'auto':'none';
+  if(el){
+    el.style.pointerEvents=show?'auto':'none';
+    el.classList.toggle('inactive-area',gray);
+    el.style.setProperty('--color',colors[c.regiao]);
+  }
   areas.get(c.ibge).setStyle({
-    color:show ? colors[c.regiao]:'var(--edge)',weight:show?1.35:.75,
-    fillColor:show ? fills[c.regiao]:'var(--pa)',fillOpacity:show?.82:1
+    color:show ? colors[c.regiao] : 'var(--edge)',
+    weight:gray ? 2 : show ? 1.35 : .75,
+    fillColor:gray ? 'var(--inactive-land)' : show ? fills[c.regiao] : 'var(--pa)',
+    fillOpacity:gray ? .94 : show ? .82 : 1
   });
 }
 function fit(animate=true) {
@@ -197,7 +212,9 @@ function placeMarkers() {
       icon:L.divIcon({className:'city',html:`<i aria-hidden="true"></i><span>${c.cidade}</span>`,iconSize:[size,size]})
     }).addTo(markers).on('click',()=>showCity(c));
     const el=marker.getElement();
-    el.setAttribute('aria-label',c.cidade);
+    const gray=inactive(c);
+    el.classList.toggle('inactive',gray);
+    el.setAttribute('aria-label',c.cidade+', '+c.regiao+'ª Região'+(gray?', somente inativas':''));
     el.onkeydown=e=>{if(e.key===' '){e.preventDefault();showCity(c)}};
     el.dataset.id=c.ibge;
     if(active===c)el.classList.add('selected');
@@ -223,19 +240,21 @@ function placeMarkers() {
   $('mais').disabled=map.getZoom()>=map.getMaxZoom();
 }
 
-function showCity(c) {
+function showCity(c, selectedKey) {
   active=c;
-  const items=filtered.filter(u=>u.city===c);
+  const items=resultsByCity.get(c);
   let html=`<div class="unit"><i class="dot" style="--color:${colors[c.regiao]}"></i>${c.regiao}ª Região</div><h2 id="cidade">${c.cidade}</h2>`;
-  for(const [type,title] of Object.entries(byType)) {
+  html+='<div class="city-units">';
+  for(const [type,{title,symbol}] of Object.entries(byType)) {
     const group=items.filter(u=>u.type===type);
-    if(group.length)html+=`<h3 class="unit">${icon(type==='capitulos'?'temple':'shield')}${title}${group.length>1?'s':''}</h3>`+
-      group.map(u=>`<p>${u.nome}<b>nº ${u.numero}</b></p>`).join('');
+    if(group.length)html+=`<h3 class="unit">${icon(symbol)}${title}${group.length>1?'s':''}</h3>`+
+      group.map(u=>`<p class="${u.id===selectedKey?'highlight':''}"><span>${u.nome} <b>nº ${u.numero}</b></span>${badge(u.status)}</p>`).join('');
   }
-  $('ficha').innerHTML=html;
+  $('ficha').innerHTML=html+'</div>';
   document.querySelector(`[data-id="${c.ibge}"]`)?.classList.add('selected');
   dialog.showModal();
   dialog.scrollTop=0;
+  $('ficha').querySelector('.highlight')?.scrollIntoView({block:'nearest',behavior:'instant'});
 }
 $('fechar').onclick=()=>dialog.close();
 dialog.onclose=()=>{
@@ -250,24 +269,26 @@ dialog.onclick=e=>{
 function list() {
   const query=plain($('busca').value.trim());
   const results=filtered.filter(u=>u.key.includes(query));
-  $('limpar').hidden=!query&&!region&&category==='todas';
+  $('limpar').hidden=!query&&!region&&!$('categorias').value&&!$('situacao').value;
   $('resultado').textContent=results.length===1?'1 unidade encontrada':results.length+' unidades encontradas';
   $('lista').innerHTML=regions.map(r=>{
     const group=results.filter(u=>u.city.regiao===r);
     if(!group.length)return '';
     return `<section><h3 class="group-title"><i class="dot" style="--color:${colors[r]}"></i>${r}ª Região</h3>
-      <div class="cards">${group.map(u=>`<button class="card" data-city="${u.city.ibge}">
-      <span class="unit">${icon(u.type==='capitulos'?'temple':'shield')}${byType[u.type]} nº ${u.numero}</span>
-      ${icon('right')}<strong>${u.nome}</strong><span class="unit">${icon('pin')}${u.city.cidade}</span>
+      <div class="cards">${group.map(u=>`<button class="card" data-city="${u.city.ibge}" data-unit="${u.id}">
+      <span class="unit">${icon(byType[u.type].symbol)}${byType[u.type].title} nº ${u.numero}</span>
+      ${icon('right')}<strong>${u.nome}</strong>
+      <span class="card-bottom"><span class="unit">${icon('pin')}${u.city.cidade}</span>${badge(u.status)}</span>
       </button>`).join('')}</div></section>`;
   }).join('')||'<p>Nenhuma unidade encontrada. Tente outro nome ou limpe os filtros.</p>';
   reveal.disconnect();
   for(const el of $('lista').children)reveal.observe(el);
 }
 function filter(animate=true) {
-  const pool=units.filter(u=>category==='todas'||u.type===category);
+  const category=$('categorias').value;
+  const status=$('situacao').value;
+  const pool=units.filter(u=>(!category||u.type===category) && (!status||u.status===status));
   filtered=pool.filter(u=>!region||u.city.regiao===region);
-  for (const btn of $('categorias').children)btn.setAttribute('aria-pressed',btn.dataset.type===category);
   for (const btn of $('regioes').children) {
     const r=Number(btn.dataset.region);
     const total=r?pool.filter(u=>u.city.regiao===r).length:pool.length;
@@ -275,14 +296,24 @@ function filter(animate=true) {
     btn.querySelector('.qty').textContent=total;
   }
   $('nota').hidden=!!filtered.length;
-  $('nota').textContent='Sem '+(category==='priorados'?'priorados':'capítulos')+' nesta região.';
-  for(const c of cities) paint(c);
+  $('nota').textContent=filtered.length ? '' : 'Nenhuma organização com estes filtros.';
+  resultsByCity.clear();
+  for(const unit of filtered){
+    if(!visible(unit.city))resultsByCity.set(unit.city,[]);
+    resultsByCity.get(unit.city).push(unit);
+  }
+  for(const c of cities) {
+    paint(c);
+    if(inactive(c)) areas.get(c.ibge).bringToFront();
+  }
   if(animate)fit();
   else scheduleMarkers();
   list();
 }
 function reset(){
-  category='todas'; region=0;
+  $('categorias').value='';
+  $('situacao').value='';
+  region=0;
   $('busca').value='';
   $('regioes').scrollLeft=0;
   filter();
@@ -290,16 +321,16 @@ function reset(){
 
 async function start(){
   const [data,geo,context]=await Promise.all(['unidades','para','contexto'].map(async name=>{
-    const response=await fetch('dados/'+name+'.json');
+    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=2':''));
     if(!response.ok)throw new Error(response.statusText);
     return response.json();
   }));
   cities=data;
   regions=[...new Set(cities.map(c=>c.regiao))].sort();
   units=cities.flatMap(city=>Object.keys(byType).flatMap(type=>city[type].map(u=>({
-    ...u,city,type,key:plain(`${u.nome} ${u.numero} ${city.cidade}`)
+    ...u,city,type,id:type+u.numero,key:plain(`${u.nome} ${u.numero} ${city.cidade}`)
   }))));
-  counters([regions.length,units.filter(u=>u.type==='capitulos').length,units.filter(u=>u.type==='priorados').length,cities.length]);
+  counters([regions.length,...Object.keys(byType).map(type=>units.filter(u=>u.type===type).length),cities.length]);
   $('regioes').innerHTML=[0,...regions].map(r=>`<button class="region" data-region="${r}">
     ${r?`<i class="dot" style="--color:${colors[r]}"></i>${r}ª Região`:icon('layers')+'Todas as regiões'}
     <span class="qty"></span>${icon('right')}</button>`).join('');
@@ -315,11 +346,8 @@ async function start(){
   map.on('zoomend',touchMode);
   $('tela').addEventListener('click',touchMode);
   touchMode();
-  $('categorias').onclick=e=>{
-    const b=e.target.closest('button');if(!b)return;
-    category=b.dataset.type;
-    filter();
-  };
+  $('categorias').onchange=()=>filter();
+  $('situacao').onchange=()=>filter();
   $('regioes').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     region=+b.dataset.region;
@@ -330,7 +358,7 @@ async function start(){
   $('limpar').onclick=reset;
   $('lista').onclick=e=>{
     const card=e.target.closest('button');
-    if(card)showCity(cities.find(c=>c.ibge===+card.dataset.city));
+    if(card)showCity(cities.find(c=>c.ibge===+card.dataset.city),card.dataset.unit);
   };
 }
 start().catch(error=>{console.error(error);$('erro').hidden=false});

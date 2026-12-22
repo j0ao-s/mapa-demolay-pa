@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Regiões Administrativas | DeMolay Pará</title>
-<meta name="description" content="Explore o mapa das seis regiões administrativas do DeMolay Pará. Encontre capítulos e priorados por cidade, nome ou número.">
+<meta name="description" content="Explore o mapa das seis regiões administrativas do DeMolay Pará. Encontre capítulos, priorados, castelos e clubes por cidade, nome, número ou status.">
 <meta name="theme-color" content="#0a213e">
 <meta property="og:title" content="DeMolay Pará • Regiões Administrativas">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:description" content="Conheça os 23 capítulos e 7 priorados em 19 municípios do Pará.">
+<meta property="og:description" content="Explore 68 organizações em 28 municípios do Pará. Consulte capítulos, priorados, castelos e clubes por região e status.">
 <meta property="og:url" content="https://j0ao-s.github.io/mapa-demolay-pa/">
-<meta property="og:image" content="https://j0ao-s.github.io/mapa-demolay-pa/assets/compartilhar.jpg">
+<meta property="og:image" content="https://j0ao-s.github.io/mapa-demolay-pa/assets/compartilhar.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="data:,">
@@ -21,9 +21,9 @@
 <link rel="preload" href="dados/para.json" as="fetch" crossorigin>
 <link rel="preload" href="dados/contexto.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 <script defer src="lib/leaflet.js"></script>
-<script defer src="mapa.js"></script>
+<script defer src="mapa.js?v=2"></script>
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,6 +35,8 @@
 <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="temple" viewBox="0 0 24 24"><path d="M2 8h20L12 2ZM3 19h18M2 22h20M5 11v5m4.7-5v5m4.6-5v5M19 11v5"/></symbol>
 <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2Q8 5 3.5 5v6Q4 18 12 22q8-4 8.5-11V5Q16 5 12 2ZM12 7v10m-4-6h8"/></symbol>
+<symbol id="castle" viewBox="0 0 24 24"><path d="M3 3v5l2 2v11h5v-5a2 2 0 0 1 4 0v5h5V10l2-2V3h-4v3h-3V3h-4v3H7V3Zm2 7h14"/></symbol>
+<symbol id="club" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
@@ -63,10 +65,12 @@
 <div class="eyebrow">DeMolay Pará</div>
 <h1 id="titulo">Regiões Administrativas</h1>
 <div class="stats">
-<div><svg><use href="#layers"/></svg><strong>6</strong>Regiões</div>
-<div><svg><use href="#temple"/></svg><strong>23</strong>Capítulos</div>
-<div><svg><use href="#shield"/></svg><strong>7</strong>Priorados</div>
-<div><svg><use href="#pin"/></svg><strong>19</strong>Municípios</div>
+<div><svg><use href="#layers"/></svg><strong>6</strong><span>Regiões</span></div>
+<div><svg><use href="#temple"/></svg><strong>35</strong><span>Capítulos</span></div>
+<div><svg><use href="#shield"/></svg><strong>12</strong><span>Priorados</span></div>
+<div><svg><use href="#castle"/></svg><strong>9</strong><span>Castelos</span></div>
+<div><svg><use href="#club"/></svg><strong>12</strong><span>Clubes</span></div>
+<div><svg><use href="#pin"/></svg><strong>28</strong><span>Municípios</span></div>
 </div>
 </div>
 </div>
@@ -91,12 +95,27 @@
 <div id="ficha"></div>
 </dialog>
 </div>
-<aside aria-labelledby="explorar">
+<aside aria-label="Filtros do mapa e do diretório">
 <div class="sidehead"><h2 id="explorar">Explorar regiões</h2><svg><use href="#filter"/></svg></div>
-<div id="categorias" role="group" aria-label="Tipo de unidade">
-<button aria-pressed="true" data-type="todas">Todas</button><button aria-pressed="false" data-type="capitulos">Capítulos</button><button aria-pressed="false" data-type="priorados">Priorados</button>
+<div class="filters">
+<label>Organização
+<select id="categorias">
+<option value="">Todas</option>
+<option value="capitulos">Capítulos</option>
+<option value="priorados">Priorados</option>
+<option value="castelos">Castelos</option>
+<option value="clubes">Clubes</option>
+</select></label>
+<label>Status
+<select id="situacao">
+<option value="">Todos</option>
+<option>Regular</option>
+<option>Em Observação</option>
+<option>Inativo</option>
+</select></label>
 </div>
 <div id="regioes" role="group" aria-label="Filtrar por região"></div>
+<p id="legenda-inativos">Cinza indica apenas unidades inativas. A borda mostra a região.</p>
 </aside>
 </section>
 <section id="diretorio" aria-labelledby="dir">

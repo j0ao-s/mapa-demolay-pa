@@ -1,8 +1,8 @@
 # DeMolay Pará
 
-Mapa interativo e diretório das seis regiões administrativas do DeMolay Pará. Reúne 23 capítulos e 7 priorados em 19 municípios.
+Mapa interativo e diretório das seis regiões administrativas do DeMolay Pará. Reúne 35 capítulos, 12 priorados, 9 castelos e 12 clubes em 28 municípios.
 
-As cores indicam os municípios com unidades cadastradas. Os municípios neutros não têm unidades no recorte selecionado. Os contornos são municipais e não delimitam a jurisdição completa de cada região. Os marcadores representam sedes municipais, sem endereços de reunião. Selecione um ponto colorido para consultar as unidades da cidade.
+O município e o marcador ficam cinza com a borda na cor da região quando todas as unidades visíveis na cidade estão inativas. Uma unidade regular ou em observação mantém a cor regional. Os municípios sem resultados ficam sem marcador. Os contornos são municipais e não delimitam a jurisdição completa de cada região. Os marcadores representam sedes municipais, sem endereços de reunião. Selecione um ponto colorido para consultar as unidades da cidade.
 
 ## Publicação
 
@@ -14,9 +14,11 @@ Para testar localmente, execute `python3 -m http.server 3000` na raiz do projeto
 
 ## Atualização
 
-Edite [dados/unidades.json](dados/unidades.json). Cada cidade tem código IBGE, nome, número da região, coordenadas em latitude e longitude e listas de capítulos e priorados. Os filtros e contadores usam essas listas. Ajuste também os totais de referência nos testes, no HTML e na imagem de compartilhamento quando o cadastro mudar.
+Edite [dados/unidades.json](dados/unidades.json). Cada cidade tem código IBGE, nome, número da região, coordenadas em latitude e longitude e listas de capítulos, priorados, castelos e clubes. Cada organização tem nome, número e status. A combinação do tipo com o número identifica a organização. Os filtros e contadores usam essas listas. Ajuste também os totais de referência nos testes, no HTML e na imagem de compartilhamento quando o cadastro mudar.
 
-A primeira edição inclui as correções de Cametá na 1ª Região, Novo Progresso na 3ª e o priorado de Dom Eliseu na 6ª.
+Os filtros de organização, status e região atuam juntos no mapa e no diretório. A busca por nome, número ou município restringe a lista do diretório. Os totais do cabeçalho representam a base completa.
+
+Os status são os valores da coluna ATIVO das planilhas de origem, com 48 registros “Regular”, 18 “Inativo” e 2 “Em Observação”. A região é a do município. Guarde as planilhas de origem fora do repositório público.
 
 ## Fontes e créditos
 

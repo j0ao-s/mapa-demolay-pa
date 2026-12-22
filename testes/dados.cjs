@@ -11,25 +11,42 @@ function inside([y,x], ring) {
   return result;
 }
 assert.equal(polygons.size,144);
-assert.equal(cities.length,19);
-assert.equal(new Set(cities.map(c=>c.ibge)).size,19);
+assert.equal(cities.length,28);
+assert.equal(new Set(cities.map(c=>c.ibge)).size,28);
+assert.equal(new Set(cities.map(c=>c.cidade)).size,28);
 const keys = new Map();
-const totals = Array.from({length:6},()=>[0,0]);
+const types = ['capitulos','priorados','castelos','clubes'];
+const statuses = ['Regular','Inativo','Em Observação'];
+const regional = Array.from({length:6},()=>types.map(()=>0));
+const byStatus = types.map(()=>statuses.map(()=>0));
 for (const c of cities) {
+  assert.deepEqual(Object.keys(c).sort(),['ibge','cidade','regiao','local',...types].sort());
+  assert(c.cidade && Number.isInteger(c.regiao) && c.regiao>=1 && c.regiao<=6);
+  assert(c.local.length===2 && c.local.every(Number.isFinite));
   const geom=polygons.get(c.ibge);
   const shapes=geom.type==='Polygon'?[geom.coordinates]:geom.coordinates;
   assert(shapes.some(([outer,...holes])=>inside(c.local,outer)&&!holes.some(hole=>inside(c.local,hole))),c.cidade);
-  for(const [i,type] of ['capitulos','priorados'].entries()) {
-    totals[c.regiao-1][i]+=c[type].length;
+  for(const [i,type] of types.entries()) {
+    regional[c.regiao-1][i]+=c[type].length;
     for(const unit of c[type]){
+      assert.deepEqual(Object.keys(unit).sort(),['nome','numero','status']);
       const key=type+unit.numero;
       assert(unit.nome && Number.isInteger(unit.numero) && !keys.has(key),key);
-      keys.set(key,c.regiao);
+      assert(statuses.includes(unit.status),key);
+      byStatus[i][statuses.indexOf(unit.status)]++;
+      keys.set(key,[c.cidade,c.regiao]);
     }
   }
 }
-assert.deepEqual(totals,[[6,1],[4,2],[5,0],[3,0],[3,2],[2,2]]);
-assert.equal(keys.get('capitulos1255'),1);
-assert.equal(keys.get('capitulos1232'),3);
-assert.equal(keys.get('priorados278'),6);
-console.log('OK · 144 municípios · 19 sedes · 6 regiões · 23 capítulos · 7 priorados');
+assert.equal(keys.size,68);
+const groups=cities.map(c=>types.flatMap(type=>c[type]));
+assert.equal(groups.filter(g=>g.some(u=>u.status==='Inativo')).length,13);
+assert.equal(groups.filter(g=>g.length && g.every(u=>u.status==='Inativo')).length,7);
+assert.deepEqual(regional,[[10,1,4,4],[6,3,1,2],[5,2,1,0],[5,1,1,1],[5,2,1,3],[4,3,1,2]]);
+assert.deepEqual(byStatus,[[23,10,2],[7,5,0],[6,3,0],[12,0,0]]);
+for(const [id,cidade,region] of [
+  ['capitulos1255','Cametá',1],['capitulos1232','Novo Progresso',3],['priorados278','Dom Eliseu',6],
+  ['castelos6','Belém',1],['clubes346','Santa Izabel do Pará',5],['priorados122','Rondon do Pará',6],
+  ['priorados173','Tucuruí',2],['clubes8','São Félix do Xingu',4]
+]) assert.deepEqual(keys.get(id),[cidade,region],id);
+console.log('OK · 144 municípios · 28 sedes · 6 regiões · 68 organizações · 48 regulares · 18 inativas · 2 em observação');

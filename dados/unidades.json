@@ -1,0 +1,357 @@
+[
+  {
+    "ibge":1501402,
+    "cidade":"Belém",
+    "regiao":1,
+    "local":[
+      -1.4554,
+      -48.4898
+    ],
+    "capitulos":[
+      {
+        "numero":85,
+        "nome":"Harmonia e Fraternidade"
+      },
+      {
+        "numero":142,
+        "nome":"Jamil José Dahas"
+      },
+      {
+        "numero":422,
+        "nome":"Fênix"
+      },
+      {
+        "numero":829,
+        "nome":"Padre Eutíquio"
+      },
+      {
+        "numero":1012,
+        "nome":"Lauro Sodré do Grão-pará"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":30,
+        "nome":"Nobres Cavaleiros Paramahansas"
+      }
+    ]
+  },
+  {
+    "ibge":1502103,
+    "cidade":"Cametá",
+    "regiao":1,
+    "local":[
+      -2.24295,
+      -49.4979
+    ],
+    "capitulos":[
+      {
+        "numero":1255,
+        "nome":"Raimundo Pontes Medeiros"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1504208,
+    "cidade":"Marabá",
+    "regiao":2,
+    "local":[
+      -5.38075,
+      -49.1327
+    ],
+    "capitulos":[
+      {
+        "numero":220,
+        "nome":"Pedro Marinho de Oliveira"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":169,
+        "nome":"Lourival Augusto Macias"
+      }
+    ]
+  },
+  {
+    "ibge":1505536,
+    "cidade":"Parauapebas",
+    "regiao":2,
+    "local":[
+      -6.06781,
+      -49.9037
+    ],
+    "capitulos":[
+      {
+        "numero":779,
+        "nome":"Lealdade e Justiça"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":212,
+        "nome":"Willians Farnesi"
+      }
+    ]
+  },
+  {
+    "ibge":1502954,
+    "cidade":"Eldorado do Carajás",
+    "regiao":2,
+    "local":[
+      -6.10389,
+      -49.3553
+    ],
+    "capitulos":[
+      {
+        "numero":893,
+        "nome":"Antonio José Barreto"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1502152,
+    "cidade":"Canaã dos Carajás",
+    "regiao":2,
+    "local":[
+      -6.49659,
+      -49.8776
+    ],
+    "capitulos":[
+      {
+        "numero":913,
+        "nome":"Estrela de Canaã"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1500602,
+    "cidade":"Altamira",
+    "regiao":3,
+    "local":[
+      -3.20407,
+      -52.21
+    ],
+    "capitulos":[
+      {
+        "numero":519,
+        "nome":"Estrela da Amazônia"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1503606,
+    "cidade":"Itaituba",
+    "regiao":3,
+    "local":[
+      -4.2667,
+      -55.9926
+    ],
+    "capitulos":[
+      {
+        "numero":729,
+        "nome":"Isaías de Freitas Mouser"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1506807,
+    "cidade":"Santarém",
+    "regiao":3,
+    "local":[
+      -2.43849,
+      -54.6996
+    ],
+    "capitulos":[
+      {
+        "numero":739,
+        "nome":"Guardiões do Tapajós"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1508159,
+    "cidade":"Uruará",
+    "regiao":3,
+    "local":[
+      -3.71519,
+      -53.7396
+    ],
+    "capitulos":[
+      {
+        "numero":780,
+        "nome":"Alcides Alves Nascimento"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1505031,
+    "cidade":"Novo Progresso",
+    "regiao":3,
+    "local":[
+      -7.14347,
+      -55.3786
+    ],
+    "capitulos":[
+      {
+        "numero":1232,
+        "nome":"Leonardo Cirino"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1508084,
+    "cidade":"Tucumã",
+    "regiao":4,
+    "local":[
+      -6.74687,
+      -51.1626
+    ],
+    "capitulos":[
+      {
+        "numero":1174,
+        "nome":"Cavaleiros Templários Estrela de Tucumã"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1507300,
+    "cidade":"São Félix do Xingu",
+    "regiao":4,
+    "local":[
+      -6.64254,
+      -51.9904
+    ],
+    "capitulos":[
+      {
+        "numero":910,
+        "nome":"Silvino Palma"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1508407,
+    "cidade":"Xinguara",
+    "regiao":4,
+    "local":[
+      -7.0983,
+      -49.9437
+    ],
+    "capitulos":[
+      {
+        "numero":930,
+        "nome":"União e Fraternidade Xinguarense"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1502400,
+    "cidade":"Castanhal",
+    "regiao":5,
+    "local":[
+      -1.29797,
+      -47.9167
+    ],
+    "capitulos":[
+      {
+        "numero":61,
+        "nome":"Castanhal"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":21,
+        "nome":"Escudeiros do Pará"
+      }
+    ]
+  },
+  {
+    "ibge":1502202,
+    "cidade":"Capanema",
+    "regiao":5,
+    "local":[
+      -1.20529,
+      -47.1778
+    ],
+    "capitulos":[
+      {
+        "numero":158,
+        "nome":"Capanema"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":129,
+        "nome":"Guardiões do Templo de Salomão"
+      }
+    ]
+  },
+  {
+    "ibge":1502301,
+    "cidade":"Capitão Poço",
+    "regiao":5,
+    "local":[
+      -1.74785,
+      -47.0629
+    ],
+    "capitulos":[
+      {
+        "numero":1199,
+        "nome":"Aurora Real"
+      }
+    ],
+    "priorados":[]
+  },
+  {
+    "ibge":1505502,
+    "cidade":"Paragominas",
+    "regiao":6,
+    "local":[
+      -3.00212,
+      -47.3527
+    ],
+    "capitulos":[
+      {
+        "numero":576,
+        "nome":"Samuel Cardoso Câmara"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":261,
+        "nome":"Cavaleiros de São Cristóvão"
+      }
+    ]
+  },
+  {
+    "ibge":1502939,
+    "cidade":"Dom Eliseu",
+    "regiao":6,
+    "local":[
+      -4.19944,
+      -47.8245
+    ],
+    "capitulos":[
+      {
+        "numero":1204,
+        "nome":"Aleksandro Santos Lima"
+      }
+    ],
+    "priorados":[
+      {
+        "numero":278,
+        "nome":"Matheus de Andrade Poggi"
+      }
+    ]
+  }
+]

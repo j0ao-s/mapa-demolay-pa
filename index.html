@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Regiões Administrativas | DeMolay Pará</title>
+<meta name="description" content="Explore o mapa das seis regiões administrativas do DeMolay Pará. Encontre capítulos e priorados por cidade, nome ou número.">
+<meta name="theme-color" content="#0a213e">
+<meta property="og:title" content="DeMolay Pará • Regiões Administrativas">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:description" content="Conheça os 23 capítulos e 7 priorados em 19 municípios do Pará.">
+<meta property="og:url" content="https://j0ao-s.github.io/mapa-demolay-pa/">
+<meta property="og:image" content="https://j0ao-s.github.io/mapa-demolay-pa/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'claro'}catch{}</script>
+<link rel="preload" href="dados/para.json" as="fetch" crossorigin>
+<link rel="preload" href="dados/contexto.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="lib/leaflet.js"></script>
+<script defer src="mapa.js"></script>
+</head>
+<body id="inicio">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 1 5-3 10-1V5q-6-2-10 1v15"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.45 9.45 0 1 0 11 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="temple" viewBox="0 0 24 24"><path d="M2 8h20L12 2ZM3 19h18M2 22h20M5 11v5m4.7-5v5m4.6-5v5M19 11v5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2Q8 5 3.5 5v6Q4 18 12 22q8-4 8.5-11V5Q16 5 12 2ZM12 7v10m-4-6h8"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+</defs></svg>
+<a href="#mapa" class="skip">Pular para o mapa</a>
+<header><div class="wrap top">
+<a class="brand" href="#inicio">DeMolay&nbsp;<span>Pará</span></a>
+<nav aria-label="Principal">
+<a href="#mapa" aria-current="location"><svg><use href="#map"/></svg>Mapa</a>
+<a href="#diretorio"><svg><use href="#book"/></svg>Diretório</a>
+</nav>
+<button class="icon" id="tema" aria-label="Ativar tema escuro"><svg><use href="#moon"/></svg></button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="titulo">
+<div class="wrap">
+<img class="art" src="assets/belem.svg" alt="Ilustração do Mercado Ver-o-Peso, em Belém" fetchpriority="high">
+<div class="intro">
+<div class="eyebrow">DeMolay Pará</div>
+<h1 id="titulo">Regiões Administrativas</h1>
+<div class="stats">
+<div><svg><use href="#layers"/></svg><strong>6</strong>Regiões</div>
+<div><svg><use href="#temple"/></svg><strong>23</strong>Capítulos</div>
+<div><svg><use href="#shield"/></svg><strong>7</strong>Priorados</div>
+<div><svg><use href="#pin"/></svg><strong>19</strong>Municípios</div>
+</div>
+</div>
+</div>
+</section>
+<div class="wrap">
+<noscript>Ative o JavaScript para explorar o mapa e o diretório.</noscript>
+<p role="alert" hidden id="erro">Erro ao abrir os dados. <a href="">Tentar novamente</a></p>
+<section id="mapa" aria-label="Mapa das regiões administrativas">
+<div class="quad" id="quadro">
+<div id="cartografia" aria-label="Mapa interativo do Pará"></div>
+<div class="tools">
+<div><button class="icon" id="mais" aria-label="Aproximar"><svg><use href="#plus"/></svg></button>
+<button class="icon" id="menos" aria-label="Afastar"><svg><use href="#minus"/></svg></button></div>
+<button class="icon" id="centrar" aria-label="Voltar à visão geral"><svg><use href="#home"/></svg></button>
+<button class="icon" id="tela" aria-label="Tela cheia" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+</div>
+<div class="norte" aria-hidden="true">N<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="13"/><path d="m22 1 4 17 15 4-15 4-4 17-4-17-15-4 15-4Z" fill="white"/><path fill="currentColor" d="M22 1v21l4-4zm0 21h19l-15 4zm0 0v21l-4-17zm0 0H3l15-4Z"/></svg></div>
+<span id="nota" hidden role="status"></span>
+<div class="credits">IBGE · Natural Earth · <a href="https://leafletjs.com/">Leaflet</a></div>
+<dialog aria-labelledby="cidade" id="detalhe">
+<button class="icon" aria-label="Fechar detalhes" id="fechar"><svg><use href="#x"/></svg></button>
+<div id="ficha"></div>
+</dialog>
+</div>
+<aside aria-labelledby="explorar">
+<div class="sidehead"><h2 id="explorar">Explorar regiões</h2><svg><use href="#filter"/></svg></div>
+<div id="categorias" role="group" aria-label="Tipo de unidade">
+<button aria-pressed="true" data-type="todas">Todas</button><button aria-pressed="false" data-type="capitulos">Capítulos</button><button aria-pressed="false" data-type="priorados">Priorados</button>
+</div>
+<div id="regioes" role="group" aria-label="Filtrar por região"></div>
+</aside>
+</section>
+<section id="diretorio" aria-labelledby="dir">
+<div class="dirhead"><div><div class="eyebrow">DeMolay Pará</div><h2 id="dir">Diretório de unidades</h2></div>
+<label class="search"><svg><use href="#search"/></svg><input type="search" id="busca" aria-label="Buscar por nome, número ou cidade" placeholder="Buscar por nome, número ou cidade"></label></div>
+<div class="summary"><span id="resultado" role="status"></span><button id="limpar" hidden>Limpar filtros</button></div>
+<div id="lista"></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<a class="brand" href="#inicio">DeMolay&nbsp;<span>Pará</span></a>
+<small>Cartografia do <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE</a> e <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://github.com/kelvins/municipios-brasileiros">Coordenadas municipais</a></small>
+<a href="#inicio" class="back">Voltar ao topo<svg><use href="#arrow"/></svg></a>
+</div></footer>
+</body></html>

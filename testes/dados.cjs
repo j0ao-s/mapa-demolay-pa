@@ -59,3 +59,21 @@ for(const [id,cidade,region] of [
   ['priorados173','Tucuruí',2],['clubes8','São Félix do Xingu',4]
 ]) assert.deepEqual(keys.get(id),[cidade,region],id);
 console.log('OK · 144 municípios · 28 sedes · 6 regiões · 68 organizações · 47 regulares · 19 inativas · 2 em observação');
+
+const locations = require('../dados/lojas.json');
+assert.equal(locations.length,41);
+assert.equal(new Set(locations.map(c=>c.cidade)).size,locations.length);
+assert.equal(new Set(locations.map(c=>c.ibge)).size,locations.length);
+const powers = {GLEPA:0,GOB:0,'GOPARÁ':0,Multi:0};
+for(const c of locations){
+  assert(Object.hasOwn(powers,c.potencia),c.cidade);
+  powers[c.potencia]++;
+  assert(c.cidade && c.local.length===2 && c.local.every(Number.isFinite));
+  const geom=polygons.get(c.ibge);
+  const shapes=geom.type==='Polygon'?[geom.coordinates]:geom.coordinates;
+  assert(shapes.some(([outer,...holes])=>inside(c.local,outer)&&!holes.some(hole=>inside(c.local,hole))),c.cidade);
+}
+assert.deepEqual(powers,{GLEPA:26,GOB:8,'GOPARÁ':0,Multi:7});
+assert.equal(locations.find(c=>c.cidade==='Crepurizão').municipio,'Itaituba');
+assert.equal(locations.find(c=>c.cidade==='Castelo dos Sonhos').municipio,'Altamira');
+console.log('OK · 41 localidades maçônicas · 26 GLEPA · 8 GOB · 0 GOPARÁ · 7 Multi');

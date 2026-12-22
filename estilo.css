@@ -257,3 +257,55 @@ body.full{overflow:hidden}
 }
 #lista>section{content-visibility:auto;contain-intrinsic-size:auto 390px}
 @media(max-width:680px){#lista>section{contain-intrinsic-size:auto 820px}}
+
+/* Menu e mapa de lojas maçônicas */
+@media(max-width:810px){
+  nav{gap:15px}
+  nav a{font-size:13px}
+  nav svg{display:none}
+}
+@media(max-width:610px){
+  .top{height:auto;flex-wrap:wrap;padding-top:10px}
+  .top .brand{font-size:22px}
+  #tema{margin-left:auto}
+  nav{order:1;height:43px;justify-content:space-between;gap:5px;width:100%;margin-top:4px}
+  nav a{font-size:clamp(11px,3.4vw,14px)}
+  nav svg{display:block;width:16px}
+}
+@media(max-width:425px){nav svg{display:none}}
+.lojas h1{margin-bottom:16px}
+.coverage{display:flex;gap:8px;align-items:center;font-weight:650;font-size:16px}
+.coverage svg{color:var(--sun)}
+.lojas .search{width:100%;margin:18px 0 14px}
+.lojas .search input{padding-block:12px}
+#potencias{display:grid;grid-template-rows:repeat(5,1fr);gap:5px;flex:1}
+.lojas .dot{box-shadow:inset 0 0 0 1px #071f471c}
+.lojas .city i{width:18px;height:18px;box-shadow:0 1px 5px #071f4766,inset 0 0 0 1px #071f471c}
+.guide,.source,.lojas #ficha small{color:var(--muted);font-size:13px}
+.guide{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.jump{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;font-weight:800;margin-top:16px}
+.jump:hover,.source a{text-decoration:underline;text-underline-offset:3px}
+aside .jump svg{transform:rotate(180deg);width:16px}
+.source{margin-top:14px;font-size:14px}
+.lojas .card{padding:15px 40px 15px 18px;justify-content:center;gap:4px}
+.lojas .card strong{font-size:15px}
+.lojas .card>svg{top:calc(50% - 10px)}
+@media(max-width:900px){
+  .lojas .search{margin:0 0 10px}
+  #potencias{grid-template-columns:auto repeat(4,1fr);grid-template-rows:auto;gap:6px}
+  #potencias .region{justify-content:center;padding:0 9px;gap:5px}
+  .guide{border:0;padding:0;margin:8px 0 0;display:inline-block;font-size:12px}
+  aside .jump{float:right;margin:8px 0 0;font-size:12px}
+}
+@media(max-width:740px){
+  #potencias{grid-template-columns:1fr 1fr}
+  #potencias .region:first-child{grid-column:1/-1}
+  #potencias .region{padding:0 12px}
+  .coverage{font-size:13px;gap:5px}
+  .coverage svg{width:17px}
+  .lojas .art{height:86%;opacity:.75;right:-22%}
+  .lojas h1{margin-bottom:10px}
+  .lojas .city i{width:16px;height:16px}
+  .guide{font-size:11px}
+  aside .jump{display:none}
+}

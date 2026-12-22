@@ -4,6 +4,23 @@ Mapa interativo e diretório das seis regiões administrativas do DeMolay Pará.
 
 O município e o marcador ficam cinza com a borda na cor da região quando todas as unidades visíveis na cidade estão inativas. Uma unidade regular ou em observação mantém a cor regional. Os municípios sem resultados ficam sem marcador. Os contornos são municipais e não delimitam a jurisdição completa de cada região. Os marcadores representam sedes municipais, sem endereços de reunião. Selecione um ponto colorido para consultar as unidades da cidade.
 
+## Mapa Maçonaria
+
+A [página de lojas maçônicas](https://j0ao-s.github.io/mapa-demolay-pa/maconaria.html) carrega [dados/lojas.json](dados/lojas.json) separadamente. A busca por localidade ou município e os filtros de potência atuam no mapa e na lista. Cada ponto corresponde a uma localidade. A fonte não fornece o nome, o endereço ou a quantidade de lojas em cada localidade.
+
+A base é uma cópia da [exportação KML do Google My Maps](https://www.google.com/maps/d/kml?mid=1RMdf6LKEprO3Ex6cYgW_k71YKEOFAS8&forcekml=1). Dos 70 pontos, 29 de capítulos foram excluídos. Os 41 restantes foram classificados conforme a legenda do mapa.
+
+| Potência | Código no KML | Cor exibida | Localidades |
+| --- | --- | --- | ---: |
+| GLEPA | 0288D1 | Azul | 26 |
+| GOB | FFEA00 | Amarelo | 8 |
+| GOPARÁ | Sem ponto próprio | Verde | 0 |
+| Multi | E65100 | Vermelho | 7 |
+
+Multi indica mais de uma potência. A fonte não especifica quais. O zero de GOPARÁ indica a ausência de marcadores verdes individuais na exportação.
+
+Para atualizar a base, revise os estilos da nova exportação, mantenha somente as categorias maçônicas e converta as coordenadas do KML para a ordem latitude e longitude. Em seguida, confira os códigos IBGE e os totais nos testes. Castelo dos Sonhos e Crepurizão pertencem a Altamira e Itaituba, respectivamente. A coordenada original de Novo Repartimento (−5.1600908, −49.9195297) caía em Itupiranga e foi substituída pela sede municipal de Novo Repartimento (−4.24749, −49.9499), conforme Municípios Brasileiros. A grafia de Rurópolis e Ulianópolis foi acentuada.
+
 ## Publicação
 
 O site é estático e todos os recursos necessários para navegar ficam no próprio projeto. O GitHub Pages usa a raiz da branch `gh-pages`. A página está em [j0ao-s.github.io/mapa-demolay-pa](https://j0ao-s.github.io/mapa-demolay-pa/).

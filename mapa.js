@@ -321,7 +321,7 @@ function reset(){
 
 async function start(){
   const [data,geo,context]=await Promise.all(['unidades','para','contexto'].map(async name=>{
-    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=2':''));
+    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=3':''));
     if(!response.ok)throw new Error(response.statusText);
     return response.json();
   }));

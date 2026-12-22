@@ -6,7 +6,9 @@ As cores indicam os municípios com unidades cadastradas. Os municípios neutros
 
 ## Publicação
 
-O site é estático e todos os recursos necessários para navegar ficam no próprio projeto. No GitHub, selecione **Settings → Pages → Deploy from a branch → main → / (root)**. A página ficará em [j0ao-s.github.io/mapa-demolay-pa](https://j0ao-s.github.io/mapa-demolay-pa/).
+O site é estático e todos os recursos necessários para navegar ficam no próprio projeto. O GitHub Pages usa a raiz da branch `gh-pages`. A página está em [j0ao-s.github.io/mapa-demolay-pa](https://j0ao-s.github.io/mapa-demolay-pa/).
+
+Para publicar uma atualização testada, envie a versão da branch `main` com `git push origin main main:gh-pages`. O GitHub recompila a página quando a branch `gh-pages` recebe a atualização.
 
 Para testar localmente, execute `python3 -m http.server 3000` na raiz do projeto e abra [localhost](http://localhost:3000). Para validar os dados, execute `node testes/dados.cjs` com Node.js 18 ou posterior.
 

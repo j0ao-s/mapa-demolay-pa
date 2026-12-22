@@ -127,10 +127,8 @@ input::placeholder{color:var(--muted)}
 .badge:before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
 .regular{color:#11664a;background:#e2f6ed}
 .inativo{color:#a12d3a;background:#ffeaed}
-.observacao{color:#835300;background:#fff1c7}
 [data-theme=escuro] .regular{color:#93e4bb;background:#163f3b}
 [data-theme=escuro] .inativo{color:#ffabb6;background:#4c283a}
-[data-theme=escuro] .observacao{color:#ffda81;background:#493920}
 footer{background:#0a203c;color:white}
 footer .wrap{padding:30px 0;gap:24px}
 footer .brand{font-size:23px}

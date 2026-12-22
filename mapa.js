@@ -14,7 +14,7 @@ const byType = {
   castelos: {title:'Castelo',symbol:'castle'},
   clubes: {title:'Clube',symbol:'club'}
 };
-const statusClass = {'Regular':'regular', 'Inativo':'inativo', 'Em Observação':'observacao'};
+const statusClass = {'Regular':'regular', 'Inativo':'inativo'};
 const badge = status => `<span class="badge ${statusClass[status]}">${status}</span>`;
 const dialog = $('detalhe');
 let cities, units, map, state, markers, filtered, active, regions;
@@ -328,7 +328,9 @@ async function start(){
   cities=data;
   regions=[...new Set(cities.map(c=>c.regiao))].sort();
   units=cities.flatMap(city=>Object.keys(byType).flatMap(type=>city[type].map(u=>({
-    ...u,city,type,id:type+u.numero,key:plain(`${u.nome} ${u.numero} ${city.cidade}`)
+    ...u,city,type,id:type+u.numero,
+    status:u.status==='Em Observação' ? 'Regular' : u.status,
+    key:plain(`${u.nome} ${u.numero} ${city.cidade}`)
   }))));
   counters([regions.length,...Object.keys(byType).map(type=>units.filter(u=>u.type===type).length),cities.length]);
   $('regioes').innerHTML=[0,...regions].map(r=>`<button class="region" data-region="${r}">

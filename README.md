@@ -18,7 +18,7 @@ Edite [dados/unidades.json](dados/unidades.json). Cada cidade tem código IBGE, 
 
 Os filtros de organização, status e região atuam juntos no mapa e no diretório. A busca por nome, número ou município restringe a lista do diretório. Os totais do cabeçalho representam a base completa.
 
-Os status seguem a coluna ATIVO e as correções do organizador, com 47 registros “Regular”, 19 “Inativo” e 2 “Em Observação”. A região é a do município. Guarde as planilhas de origem fora do repositório público.
+Os status seguem a coluna ATIVO e as correções do organizador, com 47 registros “Regular”, 19 “Inativo” e 2 “Em Observação”. O site agrupa “Em Observação” em “Regular” nos filtros, nas contagens e nos detalhes. Assim, exibe 49 organizações regulares e 19 inativas. A região é a do município. Guarde as planilhas de origem fora do repositório público.
 
 ## Fontes e créditos
 

@@ -6,20 +6,29 @@ O município e o marcador ficam cinza com a borda na cor da região quando todas
 
 ## Mapa Maçonaria
 
-A [página de lojas maçônicas](https://j0ao-s.github.io/mapa-demolay-pa/maconaria.html) carrega [dados/lojas.json](dados/lojas.json) separadamente. A busca por localidade ou município e os filtros de potência atuam no mapa e na lista. Cada ponto corresponde a uma localidade. A fonte não fornece o nome, o endereço ou a quantidade de lojas em cada localidade.
+A aba [Potências](https://j0ao-s.github.io/mapa-demolay-pa/maconaria.html) mostra 168 lojas em 71 localidades. Os filtros de potência incluem as localidades com mais de uma potência. A categoria Multi reúne essas localidades e não representa lojas adicionais. O filtro de uma potência exibe todas as localidades onde ela está presente. A ficha mantém a lista completa de lojas locais.
 
-A base é uma cópia da [exportação KML do Google My Maps](https://www.google.com/maps/d/kml?mid=1RMdf6LKEprO3Ex6cYgW_k71YKEOFAS8&forcekml=1). Dos 70 pontos, 29 de capítulos foram excluídos. Os 41 restantes foram classificados conforme a legenda do mapa.
+A aba [Expansão](https://j0ao-s.github.io/mapa-demolay-pa/maconaria.html#expansao) cruza [dados/expansao.json](dados/expansao.json) com os capítulos do cadastro DeMolay pelo código IBGE. As contagens estaduais e o comparativo regional consideram os 144 municípios. Cada município com capítulo regular ou em observação é contado uma única vez, inclusive Belém. O ranking separa 40 possibilidades de fundação e 9 de reativação. Outros 75 municípios não têm lojas identificadas nas fontes disponíveis. A região 0 significa que o município ainda não recebeu uma região na planilha.
 
-| Potência | Código no KML | Cor exibida | Localidades |
+O código em [indicadores.js](indicadores.js) recalcula as classes ao carregar os dados. Entre os locais sem capítulo aberto e com população informada, aplica-se a primeira regra atendida.
+
+| Classe | Lojas identificadas | População | Municípios |
 | --- | --- | --- | ---: |
-| GLEPA | 0288D1 | Azul | 26 |
-| GOB | FFEA00 | Amarelo | 8 |
-| GOPARÁ | Sem ponto próprio | Verde | 0 |
-| Multi | E65100 | Vermelho | 7 |
+| 1 · Altamente recomendável | 2 ou mais | ≥ 50.000 | 7 |
+| 2 · Recomendável | 1 | ≥ 100.000 | 3 |
+| 3 · Possível | 2 ou mais, ou 1 | < 50.000 com duas ou mais lojas, ou 50.000 a 99.999 com uma | 15 |
+| 4 · Não recomendável | 1 | < 50.000 | 24 |
 
-Multi indica mais de uma potência. A fonte não especifica quais. O zero de GOPARÁ indica a ausência de marcadores verdes individuais na exportação.
+O ranking ordena por classe, depois pelo número de homens de 10 a 19 anos em ordem decrescente e por nome em caso de empate. A referência demográfica não estima adesões. A distância até o capítulo regular mais próximo é calculada em linha reta entre as coordenadas das localidades.
 
-Para atualizar a base, revise os estilos da nova exportação, mantenha somente as categorias maçônicas e converta as coordenadas do KML para a ordem latitude e longitude. Em seguida, confira os códigos IBGE e os totais nos testes. Castelo dos Sonhos e Crepurizão pertencem a Altamira e Itaituba, respectivamente. A coordenada original de Novo Repartimento (−5.1600908, −49.9195297) caía em Itupiranga e foi substituída pela sede municipal de Novo Repartimento (−4.24749, −49.9499), conforme Municípios Brasileiros. A grafia de Rurópolis e Ulianópolis foi acentuada.
+### Atualização e conferência
+
+- A base é uma cópia local dos cadastros. Atualize as listas de lojas de cada localidade usando potência, número e nome. A chave de uma loja é a combinação de potência e número. Uma nova versão dos dados recalcula automaticamente a classificação. Revise os totais dos testes, a documentação e a versão de cache a cada atualização.
+- Os 95 registros da [GLEPA](https://glepa.org/site/lojas/gahoMVd3d4U-3/atr.aspx) foram transcritos das capturas enviadas. A sede administrativa, a linha de teste e as repetições entre imagens foram excluídas. Cavaleiros de Malta nº 10 foi associada a Belém pelo endereço e CEP, pois a cidade está em branco na imagem. Templários de Curuá nº 105 fica em Curuá por confirmação do organizador.
+- Os 73 registros do [GOB-PA](https://gobpa.org.br/lojas) seguem os municípios do diretório, incluindo a loja nº 4911 em São Félix do Xingu. Castelo dos Sonhos (nº 3904, Altamira) e Crepurizão (nº 4868, Itaituba) aparecem separadamente das sedes, sem classe até haver população local. A busca também reconhece a grafia Creporizão do IBGE. Não há cadastro individual do GOPARÁ disponível.
+- O organizador confirmou os fechamentos de Alenquer e Santa Izabel do Pará. Alenquer usa o campo `fechado` enquanto faltam nome e número no cadastro. Santa Izabel já tem o capítulo nº 285 inativo.
+- As regiões seguem a planilha de viabilidade. Os dados populacionais coincidem com o Censo 2022. A área foi substituída pelos valores do IBGE por divergências de escala. Fontes do IBGE em [população e área](https://sidra.ibge.gov.br/tabela/4714), [sexo e idade](https://sidra.ibge.gov.br/tabela/9514) e [localidades](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/).
+- [dados/lojas.json](dados/lojas.json) mantém a referência histórica de 41 pontos do [Google My Maps](https://www.google.com/maps/d/viewer?mid=1RMdf6LKEprO3Ex6cYgW_k71YKEOFAS8). As duas abas consultam a base nova. Os pontos antigos não são somados às lojas individuais.
 
 ## Publicação
 

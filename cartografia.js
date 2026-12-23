@@ -28,9 +28,9 @@ const reveal = new IntersectionObserver(entries => {
     reveal.unobserve(e.target);
   }
 });
-async function loadData(dataset){
-  return Promise.all([dataset,'para','contexto'].map(async name=>{
-    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=5':''));
+async function loadData(dataset,...extra){
+  return Promise.all([dataset,'para','contexto',...extra].map(async name=>{
+    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=5':name==='expansao'?'?v=7':''));
     if(!response.ok)throw new Error(response.statusText);
     return response.json();
   }));
@@ -39,7 +39,7 @@ async function loadData(dataset){
 function openDetails(c, html) {
   active=c;
   $('ficha').innerHTML=html;
-  document.querySelector(`[data-id="${c.ibge}"]`)?.classList.add('selected');
+  document.querySelector(`[data-id="${c.id??c.ibge}"]`)?.classList.add('selected');
   dialog.showModal();
   dialog.scrollTop=0;
   $('ficha').querySelector('.highlight')?.scrollIntoView({block:'nearest',behavior:'instant'});
@@ -56,10 +56,12 @@ dialog.onclick=e=>{
 
 async function createMap({
   geo, context, cities, visible, color, label, names, showCity, reset, focused,
-  inactive=()=>false, areaStyle
+  inactive=()=>false, areaStyle, showAreas=()=>!!areaStyle,
+  showMarker=()=>true, markerClass=()=>''
 }) {
   let map, state, markers, pending;
   const areas=new Map();
+  const municipalitiesOnly=cities.filter(c=>!c.municipio);
   await baseMap();
   map.on('moveend',scheduleMarkers);
   function touchMode(){
@@ -71,7 +73,7 @@ async function createMap({
   touchMode();
 
   return function refresh(animate) {
-    if(areaStyle) for(const c of cities) {
+    if(areaStyle) for(const c of municipalitiesOnly) {
       paint(c);
       if(inactive(c)) areas.get(c.ibge).bringToFront();
     }
@@ -124,7 +126,7 @@ async function createMap({
     }
     await yieldFrame();
     markers = L.layerGroup().addTo(map);
-    if(areaStyle) for (const c of cities) {
+    if(areaStyle) for (const c of municipalitiesOnly) {
       const poly = areas.get(c.ibge);
       poly.on('click',()=> {if (visible(c)) showCity(c)});
       poly.on('mouseover',()=>{if(visible(c)) poly.setStyle({fillOpacity:1,weight:2.2})});
@@ -152,12 +154,12 @@ async function createMap({
     $('tela').setAttribute('aria-pressed',on);
     $('tela').ariaLabel = $('tela').title = on?'Sair da tela cheia':'Tela cheia';
     $('tela').innerHTML = icon(on?'x':'expand');
-    for (const el of document.querySelectorAll('header,.hero,aside,#diretorio,footer,.skip')) el.inert=on;
+    for (const el of document.querySelectorAll('header,.hero,aside,#diretorio,footer,.skip,.mode-bar,#totais')) el.inert=on;
     if (on) map.scrollWheelZoom.enable();
     else map.scrollWheelZoom.disable();
   }
   function paint(c) {
-    const show = visible(c), gray = inactive(c);
+    const show = showAreas() && visible(c), gray = inactive(c);
     const el=areas.get(c.ibge).getElement();
     if(el){
       el.style.pointerEvents=show?'auto':'none';
@@ -169,13 +171,15 @@ async function createMap({
   function fit(animate=true) {
     const bounds = state.getBounds();
     const padding = map.getSize().x<520 ? [12,26] : [34,26];
+    // getBoundsZoom clamps to the previous minimum, which may come from fullscreen.
+    map.setMinZoom(0);
     map.setMinZoom(map.getBoundsZoom(bounds,false,L.point(padding).multiplyBy(2))-.05);
     const targets = focused() ? cities.filter(visible) : [];
-    const focus = !targets.length ? bounds : areaStyle
-      ? L.latLngBounds(targets.map(c=>areas.get(c.ibge).getBounds()).flatMap(b=>[b.getSouthWest(),b.getNorthEast()]))
+    const focus = !targets.length ? bounds : showAreas()
+      ? L.latLngBounds(targets.map(c=>c.municipio ? L.latLngBounds([c.local]) : areas.get(c.ibge).getBounds()).flatMap(b=>[b.getSouthWest(),b.getNorthEast()]))
       : L.latLngBounds(targets.map(c=>c.local));
     // Leave room for the zoom controls and compass when fitting individual points.
-    const margins=targets.length && !areaStyle
+    const margins=targets.length && !showAreas()
       ? {paddingTopLeft:[map.getSize().x<520 ? 72 : 84,84],paddingBottomRight:[26,44]}
       : {padding};
     map.fitBounds(focus,{...margins,maxZoom:8.5,animate:animate&&!motion.matches,duration:.45});
@@ -207,11 +211,13 @@ async function createMap({
       }
     }
     markers.clearLayers();
-    const points=cities.filter(visible).map(city=>{
+    const points=cities.filter(c=>visible(c) && showMarker(c,map.getZoom())).map(city=>{
       const pos=map.latLngToLayerPoint(city.local);
-      return {city,pos,point:pos.clone()};
+      const x=pos.x-frame.x, y=pos.y-frame.y;
+      const inside=x>=0 && x<=parent.width && y>=0 && y<=parent.height;
+      return {city,pos,point:pos.clone(),inside};
     });
-    for(let k=0;k<24;k++) {
+    for(let k=0;k<36;k++) {
       for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){
         const a=points[i], b=points[j];
         const dist=a.point.distanceTo(b.point);
@@ -219,6 +225,15 @@ async function createMap({
         const delta = dist ? a.point.subtract(b.point).multiplyBy((size-dist)/dist/2) : L.point(1,1);
         a.point=a.point.add(delta);
         b.point=b.point.subtract(delta);
+      }
+      // Keep displaced markers inside the viewport and clear of the controls.
+      for(const {inside,point:p} of points) {
+        if(!inside)continue;
+        const y=p.y-frame.y;
+        const left=y<(compact?183:214)?(compact?59:72):13;
+        const right=y<(compact?67:85)?(compact?56:70):13;
+        p.x=frame.x+Math.min(parent.width-right,Math.max(left,p.x-frame.x));
+        p.y=frame.y+Math.min(parent.height-30,Math.max(13,y));
       }
     }
     const taken=points.map(({point:p})=>[p.x-size/2,p.y-size/2,p.x+size/2,p.y+size/2]);
@@ -240,7 +255,9 @@ async function createMap({
       el.classList.toggle('inactive',gray);
       el.setAttribute('aria-label',label(c,gray));
       el.onkeydown=e=>{if(e.key===' '){e.preventDefault();showCity(c)}};
-      el.dataset.id=c.ibge;
+      el.dataset.id=c.id??c.ibge;
+      const extra=markerClass(c);
+      if(extra)el.classList.add(extra);
       if(active===c)el.classList.add('selected');
       el.style.setProperty('--color',color(c));
       el.style.setProperty('--length',p.distanceTo(pos)+'px');

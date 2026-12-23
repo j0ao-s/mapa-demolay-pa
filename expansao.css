@@ -1,0 +1,165 @@
+[hidden]{display:none!important}
+.lojas .intro{padding-block:clamp(24px,2.2vw,38px)}
+.lojas h1{font-size:clamp(36px,3.7vw,58px);margin:7px 0 12px}
+.mode-bar,.mode,.mode button,#totais,.class-pill{display:flex;align-items:center}
+.mode-bar{justify-content:space-between;gap:12px;margin:22px 0 18px}
+.mode{background:var(--paper);padding:4px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.mode button{gap:8px;justify-content:center;padding:10px 24px;color:var(--muted);font-weight:750;font-size:15px;border-radius:10px}
+.mode button:hover{background:var(--soft)}
+.mode button[aria-pressed=true]{background:#102d50;color:white}
+[data-theme=escuro] .mode button[aria-pressed=true]{background:#26496d}
+.mode button[aria-pressed=true] svg{color:var(--sun)}
+.mode-bar .jump{margin:0}
+.lojas #mapa{margin:18px 0 42px}
+#totais{border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:var(--paper);padding:16px 0}
+#totais>div{padding:0 2%;flex:1;display:flex;flex-direction:column;gap:2px}
+#totais>div+div{border-left:1px solid var(--line)}
+#totais strong{font-size:26px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+#totais span{color:var(--muted);font-size:13px;font-weight:650}
+#totais>div:last-child strong{color:var(--gold)}
+#recorte{margin:0 0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+#legenda{display:grid;gap:5px;flex:1;grid-auto-rows:1fr}
+#legenda .region{min-height:43px;font-size:14px;gap:9px;padding:0 10px;text-align:left}
+.expansion #legenda .region{font-size:13px}
+#legenda .dot{margin:0;box-shadow:inset 0 0 0 1px #0001}
+.class-num{font-size:12px;opacity:.82;font-weight:800}
+.guide a,.lojas .source a,#metodo a,#comparativo button{font-weight:750;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.ring{border-radius:50%;display:inline-block;width:12px;height:12px;border:3px solid var(--ink);vertical-align:-1px}
+.expansion .city.restart i{border:4px solid var(--color);background:var(--paper);box-shadow:0 0 0 1.5px var(--type),0 0 0 3px var(--halo)}
+.lojas .city.district i{border-radius:3px;transform:rotate(45deg);width:14px;height:14px}
+.lojas .city:not(.restart):not(.district) i{width:15px;height:15px}
+.lojas #ficha{display:block;font-size:14px}
+.lojas #ficha h2{margin-bottom:12px}
+.lojas #ficha h3{margin-top:16px}
+.lojas #ficha p{border-top:0;padding:4px 0}
+.lojas #ficha>.unit{padding-right:24px}
+.lojas #ficha ul{padding:0;margin:4px 0 0;list-style:none}
+.lojas #ficha li{padding:6px 0;border-bottom:1px solid var(--line)}
+.lojas #ficha .lodges-title{font-size:17px;color:var(--ink)}
+.lojas dialog{overscroll-behavior:contain;scrollbar-width:thin}
+.lojas dialog[open]{display:block}
+.lojas #fechar{background:var(--soft)}
+.veredito{border-left:5px solid var(--color);padding:11px 14px;background:var(--soft);border-radius:8px;margin:10px 0}
+.veredito small{display:block;margin-top:4px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.metrics dt{font-size:12px;color:var(--muted)}
+.metrics dd{margin:0;font-weight:800;font-size:17px}
+.rank,#comparativo,.more,#metodo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.rank-row{display:grid;grid-template-columns:minmax(0,1.6fr) 1.05fr 1.18fr .45fr .85fr 20px;align-items:center;width:100%;text-align:left;padding:14px 20px;gap:12px;font-size:14px}
+.rank-row+.rank-row,#comparativo tbody tr{border-top:1px solid var(--line)}
+.rank-row:hover,#comparativo tbody tr:hover{background:var(--soft)}
+.rank-row:focus-visible{outline-offset:-3px}
+.rank-head,#comparativo thead{color:var(--muted);font-size:12px;background:var(--soft);font-weight:750}
+.rank-row svg{width:16px;color:var(--muted)}
+.rank-row .place small{display:block;font-size:12px;color:var(--muted)}
+.rank-row .value,.rank-head span:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+.rank-row .value small{display:none}
+.class-pill{font-size:13px;font-weight:800;gap:5px}
+.purpose{color:var(--muted);font-size:13px}
+#regional{margin:36px 0 22px}
+#regional h2{font-size:30px}
+#comparativo{margin-top:18px}
+#comparativo table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#comparativo th:first-child{text-align:left}
+#comparativo td,#comparativo th{padding:11px 20px}
+.more,#metodo{margin:12px 0}
+.more .rank{border:0;border-radius:0}
+summary{cursor:pointer;font-weight:750;padding:14px 18px}
+#metodo{font-size:14px;line-height:1.7}
+#metodo>p{margin:0 18px 16px}
+#metodo ul{padding-right:18px}
+@media(max-width:1100px){
+  #totais span{font-size:12px}
+  .expansion #legenda .region{font-size:12px;gap:6px}
+  #legenda .region{padding:0 7px}
+}
+@media(max-width:900px){
+  .mode-bar{margin:15px 0}
+  #legenda{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #legenda .region:first-child{grid-column:1/-1}
+  #legenda .region{padding-inline:10px;min-height:39px;font-size:13px}
+  .expansion #legenda{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .expansion #legenda .region{font-size:11px}
+  #recorte{margin-bottom:9px}
+  #totais>div{padding:0 1.5%}
+  .rank-row{padding:12px;gap:8px;font-size:13px}
+  #comparativo td,#comparativo th{padding:10px}
+  #totais strong{font-size:21px}
+  .lojas #mapa{margin:14px 0 32px}
+}
+@media(max-width:700px){
+  .lojas .intro{padding:16px 0}
+  .lojas h1{font-size:clamp(25px,6.9vw,38px);margin:5px 0 9px}
+  .lojas .coverage{font-size:12px}
+  .mode-bar{gap:6px;margin:12px 0}
+  .mode button{font-size:13px;padding:9px 13px;gap:6px}
+  .mode button svg{width:16px;height:16px}
+  .mode-bar .jump{font-size:12px}
+  #totais{display:grid;grid-template-columns:repeat(6,1fr);padding:10px 0;row-gap:10px}
+  #totais>div{grid-column:span 2;padding-left:10px;gap:0}
+  #totais>div:nth-child(n+4){grid-column:span 3}
+  #totais>div:nth-child(4){border-left:0}
+  #totais span{font-size:11px}
+  #totais strong{font-size:19px}
+  .lojas .search input{padding-block:9px}
+  #legenda,.expansion #legenda{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .expansion #legenda .region{font-size:11px;padding:4px 7px;line-height:1.2;gap:5px}
+  .expansion #legenda .class-num{font-size:11px}
+  .expansion .guide{line-height:1.45}
+  .expansion .qty{font-size:11px;min-width:19px}
+  .rank-head{display:none}
+  button.rank-row{grid-template-columns:1fr auto 18px;gap:5px 10px;padding:13px 12px}
+  .rank-row .place{grid-column:1;grid-row:1/3;font-size:14px}
+  .rank-row svg{grid-column:3;grid-row:1/3}
+  .class-pill,.purpose{grid-column:2;font-size:12px}
+  .class-pill{justify-self:end}
+  .purpose{text-align:right;max-width:120px}
+  .rank-row .value{grid-row:3;color:var(--muted);font-weight:650;font-size:12px}
+  .rank-row .value:nth-child(4){text-align:left}
+  .rank-row .value small{display:inline;font-size:inherit;font-weight:500}
+  #comparativo table{table-layout:fixed;font-size:12px;text-align:center}
+  #comparativo td,#comparativo th{padding:9px 3px;overflow-wrap:anywhere}
+  #comparativo th:first-child{padding-left:7px}
+  #comparativo thead{font-size:clamp(9px,2.5vw,12px)}
+  #comparativo tbody th{font-size:11px}
+  #regional h2{font-size:25px}
+  .lojas .source{font-size:13px}
+}
+@media(max-width:490px){
+  .mode-bar .jump{font-size:11px}
+  .mode button{font-size:12px;padding-inline:8px}
+  .mode button svg{display:none}
+  .mode,.mode button{flex:1}
+  #totais span{font-size:10px}
+  #totais>div{padding-left:7px}
+  .lojas .coverage{font-size:11px}
+}
+
+.class-num>span{display:none}
+#legenda .region .qty{padding:0 4px}
+@media(max-width:700px){
+  .expansion #legenda{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .expansion #legenda .region{min-height:38px;font-size:11px}
+  .expansion .class-num>span{display:inline}
+  .expansion .class-num{opacity:1}
+  .expansion .caption{display:none}
+  .expansion .guide{font-size:12px}
+  #legenda .region .qty{padding:0 3px}
+  .expansion #recorte{margin-bottom:6px;gap:6px}
+  .expansion .search{margin:0 0 7px}
+  .expansion #recorte select{height:36px}
+  .expansion .mode-bar{margin:10px 0}
+  .expansion #mapa{margin-top:10px}
+}
+.short-label{display:none}
+@media(max-width:700px){
+  .short-label{display:inline}
+  .expansion #legenda .region{padding:4px 5px;gap:4px}
+  .expansion #legenda .region:not(:first-child){white-space:nowrap}
+  .expansion #legenda .dot{width:9px;height:9px}
+}
+@media(max-width:365px){
+  .expansion #legenda .region,.expansion .class-num{font-size:10px}
+  .expansion #legenda .region{padding:3px;gap:3px}
+  .expansion #legenda .qty{min-width:15px;font-size:10px}
+}

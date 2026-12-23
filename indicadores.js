@@ -1,0 +1,48 @@
+'use strict';
+
+// Classes derivadas das faixas de população e lojas da planilha de viabilidade.
+function classificar(populacao, lojas, aberto=false) {
+  if (aberto) return 'aberto';
+  if (!lojas || !populacao) return 'pendente';
+  if (lojas>=2 && populacao>=50000) return '1';
+  if (populacao>=100000) return '2';
+  if (lojas>=2 || populacao>=50000) return '3';
+  return '4';
+}
+
+function distancia([lat,lon],[lat2,lon2]) {
+  const rad=Math.PI/180;
+  const h=Math.sin((lat2-lat)*rad/2)**2+
+    Math.cos(lat*rad)*Math.cos(lat2*rad)*Math.sin((lon2-lon)*rad/2)**2;
+  return 12742*Math.asin(Math.sqrt(h));
+}
+
+function indicadores(localidades,unidades) {
+  const cadastro=new Map(unidades.map(c=>[c.ibge,c]));
+  const dados=localidades.map(c=>{
+    const capitulos=c.municipio ? [] : cadastro.get(c.ibge)?.capitulos || [];
+    const regulares=capitulos.filter(u=>u.status==='Regular'||u.status==='Em Observação');
+    const classe=classificar(c.populacao,c.lojas.length,regulares.length>0);
+    const tipo=regulares.length ? 'Aberto' : capitulos.length || c.fechado ? 'Reativação'
+      : c.municipio ? 'Distrito' : classe==='pendente' ? 'Sem loja identificada' : 'Fundação';
+    const potencias=[...new Set(c.lojas.map(l=>l.potencia))];
+    const potencia=potencias.length>1 ? 'Multi' : potencias[0];
+    const id=c.municipio ? c.ibge+'-distrito-'+c.cidade.replaceAll(' ','-') : String(c.ibge);
+    return {...c,id,capitulos,regulares,classe,tipo,potencias,potencia};
+  });
+  const abertos=dados.filter(c=>c.regulares.length);
+  for(const c of dados) {
+    if(!c.regulares.length && abertos.length){
+      c.proximo=abertos.map(a=>({cidade:a.cidade,capitulos:a.regulares,km:distancia(c.local,a.local)}))
+        .sort((a,b)=>a.km-b.km)[0];
+    }
+  }
+  return dados;
+}
+
+function prioridade(a,b) {
+  return (Number(a.classe)||5)-(Number(b.classe)||5) ||
+    b.jovens-a.jovens || a.cidade.localeCompare(b.cidade,'pt-BR');
+}
+
+if(typeof module!=='undefined')module.exports={classificar,indicadores,prioridade,distancia};

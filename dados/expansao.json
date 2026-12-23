@@ -1,0 +1,2815 @@
+[
+  {
+    "ibge": 1500107,
+    "cidade": "Abaetetuba",
+    "local": [
+      -1.7251,
+      -48.890099
+    ],
+    "regiao": 1,
+    "populacao": 158188,
+    "jovens": 13653,
+    "area": 1610.654,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 25,
+        "nome": "Saldanha Marinho"
+      }
+    ]
+  },
+  {
+    "ibge": 1500131,
+    "cidade": "Abel Figueiredo",
+    "local": [
+      -4.9527,
+      -48.3941
+    ],
+    "regiao": 0,
+    "populacao": 6136,
+    "jovens": 555,
+    "area": 614.131,
+    "lojas": []
+  },
+  {
+    "ibge": 1500206,
+    "cidade": "Acará",
+    "local": [
+      -1.9611,
+      -48.198601
+    ],
+    "regiao": 0,
+    "populacao": 59023,
+    "jovens": 6114,
+    "area": 4344.384,
+    "lojas": []
+  },
+  {
+    "ibge": 1500305,
+    "cidade": "Afuá",
+    "local": [
+      -0.1552,
+      -50.3918
+    ],
+    "regiao": 0,
+    "populacao": 37765,
+    "jovens": 4135,
+    "area": 8338.438,
+    "lojas": []
+  },
+  {
+    "ibge": 1500347,
+    "cidade": "Água Azul do Norte",
+    "local": [
+      -6.8027,
+      -50.4827
+    ],
+    "regiao": 0,
+    "populacao": 18080,
+    "jovens": 1634,
+    "area": 7113.955,
+    "lojas": []
+  },
+  {
+    "ibge": 1500404,
+    "cidade": "Alenquer",
+    "local": [
+      -1.9543,
+      -54.740101
+    ],
+    "regiao": 3,
+    "populacao": 69377,
+    "jovens": 7253,
+    "area": 23645.452,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 11,
+        "nome": "Fraternidade Alenquerense"
+      }
+    ],
+    "fechado": true
+  },
+  {
+    "ibge": 1500503,
+    "cidade": "Almeirim",
+    "local": [
+      -1.5285,
+      -52.577099
+    ],
+    "regiao": 0,
+    "populacao": 34280,
+    "jovens": 3476,
+    "area": 72954.798,
+    "lojas": []
+  },
+  {
+    "ibge": 1500602,
+    "cidade": "Altamira",
+    "local": [
+      -3.2069,
+      -52.218899
+    ],
+    "regiao": 3,
+    "populacao": 126279,
+    "jovens": 10672,
+    "area": 159533.306,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 35,
+        "nome": "Estrela da Amazônia"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 96,
+        "nome": "Templários do Xingu"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2449,
+        "nome": "Liberdade e Fraternidade Universal"
+      }
+    ]
+  },
+  {
+    "ibge": 1500701,
+    "cidade": "Anajás",
+    "local": [
+      -0.9844,
+      -49.9384
+    ],
+    "regiao": 0,
+    "populacao": 28011,
+    "jovens": 3261,
+    "area": 6913.64,
+    "lojas": []
+  },
+  {
+    "ibge": 1500800,
+    "cidade": "Ananindeua",
+    "local": [
+      -1.3665,
+      -48.372002
+    ],
+    "regiao": 1,
+    "populacao": 478778,
+    "jovens": 35658,
+    "area": 190.581,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 23,
+        "nome": "Amor e Justiça"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 57,
+        "nome": "Nicandro Seixas"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 3306,
+        "nome": "Sol Nascente"
+      }
+    ]
+  },
+  {
+    "ibge": 1500859,
+    "cidade": "Anapu",
+    "local": [
+      -3.47,
+      -51.202202
+    ],
+    "regiao": 3,
+    "populacao": 31850,
+    "jovens": 3292,
+    "area": 11895.27,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 91,
+        "nome": "Força e Sabedoria Humberto Cunha de Oliveira"
+      }
+    ]
+  },
+  {
+    "ibge": 1500909,
+    "cidade": "Augusto Corrêa",
+    "local": [
+      -1.0218,
+      -46.635899
+    ],
+    "regiao": 0,
+    "populacao": 44573,
+    "jovens": 4728,
+    "area": 1099.619,
+    "lojas": []
+  },
+  {
+    "ibge": 1500958,
+    "cidade": "Aurora do Pará",
+    "local": [
+      -2.1293,
+      -47.5662
+    ],
+    "regiao": 0,
+    "populacao": 23774,
+    "jovens": 2528,
+    "area": 1811.84,
+    "lojas": []
+  },
+  {
+    "ibge": 1501006,
+    "cidade": "Aveiro",
+    "local": [
+      -3.6044,
+      -55.332001
+    ],
+    "regiao": 0,
+    "populacao": 18290,
+    "jovens": 1823,
+    "area": 17074.053,
+    "lojas": []
+  },
+  {
+    "ibge": 1501105,
+    "cidade": "Bagre",
+    "local": [
+      -1.9008,
+      -50.2117
+    ],
+    "regiao": 0,
+    "populacao": 31892,
+    "jovens": 3864,
+    "area": 4397.321,
+    "lojas": []
+  },
+  {
+    "ibge": 1501204,
+    "cidade": "Baião",
+    "local": [
+      -2.7913,
+      -49.672501
+    ],
+    "regiao": 0,
+    "populacao": 51641,
+    "jovens": 4435,
+    "area": 3759.834,
+    "lojas": []
+  },
+  {
+    "ibge": 1501253,
+    "cidade": "Bannach",
+    "local": [
+      -7.3531,
+      -50.4081
+    ],
+    "regiao": 0,
+    "populacao": 4031,
+    "jovens": 379,
+    "area": 2956.649,
+    "lojas": []
+  },
+  {
+    "ibge": 1501303,
+    "cidade": "Barcarena",
+    "local": [
+      -1.5047,
+      -48.625702
+    ],
+    "regiao": 1,
+    "populacao": 126650,
+    "jovens": 11394,
+    "area": 1310.338,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 66,
+        "nome": "Luz e Justiça"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 3513,
+        "nome": "Fraternidade cabana"
+      }
+    ]
+  },
+  {
+    "ibge": 1501402,
+    "cidade": "Belém",
+    "local": [
+      -1.4554,
+      -48.5051
+    ],
+    "regiao": 1,
+    "populacao": 1303403,
+    "jovens": 90898,
+    "area": 1059.466,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 30,
+        "nome": "Abolição"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 4,
+        "nome": "Antonio Baena"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 21,
+        "nome": "Apolinário Moreira"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 56,
+        "nome": "Armando Amaral Sá"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 62,
+        "nome": "Cândido Marinho da Rocha"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 102,
+        "nome": "Cavaleiros da Luz"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 10,
+        "nome": "Cavaleiros de Malta"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 41,
+        "nome": "Constelação Mosqueirense"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 2,
+        "nome": "Cosmopolita"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 51,
+        "nome": "De Campos Ribeiro"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 95,
+        "nome": "Duque de Caxias"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 76,
+        "nome": "Estrela de Belém"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 27,
+        "nome": "Fênix"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 53,
+        "nome": "Fênix e Fraternidade"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 1,
+        "nome": "Firmeza e Humanidade"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 12,
+        "nome": "Fraternidade Pinheirense"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 87,
+        "nome": "George Washington"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 85,
+        "nome": "Grão-Pará"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 8,
+        "nome": "Harmonia"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 9,
+        "nome": "Harmonia e Fraternidade"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 29,
+        "nome": "Harmonia Padre Eutíquio"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 50,
+        "nome": "Independência"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 75,
+        "nome": "Jacques DeMolay"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 101,
+        "nome": "James Anderson"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 103,
+        "nome": "Luz e Conhecimento"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 77,
+        "nome": "Os Templários"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 3,
+        "nome": "Renascença"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 82,
+        "nome": "Santo Graal"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2198,
+        "nome": "Duque de Caxias"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2195,
+        "nome": "Vigilância e Perseverança"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2094,
+        "nome": "João Salomão"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4385,
+        "nome": "Cavaleiros Hospitalários"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4386,
+        "nome": "Academia Nagib Francês"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4296,
+        "nome": "Cavaleiros do Norte"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2235,
+        "nome": "Fanoel"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2568,
+        "nome": "Cavaleiros do Oriente"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1497,
+        "nome": "Lauro Sodré"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2545,
+        "nome": "Alvorada Brasileira"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2197,
+        "nome": "Luz e Frat. de Belém do Pará"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4775,
+        "nome": "James Anderson"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4102,
+        "nome": "Triskelion"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2196,
+        "nome": "Paes de Carvalho"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4778,
+        "nome": "Saint-Martin"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4878,
+        "nome": "Tribunal de Osíris"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4820,
+        "nome": "Estrela do Amanhã"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2030,
+        "nome": "Maestro Antônio Carlos Gomes"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 3938,
+        "nome": "Bahir"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4337,
+        "nome": "Nemeton"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1632,
+        "nome": "Major Adolfo Pereira Dourado"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 3748,
+        "nome": "WILSON G. de O. FERREIRA"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4952,
+        "nome": "Montezuma"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 242,
+        "nome": "Aurora"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 689,
+        "nome": "Antônio Baena"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4341,
+        "nome": "TEMPLÁRIOS"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2095,
+        "nome": "Venerável Oswaldo Rezende"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4210,
+        "nome": "Monteiro Lobato"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1646,
+        "nome": "Esperança da Amazônia"
+      }
+    ]
+  },
+  {
+    "ibge": 1501451,
+    "cidade": "Belterra",
+    "local": [
+      -2.6376,
+      -54.942299
+    ],
+    "regiao": 0,
+    "populacao": 18099,
+    "jovens": 1759,
+    "area": 4398.418,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 4970,
+        "nome": "Aurora Belterrense"
+      }
+    ]
+  },
+  {
+    "ibge": 1501501,
+    "cidade": "Benevides",
+    "local": [
+      -1.3608,
+      -48.243401
+    ],
+    "regiao": 0,
+    "populacao": 63567,
+    "jovens": 5309,
+    "area": 187.826,
+    "lojas": []
+  },
+  {
+    "ibge": 1501576,
+    "cidade": "Bom Jesus do Tocantins",
+    "local": [
+      -5.0485,
+      -48.606998
+    ],
+    "regiao": 0,
+    "populacao": 18005,
+    "jovens": 1366,
+    "area": 2816.604,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 109,
+        "nome": "Amparo e Verdade"
+      }
+    ]
+  },
+  {
+    "ibge": 1501600,
+    "cidade": "Bonito",
+    "local": [
+      -1.3628,
+      -47.305901
+    ],
+    "regiao": 0,
+    "populacao": 12622,
+    "jovens": 1093,
+    "area": 586.976,
+    "lojas": []
+  },
+  {
+    "ibge": 1501709,
+    "cidade": "Bragança",
+    "local": [
+      -1.0673,
+      -46.7621
+    ],
+    "regiao": 5,
+    "populacao": 123082,
+    "jovens": 11650,
+    "area": 2124.734,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 110,
+        "nome": "Pérola do Caeté"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1047,
+        "nome": "Conciliação Bragantina"
+      }
+    ]
+  },
+  {
+    "ibge": 1501725,
+    "cidade": "Brasil Novo",
+    "local": [
+      -3.3028,
+      -52.540298
+    ],
+    "regiao": 0,
+    "populacao": 24718,
+    "jovens": 2133,
+    "area": 6362.575,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 107,
+        "nome": "Noedson Carvalho Pereira"
+      }
+    ]
+  },
+  {
+    "ibge": 1501758,
+    "cidade": "Brejo Grande do Araguaia",
+    "local": [
+      -5.7042,
+      -48.406502
+    ],
+    "regiao": 0,
+    "populacao": 6783,
+    "jovens": 642,
+    "area": 1288.477,
+    "lojas": []
+  },
+  {
+    "ibge": 1501782,
+    "cidade": "Breu Branco",
+    "local": [
+      -3.7779,
+      -49.569099
+    ],
+    "regiao": 2,
+    "populacao": 45712,
+    "jovens": 4440,
+    "area": 3941.904,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 70,
+        "nome": "Paulo Umbelino Ferreira"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2634,
+        "nome": "Liberdade e Segredo"
+      }
+    ]
+  },
+  {
+    "ibge": 1501808,
+    "cidade": "Breves",
+    "local": [
+      -1.6913,
+      -50.483101
+    ],
+    "regiao": 1,
+    "populacao": 106968,
+    "jovens": 11998,
+    "area": 9566.572,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 32,
+        "nome": "Fraternidade e Lavor Brevense"
+      }
+    ]
+  },
+  {
+    "ibge": 1501907,
+    "cidade": "Bujaru",
+    "local": [
+      -1.5151,
+      -48.046398
+    ],
+    "regiao": 0,
+    "populacao": 24383,
+    "jovens": 2433,
+    "area": 994.691,
+    "lojas": []
+  },
+  {
+    "ibge": 1502004,
+    "cidade": "Cachoeira do Arari",
+    "local": [
+      -1.0098,
+      -48.961201
+    ],
+    "regiao": 0,
+    "populacao": 23981,
+    "jovens": 2208,
+    "area": 3100.261,
+    "lojas": []
+  },
+  {
+    "ibge": 1501956,
+    "cidade": "Cachoeira do Piriá",
+    "local": [
+      -1.7584,
+      -46.5439
+    ],
+    "regiao": 0,
+    "populacao": 19630,
+    "jovens": 2153,
+    "area": 2419.6,
+    "lojas": []
+  },
+  {
+    "ibge": 1502103,
+    "cidade": "Cametá",
+    "local": [
+      -2.2431,
+      -49.497898
+    ],
+    "regiao": 1,
+    "populacao": 134184,
+    "jovens": 13605,
+    "area": 3081.367,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 1705,
+        "nome": "Aurora Cametaense"
+      }
+    ]
+  },
+  {
+    "ibge": 1502152,
+    "cidade": "Canaã dos Carajás",
+    "local": [
+      -6.5318,
+      -49.8498
+    ],
+    "regiao": 2,
+    "populacao": 77079,
+    "jovens": 6629,
+    "area": 3146.821,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 78,
+        "nome": "Estrela de Canaã"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4250,
+        "nome": "Cavaleiros do Sol"
+      }
+    ]
+  },
+  {
+    "ibge": 1502202,
+    "cidade": "Capanema",
+    "local": [
+      -1.194,
+      -47.178799
+    ],
+    "regiao": 5,
+    "populacao": 70394,
+    "jovens": 5729,
+    "area": 621.483,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 20,
+        "nome": "Lealdade"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4749,
+        "nome": "Barão de Capanema"
+      }
+    ]
+  },
+  {
+    "ibge": 1502301,
+    "cidade": "Capitão Poço",
+    "local": [
+      -1.7449,
+      -47.0644
+    ],
+    "regiao": 5,
+    "populacao": 56506,
+    "jovens": 5233,
+    "area": 2901.026,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 1985,
+        "nome": "Aurora Capitão Poçense"
+      }
+    ]
+  },
+  {
+    "ibge": 1502400,
+    "cidade": "Castanhal",
+    "local": [
+      -1.2941,
+      -47.926399
+    ],
+    "regiao": 5,
+    "populacao": 192256,
+    "jovens": 15550,
+    "area": 1029.3,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 79,
+        "nome": "José de Moura Pina"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 28,
+        "nome": "Luz e Fraternidade Castanhalense"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 52,
+        "nome": "Rei Salomão"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 3742,
+        "nome": "Rei Davi"
+      }
+    ]
+  },
+  {
+    "ibge": 1502509,
+    "cidade": "Chaves",
+    "local": [
+      -0.1644,
+      -49.981499
+    ],
+    "regiao": 0,
+    "populacao": 20757,
+    "jovens": 2411,
+    "area": 12534.995,
+    "lojas": []
+  },
+  {
+    "ibge": 1502608,
+    "cidade": "Colares",
+    "local": [
+      -0.9305,
+      -48.288502
+    ],
+    "regiao": 0,
+    "populacao": 12868,
+    "jovens": 1169,
+    "area": 384.068,
+    "lojas": []
+  },
+  {
+    "ibge": 1502707,
+    "cidade": "Conceição do Araguaia",
+    "local": [
+      -8.2712,
+      -49.2705
+    ],
+    "regiao": 4,
+    "populacao": 44617,
+    "jovens": 3839,
+    "area": 5829.482,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 84,
+        "nome": "Virtude e Saber"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1911,
+        "nome": "Estrela do Araguaia"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2363,
+        "nome": "Fraternidade do Araguaia"
+      }
+    ]
+  },
+  {
+    "ibge": 1502756,
+    "cidade": "Concórdia do Pará",
+    "local": [
+      -1.9941,
+      -47.9454
+    ],
+    "regiao": 0,
+    "populacao": 26881,
+    "jovens": 2802,
+    "area": 700.59,
+    "lojas": []
+  },
+  {
+    "ibge": 1502764,
+    "cidade": "Cumaru do Norte",
+    "local": [
+      -7.8105,
+      -50.765598
+    ],
+    "regiao": 0,
+    "populacao": 14036,
+    "jovens": 1300,
+    "area": 17085.001,
+    "lojas": []
+  },
+  {
+    "ibge": 1502772,
+    "cidade": "Curionópolis",
+    "local": [
+      -6.098,
+      -49.6049
+    ],
+    "regiao": 0,
+    "populacao": 19950,
+    "jovens": 1833,
+    "area": 2369.096,
+    "lojas": []
+  },
+  {
+    "ibge": 1502806,
+    "cidade": "Curralinho",
+    "local": [
+      -1.8141,
+      -49.797798
+    ],
+    "regiao": 0,
+    "populacao": 33903,
+    "jovens": 4021,
+    "area": 3617.252,
+    "lojas": []
+  },
+  {
+    "ibge": 1502855,
+    "cidade": "Curuá",
+    "local": [
+      -1.8885,
+      -55.119202
+    ],
+    "regiao": 3,
+    "populacao": 14117,
+    "jovens": 1531,
+    "area": 1431.134,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 105,
+        "nome": "Templários de Curuá"
+      }
+    ]
+  },
+  {
+    "ibge": 1502905,
+    "cidade": "Curuçá",
+    "local": [
+      -0.7298,
+      -47.848999
+    ],
+    "regiao": 0,
+    "populacao": 41262,
+    "jovens": 3681,
+    "area": 676.322,
+    "lojas": []
+  },
+  {
+    "ibge": 1502939,
+    "cidade": "Dom Eliseu",
+    "local": [
+      -4.299,
+      -47.555698
+    ],
+    "regiao": 6,
+    "populacao": 58484,
+    "jovens": 5414,
+    "area": 5268.809,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 48,
+        "nome": "União e Fraternidade José Bandeira Neto"
+      }
+    ]
+  },
+  {
+    "ibge": 1502954,
+    "cidade": "Eldorado do Carajás",
+    "local": [
+      -6.1032,
+      -49.371899
+    ],
+    "regiao": 2,
+    "populacao": 28192,
+    "jovens": 2846,
+    "area": 2956.691,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 83,
+        "nome": "Paz e Concórdia"
+      }
+    ]
+  },
+  {
+    "ibge": 1503002,
+    "cidade": "Faro",
+    "local": [
+      -2.1744,
+      -56.7467
+    ],
+    "regiao": 0,
+    "populacao": 8728,
+    "jovens": 916,
+    "area": 11771.669,
+    "lojas": []
+  },
+  {
+    "ibge": 1503044,
+    "cidade": "Floresta do Araguaia",
+    "local": [
+      -7.5627,
+      -49.705799
+    ],
+    "regiao": 4,
+    "populacao": 17898,
+    "jovens": 1661,
+    "area": 3444.285,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 80,
+        "nome": "União e Justiça de Floresta"
+      }
+    ]
+  },
+  {
+    "ibge": 1503077,
+    "cidade": "Garrafão do Norte",
+    "local": [
+      -1.9368,
+      -47.046299
+    ],
+    "regiao": 0,
+    "populacao": 24703,
+    "jovens": 2470,
+    "area": 1608.014,
+    "lojas": []
+  },
+  {
+    "ibge": 1503093,
+    "cidade": "Goianésia do Pará",
+    "local": [
+      -3.8385,
+      -49.099201
+    ],
+    "regiao": 2,
+    "populacao": 26362,
+    "jovens": 2492,
+    "area": 7023.948,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 2728,
+        "nome": "Fernando Cabral de Melo"
+      }
+    ]
+  },
+  {
+    "ibge": 1503101,
+    "cidade": "Gurupá",
+    "local": [
+      -1.4068,
+      -51.647999
+    ],
+    "regiao": 0,
+    "populacao": 31786,
+    "jovens": 3653,
+    "area": 8570.286,
+    "lojas": []
+  },
+  {
+    "ibge": 1503200,
+    "cidade": "Igarapé-Açu",
+    "local": [
+      -1.1279,
+      -47.624401
+    ],
+    "regiao": 5,
+    "populacao": 35797,
+    "jovens": 3008,
+    "area": 785.983,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 7,
+        "nome": "Resistência"
+      }
+    ]
+  },
+  {
+    "ibge": 1503309,
+    "cidade": "Igarapé-Miri",
+    "local": [
+      -1.9727,
+      -48.962299
+    ],
+    "regiao": 0,
+    "populacao": 64831,
+    "jovens": 6519,
+    "area": 1996.79,
+    "lojas": []
+  },
+  {
+    "ibge": 1503408,
+    "cidade": "Inhangapi",
+    "local": [
+      -1.4308,
+      -47.910099
+    ],
+    "regiao": 0,
+    "populacao": 10325,
+    "jovens": 925,
+    "area": 472.605,
+    "lojas": []
+  },
+  {
+    "ibge": 1503457,
+    "cidade": "Ipixuna do Pará",
+    "local": [
+      -2.5546,
+      -47.495201
+    ],
+    "regiao": 0,
+    "populacao": 30329,
+    "jovens": 3198,
+    "area": 5215.555,
+    "lojas": []
+  },
+  {
+    "ibge": 1503507,
+    "cidade": "Irituia",
+    "local": [
+      -1.7711,
+      -47.437302
+    ],
+    "regiao": 5,
+    "populacao": 30955,
+    "jovens": 3030,
+    "area": 1385.209,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 99,
+        "nome": "Guardiões da Fênix"
+      }
+    ]
+  },
+  {
+    "ibge": 1503606,
+    "cidade": "Itaituba",
+    "local": [
+      -4.2775,
+      -55.987301
+    ],
+    "regiao": 3,
+    "populacao": 123314,
+    "jovens": 10503,
+    "area": 62042.472,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 42,
+        "nome": "Acácia do Tapajós"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4965,
+        "nome": "Aurora do Tapajós"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4719,
+        "nome": "Cabedal da Amazônia"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4266,
+        "nome": "Construtores da Arte Real"
+      }
+    ]
+  },
+  {
+    "ibge": 1503705,
+    "cidade": "Itupiranga",
+    "local": [
+      -5.1345,
+      -49.328098
+    ],
+    "regiao": 2,
+    "populacao": 49754,
+    "jovens": 5059,
+    "area": 7880.109,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 100,
+        "nome": "Estrela da Transamazônica"
+      }
+    ]
+  },
+  {
+    "ibge": 1503754,
+    "cidade": "Jacareacanga",
+    "local": [
+      -6.2221,
+      -57.756401
+    ],
+    "regiao": 0,
+    "populacao": 24042,
+    "jovens": 2748,
+    "area": 53304.563,
+    "lojas": []
+  },
+  {
+    "ibge": 1503804,
+    "cidade": "Jacundá",
+    "local": [
+      -4.4476,
+      -49.112202
+    ],
+    "regiao": 2,
+    "populacao": 37707,
+    "jovens": 3488,
+    "area": 2008.315,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 49,
+        "nome": "Acácia de Jacundá"
+      }
+    ]
+  },
+  {
+    "ibge": 1503903,
+    "cidade": "Juruti",
+    "local": [
+      -2.158,
+      -56.094799
+    ],
+    "regiao": 3,
+    "populacao": 50881,
+    "jovens": 5639,
+    "area": 8305.454,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 2027,
+        "nome": "General Adalberto Coelho da Silva"
+      }
+    ]
+  },
+  {
+    "ibge": 1504000,
+    "cidade": "Limoeiro do Ajuru",
+    "local": [
+      -1.8948,
+      -49.381199
+    ],
+    "regiao": 0,
+    "populacao": 29569,
+    "jovens": 2981,
+    "area": 1490.186,
+    "lojas": []
+  },
+  {
+    "ibge": 1504059,
+    "cidade": "Mãe do Rio",
+    "local": [
+      -2.0543,
+      -47.545601
+    ],
+    "regiao": 5,
+    "populacao": 34353,
+    "jovens": 3065,
+    "area": 469.341,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 38,
+        "nome": "Luz e Fraternidade"
+      }
+    ]
+  },
+  {
+    "ibge": 1504109,
+    "cidade": "Magalhães Barata",
+    "local": [
+      -0.7947,
+      -47.5989
+    ],
+    "regiao": 0,
+    "populacao": 8115,
+    "jovens": 768,
+    "area": 323.984,
+    "lojas": []
+  },
+  {
+    "ibge": 1504208,
+    "cidade": "Marabá",
+    "local": [
+      -5.3478,
+      -49.0984
+    ],
+    "regiao": 2,
+    "populacao": 266533,
+    "jovens": 24077,
+    "area": 15128.058,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 6,
+        "nome": "Firmeza e Humanidade Marabaense"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 94,
+        "nome": "PGM Wagner Spíndola de Ataíde"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 44,
+        "nome": "Pioneira da Transamazônica"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2219,
+        "nome": "Trabalho e Silêncio"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4188,
+        "nome": "Aurora de Marabá"
+      }
+    ]
+  },
+  {
+    "ibge": 1504307,
+    "cidade": "Maracanã",
+    "local": [
+      -0.763,
+      -47.456402
+    ],
+    "regiao": 0,
+    "populacao": 25971,
+    "jovens": 2396,
+    "area": 807.628,
+    "lojas": []
+  },
+  {
+    "ibge": 1504406,
+    "cidade": "Marapanim",
+    "local": [
+      -0.7163,
+      -47.699299
+    ],
+    "regiao": 0,
+    "populacao": 26573,
+    "jovens": 2189,
+    "area": 804.625,
+    "lojas": []
+  },
+  {
+    "ibge": 1504422,
+    "cidade": "Marituba",
+    "local": [
+      -1.3646,
+      -48.3368
+    ],
+    "regiao": 0,
+    "populacao": 111785,
+    "jovens": 9357,
+    "area": 103.214,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 106,
+        "nome": "Obreiros da Ferrovia"
+      }
+    ]
+  },
+  {
+    "ibge": 1504455,
+    "cidade": "Medicilândia",
+    "local": [
+      -3.4465,
+      -52.8895
+    ],
+    "regiao": 3,
+    "populacao": 27094,
+    "jovens": 2549,
+    "area": 8272.629,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 4829,
+        "nome": "Medicilândia Terra Abençoada"
+      }
+    ]
+  },
+  {
+    "ibge": 1504505,
+    "cidade": "Melgaço",
+    "local": [
+      -1.8072,
+      -50.712898
+    ],
+    "regiao": 0,
+    "populacao": 27881,
+    "jovens": 3668,
+    "area": 6774.065,
+    "lojas": []
+  },
+  {
+    "ibge": 1504604,
+    "cidade": "Mocajuba",
+    "local": [
+      -2.5819,
+      -49.510201
+    ],
+    "regiao": 1,
+    "populacao": 27198,
+    "jovens": 2708,
+    "area": 871.171,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 2539,
+        "nome": "Estrela do Tocantins"
+      }
+    ]
+  },
+  {
+    "ibge": 1504703,
+    "cidade": "Moju",
+    "local": [
+      -1.8844,
+      -48.767899
+    ],
+    "regiao": 1,
+    "populacao": 84094,
+    "jovens": 8424,
+    "area": 9094.139,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 88,
+        "nome": "Jardim das Acácias"
+      }
+    ]
+  },
+  {
+    "ibge": 1504752,
+    "cidade": "Mojuí dos Campos",
+    "local": [
+      -2.6821,
+      -54.6418
+    ],
+    "regiao": 0,
+    "populacao": 23501,
+    "jovens": 2160,
+    "area": 4988.236,
+    "lojas": []
+  },
+  {
+    "ibge": 1504802,
+    "cidade": "Monte Alegre",
+    "local": [
+      -2.0051,
+      -54.067699
+    ],
+    "regiao": 3,
+    "populacao": 60012,
+    "jovens": 5502,
+    "area": 18152.559,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 59,
+        "nome": "Força do Mirante"
+      }
+    ]
+  },
+  {
+    "ibge": 1504901,
+    "cidade": "Muaná",
+    "local": [
+      -1.529,
+      -49.217602
+    ],
+    "regiao": 0,
+    "populacao": 45368,
+    "jovens": 4517,
+    "area": 3763.337,
+    "lojas": []
+  },
+  {
+    "ibge": 1504950,
+    "cidade": "Nova Esperança do Piriá",
+    "local": [
+      -2.2709,
+      -46.967098
+    ],
+    "regiao": 0,
+    "populacao": 20478,
+    "jovens": 2138,
+    "area": 2808.195,
+    "lojas": []
+  },
+  {
+    "ibge": 1504976,
+    "cidade": "Nova Ipixuna",
+    "local": [
+      -4.9113,
+      -49.074001
+    ],
+    "regiao": 2,
+    "populacao": 13955,
+    "jovens": 1267,
+    "area": 1564.184,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 98,
+        "nome": "Estrela do Oriente"
+      }
+    ]
+  },
+  {
+    "ibge": 1505007,
+    "cidade": "Nova Timboteua",
+    "local": [
+      -1.206,
+      -47.387699
+    ],
+    "regiao": 0,
+    "populacao": 12806,
+    "jovens": 1037,
+    "area": 489.853,
+    "lojas": []
+  },
+  {
+    "ibge": 1505031,
+    "cidade": "Novo Progresso",
+    "local": [
+      -7.0382,
+      -55.406799
+    ],
+    "regiao": 3,
+    "populacao": 33638,
+    "jovens": 2870,
+    "area": 38162.002,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 3502,
+        "nome": "Esperança e Progresso"
+      }
+    ]
+  },
+  {
+    "ibge": 1505064,
+    "cidade": "Novo Repartimento",
+    "local": [
+      -4.2485,
+      -49.951401
+    ],
+    "regiao": 2,
+    "populacao": 60732,
+    "jovens": 6215,
+    "area": 15398.723,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 71,
+        "nome": "Obreiros da Paz"
+      }
+    ]
+  },
+  {
+    "ibge": 1505106,
+    "cidade": "Óbidos",
+    "local": [
+      -1.9166,
+      -55.5158
+    ],
+    "regiao": 3,
+    "populacao": 52229,
+    "jovens": 5423,
+    "area": 28011.041,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 19,
+        "nome": "Força e Harmonia"
+      }
+    ]
+  },
+  {
+    "ibge": 1505205,
+    "cidade": "Oeiras do Pará",
+    "local": [
+      -2.0036,
+      -49.854599
+    ],
+    "regiao": 0,
+    "populacao": 33844,
+    "jovens": 3957,
+    "area": 3852.291,
+    "lojas": []
+  },
+  {
+    "ibge": 1505304,
+    "cidade": "Oriximiná",
+    "local": [
+      -1.7697,
+      -55.866402
+    ],
+    "regiao": 3,
+    "populacao": 68294,
+    "jovens": 7118,
+    "area": 107613.838,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 33,
+        "nome": "Vitória Régia"
+      }
+    ]
+  },
+  {
+    "ibge": 1505403,
+    "cidade": "Ourém",
+    "local": [
+      -1.5508,
+      -47.113899
+    ],
+    "regiao": 0,
+    "populacao": 17855,
+    "jovens": 1658,
+    "area": 561.71,
+    "lojas": []
+  },
+  {
+    "ibge": 1505437,
+    "cidade": "Ourilândia do Norte",
+    "local": [
+      -6.7543,
+      -51.0672
+    ],
+    "regiao": 4,
+    "populacao": 32467,
+    "jovens": 3058,
+    "area": 14410.567,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 68,
+        "nome": "Força e União Ourilandense"
+      }
+    ]
+  },
+  {
+    "ibge": 1505486,
+    "cidade": "Pacajá",
+    "local": [
+      -3.8303,
+      -50.640598
+    ],
+    "regiao": 2,
+    "populacao": 41097,
+    "jovens": 3989,
+    "area": 11832.323,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 73,
+        "nome": "Estrela do Pacajá"
+      }
+    ]
+  },
+  {
+    "ibge": 1505494,
+    "cidade": "Palestina do Pará",
+    "local": [
+      -5.7475,
+      -48.316502
+    ],
+    "regiao": 0,
+    "populacao": 6885,
+    "jovens": 677,
+    "area": 984.362,
+    "lojas": []
+  },
+  {
+    "ibge": 1505502,
+    "cidade": "Paragominas",
+    "local": [
+      -3.0,
+      -47.3554
+    ],
+    "regiao": 6,
+    "populacao": 105550,
+    "jovens": 9810,
+    "area": 19342.565,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 104,
+        "nome": "Benjamin Franklin"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 34,
+        "nome": "Gonçalves Ledo"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4077,
+        "nome": "Irmão Valdez Pereira"
+      }
+    ]
+  },
+  {
+    "ibge": 1505536,
+    "cidade": "Parauapebas",
+    "local": [
+      -6.0713,
+      -49.8885
+    ],
+    "regiao": 2,
+    "populacao": 267836,
+    "jovens": 23639,
+    "area": 6885.794,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 111,
+        "nome": "Humildade e Lealdade"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 61,
+        "nome": "Lealdade e Justiça"
+      },
+      {
+        "potencia": "GLEPA",
+        "numero": 58,
+        "nome": "União e Fraternidade de Carajás"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2643,
+        "nome": "Trabalho e Progresso"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4320,
+        "nome": "Cavaleiros da Justiça"
+      }
+    ]
+  },
+  {
+    "ibge": 1505551,
+    "cidade": "Pau d'Arco",
+    "local": [
+      -7.8304,
+      -50.040199
+    ],
+    "regiao": 0,
+    "populacao": 6931,
+    "jovens": 597,
+    "area": 1671.419,
+    "lojas": []
+  },
+  {
+    "ibge": 1505601,
+    "cidade": "Peixe-Boi",
+    "local": [
+      -1.1935,
+      -47.316898
+    ],
+    "regiao": 0,
+    "populacao": 8285,
+    "jovens": 696,
+    "area": 450.224,
+    "lojas": []
+  },
+  {
+    "ibge": 1505635,
+    "cidade": "Piçarra",
+    "local": [
+      -6.4431,
+      -48.862801
+    ],
+    "regiao": 0,
+    "populacao": 12832,
+    "jovens": 1193,
+    "area": 3312.708,
+    "lojas": []
+  },
+  {
+    "ibge": 1505650,
+    "cidade": "Placas",
+    "local": [
+      -3.8641,
+      -54.216
+    ],
+    "regiao": 3,
+    "populacao": 18668,
+    "jovens": 1780,
+    "area": 7173.194,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 90,
+        "nome": "Templários de Salomão"
+      }
+    ]
+  },
+  {
+    "ibge": 1505700,
+    "cidade": "Ponta de Pedras",
+    "local": [
+      -1.3938,
+      -48.871201
+    ],
+    "regiao": 0,
+    "populacao": 24984,
+    "jovens": 2543,
+    "area": 3363.749,
+    "lojas": []
+  },
+  {
+    "ibge": 1505809,
+    "cidade": "Portel",
+    "local": [
+      -1.9391,
+      -50.823799
+    ],
+    "regiao": 0,
+    "populacao": 62503,
+    "jovens": 7514,
+    "area": 25384.96,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 108,
+        "nome": "Othon Alves Fialho"
+      }
+    ]
+  },
+  {
+    "ibge": 1505908,
+    "cidade": "Porto de Moz",
+    "local": [
+      -1.7541,
+      -52.2397
+    ],
+    "regiao": 0,
+    "populacao": 40597,
+    "jovens": 4409,
+    "area": 17423.017,
+    "lojas": []
+  },
+  {
+    "ibge": 1506005,
+    "cidade": "Prainha",
+    "local": [
+      -1.8073,
+      -53.480598
+    ],
+    "regiao": 0,
+    "populacao": 35577,
+    "jovens": 3735,
+    "area": 14786.953,
+    "lojas": []
+  },
+  {
+    "ibge": 1506104,
+    "cidade": "Primavera",
+    "local": [
+      -0.9403,
+      -47.117199
+    ],
+    "regiao": 0,
+    "populacao": 10851,
+    "jovens": 940,
+    "area": 258.6,
+    "lojas": []
+  },
+  {
+    "ibge": 1506112,
+    "cidade": "Quatipuru",
+    "local": [
+      -0.8987,
+      -47.005001
+    ],
+    "regiao": 0,
+    "populacao": 11524,
+    "jovens": 1083,
+    "area": 302.939,
+    "lojas": []
+  },
+  {
+    "ibge": 1506138,
+    "cidade": "Redenção",
+    "local": [
+      -8.0362,
+      -50.035702
+    ],
+    "regiao": 4,
+    "populacao": 85597,
+    "jovens": 6979,
+    "area": 3823.809,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 64,
+        "nome": "União e Trabalho"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1986,
+        "nome": "Liberdade e Justiça de Redenção"
+      }
+    ]
+  },
+  {
+    "ibge": 1506161,
+    "cidade": "Rio Maria",
+    "local": [
+      -7.3144,
+      -50.0466
+    ],
+    "regiao": 4,
+    "populacao": 18384,
+    "jovens": 1536,
+    "area": 4114.627,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 63,
+        "nome": "Colunas da Justiça"
+      }
+    ]
+  },
+  {
+    "ibge": 1506187,
+    "cidade": "Rondon do Pará",
+    "local": [
+      -4.779,
+      -48.066799
+    ],
+    "regiao": 6,
+    "populacao": 53143,
+    "jovens": 4175,
+    "area": 8246.394,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 36,
+        "nome": "Luz e Caridade Rondonense"
+      }
+    ]
+  },
+  {
+    "ibge": 1506195,
+    "cidade": "Rurópolis",
+    "local": [
+      -4.0973,
+      -54.907902
+    ],
+    "regiao": 3,
+    "populacao": 35769,
+    "jovens": 3306,
+    "area": 7021.321,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 81,
+        "nome": "Fraternidade e Luz de Rurópolis"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4862,
+        "nome": "Ruropolense"
+      }
+    ]
+  },
+  {
+    "ibge": 1506203,
+    "cidade": "Salinópolis",
+    "local": [
+      -0.6145,
+      -47.356499
+    ],
+    "regiao": 5,
+    "populacao": 44772,
+    "jovens": 3795,
+    "area": 226.12,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 97,
+        "nome": "Atalaia do Atlântico"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4847,
+        "nome": "Cavaleiros de Cristo"
+      }
+    ]
+  },
+  {
+    "ibge": 1506302,
+    "cidade": "Salvaterra",
+    "local": [
+      -0.7554,
+      -48.5149
+    ],
+    "regiao": 0,
+    "populacao": 24129,
+    "jovens": 2114,
+    "area": 918.563,
+    "lojas": []
+  },
+  {
+    "ibge": 1506351,
+    "cidade": "Santa Bárbara do Pará",
+    "local": [
+      -1.2285,
+      -48.291801
+    ],
+    "regiao": 0,
+    "populacao": 21087,
+    "jovens": 1892,
+    "area": 278.154,
+    "lojas": []
+  },
+  {
+    "ibge": 1506401,
+    "cidade": "Santa Cruz do Arari",
+    "local": [
+      -0.6644,
+      -49.171501
+    ],
+    "regiao": 0,
+    "populacao": 7445,
+    "jovens": 844,
+    "area": 1076.652,
+    "lojas": []
+  },
+  {
+    "ibge": 1506500,
+    "cidade": "Santa Izabel do Pará",
+    "local": [
+      -1.2988,
+      -48.164902
+    ],
+    "regiao": 5,
+    "populacao": 73019,
+    "jovens": 5504,
+    "area": 717.662,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 37,
+        "nome": "Unidade Izabelense"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4365,
+        "nome": "Acácia Izabelense"
+      }
+    ]
+  },
+  {
+    "ibge": 1506559,
+    "cidade": "Santa Luzia do Pará",
+    "local": [
+      -1.5247,
+      -46.897999
+    ],
+    "regiao": 0,
+    "populacao": 20370,
+    "jovens": 1974,
+    "area": 1346.502,
+    "lojas": []
+  },
+  {
+    "ibge": 1506583,
+    "cidade": "Santa Maria das Barreiras",
+    "local": [
+      -8.8711,
+      -49.716301
+    ],
+    "regiao": 0,
+    "populacao": 16548,
+    "jovens": 1515,
+    "area": 10330.214,
+    "lojas": []
+  },
+  {
+    "ibge": 1506609,
+    "cidade": "Santa Maria do Pará",
+    "local": [
+      -1.3497,
+      -47.575699
+    ],
+    "regiao": 0,
+    "populacao": 24624,
+    "jovens": 1986,
+    "area": 457.724,
+    "lojas": []
+  },
+  {
+    "ibge": 1506708,
+    "cidade": "Santana do Araguaia",
+    "local": [
+      -9.3395,
+      -50.337002
+    ],
+    "regiao": 4,
+    "populacao": 32413,
+    "jovens": 2929,
+    "area": 11591.441,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 93,
+        "nome": "União e Vitória"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2430,
+        "nome": "Príncipes do Oriente"
+      }
+    ]
+  },
+  {
+    "ibge": 1506807,
+    "cidade": "Santarém",
+    "local": [
+      -2.4385,
+      -54.715698
+    ],
+    "regiao": 3,
+    "populacao": 331942,
+    "jovens": 30148,
+    "area": 17898.389,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 17,
+        "nome": "Firmeza e Harmonia Santarena"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2718,
+        "nome": "Esperança dos Tapajós"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4733,
+        "nome": "20 de Agosto"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4923,
+        "nome": "Universitária Virtus et Labor"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2567,
+        "nome": "Acácia do Amazonas"
+      }
+    ]
+  },
+  {
+    "ibge": 1506906,
+    "cidade": "Santarém Novo",
+    "local": [
+      -0.9287,
+      -47.398899
+    ],
+    "regiao": 0,
+    "populacao": 6116,
+    "jovens": 554,
+    "area": 229.51,
+    "lojas": []
+  },
+  {
+    "ibge": 1507003,
+    "cidade": "Santo Antônio do Tauá",
+    "local": [
+      -1.1521,
+      -48.129799
+    ],
+    "regiao": 0,
+    "populacao": 27461,
+    "jovens": 2453,
+    "area": 537.618,
+    "lojas": []
+  },
+  {
+    "ibge": 1507102,
+    "cidade": "São Caetano de Odivelas",
+    "local": [
+      -0.7475,
+      -48.019798
+    ],
+    "regiao": 0,
+    "populacao": 16666,
+    "jovens": 1423,
+    "area": 464.166,
+    "lojas": []
+  },
+  {
+    "ibge": 1507151,
+    "cidade": "São Domingos do Araguaia",
+    "local": [
+      -5.5409,
+      -48.7304
+    ],
+    "regiao": 2,
+    "populacao": 21092,
+    "jovens": 2088,
+    "area": 1392.464,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 43,
+        "nome": "Nova Acácia do Araguaia"
+      }
+    ]
+  },
+  {
+    "ibge": 1507201,
+    "cidade": "São Domingos do Capim",
+    "local": [
+      -1.6747,
+      -47.7752
+    ],
+    "regiao": 0,
+    "populacao": 30599,
+    "jovens": 3571,
+    "area": 1686.765,
+    "lojas": []
+  },
+  {
+    "ibge": 1507300,
+    "cidade": "São Félix do Xingu",
+    "local": [
+      -6.6424,
+      -51.994301
+    ],
+    "regiao": 4,
+    "populacao": 65418,
+    "jovens": 5945,
+    "area": 84212.903,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 69,
+        "nome": "Estrela do Xingu"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4911,
+        "nome": "Templários & Guildas de Água Azul do Norte"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 3943,
+        "nome": "Obreiros da Paz"
+      }
+    ]
+  },
+  {
+    "ibge": 1507409,
+    "cidade": "São Francisco do Pará",
+    "local": [
+      -1.1697,
+      -47.797298
+    ],
+    "regiao": 0,
+    "populacao": 14894,
+    "jovens": 1279,
+    "area": 479.441,
+    "lojas": []
+  },
+  {
+    "ibge": 1507458,
+    "cidade": "São Geraldo do Araguaia",
+    "local": [
+      -6.3874,
+      -48.5611
+    ],
+    "regiao": 0,
+    "populacao": 24255,
+    "jovens": 2112,
+    "area": 3168.384,
+    "lojas": []
+  },
+  {
+    "ibge": 1507466,
+    "cidade": "São João da Ponta",
+    "local": [
+      -0.8489,
+      -47.9226
+    ],
+    "regiao": 0,
+    "populacao": 4430,
+    "jovens": 404,
+    "area": 195.918,
+    "lojas": []
+  },
+  {
+    "ibge": 1507474,
+    "cidade": "São João de Pirabas",
+    "local": [
+      -0.7688,
+      -47.174198
+    ],
+    "regiao": 0,
+    "populacao": 20689,
+    "jovens": 1899,
+    "area": 668.434,
+    "lojas": []
+  },
+  {
+    "ibge": 1507508,
+    "cidade": "São João do Araguaia",
+    "local": [
+      -5.3555,
+      -48.788898
+    ],
+    "regiao": 0,
+    "populacao": 13664,
+    "jovens": 1368,
+    "area": 1279.889,
+    "lojas": []
+  },
+  {
+    "ibge": 1507607,
+    "cidade": "São Miguel do Guamá",
+    "local": [
+      -1.6245,
+      -47.485001
+    ],
+    "regiao": 5,
+    "populacao": 52894,
+    "jovens": 5018,
+    "area": 1094.564,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 46,
+        "nome": "Antonio Alvino da Silva"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 4773,
+        "nome": "Boaz"
+      }
+    ]
+  },
+  {
+    "ibge": 1507706,
+    "cidade": "São Sebastião da Boa Vista",
+    "local": [
+      -1.7184,
+      -49.5326
+    ],
+    "regiao": 0,
+    "populacao": 25643,
+    "jovens": 2650,
+    "area": 1632.251,
+    "lojas": []
+  },
+  {
+    "ibge": 1507755,
+    "cidade": "Sapucaia",
+    "local": [
+      -6.9429,
+      -49.699699
+    ],
+    "regiao": 0,
+    "populacao": 5847,
+    "jovens": 560,
+    "area": 1298.19,
+    "lojas": []
+  },
+  {
+    "ibge": 1507805,
+    "cidade": "Senador José Porfírio",
+    "local": [
+      -2.5915,
+      -51.9548
+    ],
+    "regiao": 0,
+    "populacao": 22576,
+    "jovens": 2316,
+    "area": 14419.916,
+    "lojas": []
+  },
+  {
+    "ibge": 1507904,
+    "cidade": "Soure",
+    "local": [
+      -0.7293,
+      -48.520699
+    ],
+    "regiao": 1,
+    "populacao": 24204,
+    "jovens": 2172,
+    "area": 2857.349,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 5,
+        "nome": "Firmeza e Fraternidade Sourense"
+      }
+    ]
+  },
+  {
+    "ibge": 1507953,
+    "cidade": "Tailândia",
+    "local": [
+      -2.9464,
+      -48.9533
+    ],
+    "regiao": 6,
+    "populacao": 72493,
+    "jovens": 7375,
+    "area": 4430.477,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 2538,
+        "nome": "União e Segredo"
+      }
+    ]
+  },
+  {
+    "ibge": 1507961,
+    "cidade": "Terra Alta",
+    "local": [
+      -1.0392,
+      -47.907398
+    ],
+    "regiao": 0,
+    "populacao": 10400,
+    "jovens": 927,
+    "area": 204.97,
+    "lojas": []
+  },
+  {
+    "ibge": 1507979,
+    "cidade": "Terra Santa",
+    "local": [
+      -2.1107,
+      -56.491699
+    ],
+    "regiao": 3,
+    "populacao": 18782,
+    "jovens": 1691,
+    "area": 1895.883,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 89,
+        "nome": "Força e União Terra Santense"
+      }
+    ]
+  },
+  {
+    "ibge": 1508001,
+    "cidade": "Tomé-Açu",
+    "local": [
+      -2.4208,
+      -48.151001
+    ],
+    "regiao": 6,
+    "populacao": 67585,
+    "jovens": 6678,
+    "area": 5145.361,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 40,
+        "nome": "Renascença de Tomé-Açu"
+      }
+    ]
+  },
+  {
+    "ibge": 1508035,
+    "cidade": "Tracuateua",
+    "local": [
+      -1.0745,
+      -46.903198
+    ],
+    "regiao": 0,
+    "populacao": 28595,
+    "jovens": 2826,
+    "area": 868.025,
+    "lojas": []
+  },
+  {
+    "ibge": 1508050,
+    "cidade": "Trairão",
+    "local": [
+      -4.7039,
+      -55.996399
+    ],
+    "regiao": 3,
+    "populacao": 15242,
+    "jovens": 1412,
+    "area": 11991.085,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 4883,
+        "nome": "Obreiros do Trairão"
+      }
+    ]
+  },
+  {
+    "ibge": 1508084,
+    "cidade": "Tucumã",
+    "local": [
+      -6.7532,
+      -51.155201
+    ],
+    "regiao": 4,
+    "populacao": 39550,
+    "jovens": 3260,
+    "area": 2512.594,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 55,
+        "nome": "Estrela de Tucumã"
+      }
+    ]
+  },
+  {
+    "ibge": 1508100,
+    "cidade": "Tucuruí",
+    "local": [
+      -3.7662,
+      -49.6702
+    ],
+    "regiao": 2,
+    "populacao": 91306,
+    "jovens": 8379,
+    "area": 2084.289,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 47,
+        "nome": "Antonio Alves Martins"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 1910,
+        "nome": "Luz e Liberdade Tucuruiense"
+      }
+    ]
+  },
+  {
+    "ibge": 1508126,
+    "cidade": "Ulianópolis",
+    "local": [
+      -3.7452,
+      -47.498798
+    ],
+    "regiao": 6,
+    "populacao": 37972,
+    "jovens": 2887,
+    "area": 5088.468,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 65,
+        "nome": "União e Vitória de Ulianópolis"
+      }
+    ]
+  },
+  {
+    "ibge": 1508159,
+    "cidade": "Uruará",
+    "local": [
+      -3.7235,
+      -53.734501
+    ],
+    "regiao": 3,
+    "populacao": 43558,
+    "jovens": 4072,
+    "area": 10791.406,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 60,
+        "nome": "Estrela do Uruará"
+      }
+    ]
+  },
+  {
+    "ibge": 1508209,
+    "cidade": "Vigia",
+    "local": [
+      -0.8524,
+      -48.144798
+    ],
+    "regiao": 0,
+    "populacao": 50832,
+    "jovens": 4366,
+    "area": 401.589,
+    "lojas": []
+  },
+  {
+    "ibge": 1508308,
+    "cidade": "Viseu",
+    "local": [
+      -1.2086,
+      -46.137402
+    ],
+    "regiao": 0,
+    "populacao": 58692,
+    "jovens": 6855,
+    "area": 4972.897,
+    "lojas": []
+  },
+  {
+    "ibge": 1508357,
+    "cidade": "Vitória do Xingu",
+    "local": [
+      -2.8826,
+      -52.0131
+    ],
+    "regiao": 0,
+    "populacao": 15607,
+    "jovens": 1514,
+    "area": 3089.537,
+    "lojas": []
+  },
+  {
+    "ibge": 1508407,
+    "cidade": "Xinguara",
+    "local": [
+      -7.1046,
+      -49.946201
+    ],
+    "regiao": 4,
+    "populacao": 52893,
+    "jovens": 4397,
+    "area": 3779.348,
+    "lojas": [
+      {
+        "potencia": "GLEPA",
+        "numero": 45,
+        "nome": "União e Fraternidade Xinguarense"
+      },
+      {
+        "potencia": "GOB",
+        "numero": 2088,
+        "nome": "Estrela dos Carajás"
+      }
+    ]
+  },
+  {
+    "ibge": 1500602,
+    "cidade": "Castelo dos Sonhos",
+    "municipio": "Altamira",
+    "local": [
+      -8.3162,
+      -55.098598
+    ],
+    "regiao": 3,
+    "populacao": null,
+    "jovens": null,
+    "area": null,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 3904,
+        "nome": "Obreiros do Castelo"
+      }
+    ]
+  },
+  {
+    "ibge": 1503606,
+    "cidade": "Crepurizão",
+    "municipio": "Itaituba",
+    "local": [
+      -6.8196,
+      -56.847
+    ],
+    "regiao": 3,
+    "populacao": null,
+    "jovens": null,
+    "area": null,
+    "lojas": [
+      {
+        "potencia": "GOB",
+        "numero": 4868,
+        "nome": "Obreiros de Crepuri"
+      }
+    ],
+    "alias": "Creporizão"
+  }
+]

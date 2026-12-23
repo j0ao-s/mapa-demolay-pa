@@ -1,87 +1,244 @@
 'use strict';
 
-const powers = {
-  GLEPA: {color:'#1876d8', title:'Grande Loja Maçônica do Estado do Pará'},
-  GOB: {color:'#ffcf05', title:'Grande Oriente do Brasil'},
-  'GOPARÁ': {color:'#12a064', title:'Grande Oriente do Pará'},
-  Multi: {color:'#e33c43', title:'Mais de uma potência'}
+const powers={GLEPA:'#1876d8',GOB:'#ffcf05','GOPARÁ':'#12a064',Multi:'#e33c43'};
+const classes={
+  '1':['Altamente recomendável','#097853'],
+  '2':['Recomendável','#84c95e'],
+  '3':['Possível','#f2c43e'],
+  '4':['Não recomendável','#ef893d'],
+  aberto:['Capítulo aberto','#4087df'],
+  pendente:['Sem classificação','#bdc6d0']
 };
-const dot = power => `<i class="dot" style="--color:${powers[power].color}"></i>`;
-const placeLabel = c => c.cidade + (c.municipio ? ', município de '+c.municipio : '');
+const dot=color=>`<i class="dot" style="--color:${color}"></i>`;
+const fmt=(n,digits=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const regionName=n=>n?n+'ª Região':'Região não atribuída';
+const className=c=>Number(c.classe)?'Classe '+c.classe:classes[c.classe][0];
+const unitName=u=>u.nome+' nº '+u.numero;
+const locationName=c=>c.cidade+(c.municipio?', distrito de '+c.municipio:'');
+const count=(n,s,p)=>fmt(n)+' '+(n===1?s:p);
+let expansion=false, selected='', results=[], cities, refresh;
+const isVisible=c=>results.includes(c);
+const powerKey=c=>selected && selected!=='Multi' ? selected : c.potencia;
+const color=c=>expansion?classes[c.classe][1]:powers[powerKey(c)];
+const label=c=>locationName(c)+', '+(expansion?className(c)+', '+c.tipo:c.potencia);
+const isFocused=()=>!!(selected||$('busca').value.trim()||$('regiao').value||$('tipo').value);
+const byPower=(c,key)=>key==='Multi'?c.potencia==='Multi':c.potencias.includes(key);
+const getLodges=pool=>pool.flatMap(c=>c.lojas);
 
-function showCity(c) {
-  const url='https://www.google.com/maps/search/?api=1&query='+c.local.join(',');
-  openDetails(c,`<div class="unit">${dot(c.potencia)}${c.potencia}</div>
-    <h2 id="cidade">${placeLabel(c)}</h2>
-    <p>${powers[c.potencia].title}</p>
-    <small>${c.potencia==='Multi'?'A fonte não especifica quais potências estão presentes. ':''}O ponto indica a localidade, sem endereço de loja.</small>
-    <a class="jump" href="${url}" target="_blank" rel="noopener noreferrer">${icon('pin')}Ver localidade no Google Maps</a>`);
+function lodgeList(c){
+  if(!c.lojas.length)return '<p>Nenhuma loja identificada nos cadastros consultados.</p>';
+  return c.potencias.map(key=>{
+    const list=c.lojas.filter(l=>l.potencia===key).sort((a,b)=>a.numero-b.numero);
+    return `<h3 class="unit">${dot(powers[key])}${key} · ${list.length}</h3>
+      <ul>${list.map(l=>`<li>${unitName(l)}</li>`).join('')}</ul>`;
+  }).join('');
 }
 
-async function start() {
-  const [cities,geo,context]=await loadData('lojas');
-  let power='', results=cities;
-  const refreshMap=await createMap({
-    geo, context, cities, showCity, reset,
-    visible:c=>results.includes(c), focused:()=>!!power || results.length!==cities.length,
-    label:c=>placeLabel(c)+', '+c.potencia, color:c=>powers[c.potencia].color,
-    names:['Soure','Oriximiná','Rurópolis','Breves','Jacundá','Santana do Araguaia','Castelo dos Sonhos','Crepurizão','Bragança','Rio Maria']
-  });
-  $('total').textContent=cities.length+' localidades mapeadas';
-  $('potencias').innerHTML=['',...Object.keys(powers)].map(key=>
-    `<button class="region" data-power="${key}">
-      ${key?dot(key)+key:icon('layers')+'Todas as localidades'}
-      <span class="qty"></span>${icon('right')}</button>`
-  ).join('');
+function viability(c) {
+  const [desc,tint]=classes[c.classe];
+  const stats=c.populacao ? [
+    ['Habitantes',fmt(c.populacao)],['Homens de 10 a 19 anos',fmt(c.jovens)],
+    ['Percentual da população',fmt(100*c.jovens/c.populacao,2)+'%'],['Área',fmt(c.area,3)+' km²']
+  ] : [];
+  const criteria=c.municipio?'População do distrito indisponível. A classe fica pendente.':
+    c.regulares.length?'Há capítulo em funcionamento na cidade.':
+    !c.lojas.length?'A classificação exige ao menos uma loja identificada.':
+    count(c.lojas.length,'loja','lojas')+' e '+(c.populacao>=100000?'100 mil habitantes ou mais.':
+      c.populacao>=50000?'população de 50 mil a 99.999 habitantes.':'menos de 50 mil habitantes.');
+  const nearby=c.proximo;
+  return `<div class="veredito" style="--color:${tint}"><strong>${Number(c.classe)?className(c)+' · ':''}${desc}</strong>
+    <small>${criteria}</small></div>
+    ${stats.length?`<h3>Censo 2022 · IBGE</h3><dl class="metrics">${stats.map(([name,value])=>
+      `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>`:''}
+    ${c.capitulos.length?`<h3>Histórico de capítulos</h3><ul>${c.capitulos.map(cap=>
+      `<li>${unitName(cap)} · ${cap.status==='Inativo'?'Fechado':'Regular'}</li>`).join('')}</ul>`:
+        c.fechado?'<h3>Histórico de capítulos</h3><p>Capítulo fechado. Nome e número a confirmar.</p>':''}
+    ${nearby?`<h3>${nearby.capitulos.length>1?'Capítulos regulares mais próximos':'Capítulo regular mais próximo'}</h3><p>${nearby.cidade} · cerca de ${fmt(nearby.km)} km em linha reta</p>
+      <ul>${nearby.capitulos.map(cap=>`<li>${unitName(cap)}</li>`).join('')}</ul>`:''}`;
+}
 
-  function filter(animate=true) {
-    const query=plain($('busca').value.trim());
-    const pool=cities.filter(c=>plain(placeLabel(c)).includes(query));
-    results=pool.filter(c=>!power || c.potencia===power);
-    for(const btn of $('potencias').children){
-      const key=btn.dataset.power;
-      const total=key?pool.filter(c=>c.potencia===key).length:pool.length;
-      btn.setAttribute('aria-pressed',key===power);
-      btn.querySelector('.qty').textContent=total;
+function showCity(c) {
+  const heading=expansion?c.tipo+' · '+regionName(c.regiao):c.potencias.join(' + ');
+  openDetails(c,`<div class="unit">${dot(color(c))}${heading}</div>
+    <h2 id="cidade">${c.cidade}</h2>
+    ${c.municipio?`<small>Localidade de ${c.municipio}${c.alias?' · '+c.alias+' no IBGE':''}</small>`:''}
+    ${expansion?viability(c):''}
+    <h3 class="lodges-title">${count(c.lojas.length,'loja identificada','lojas identificadas')}</h3>
+    ${lodgeList(c)}
+    ${c.lojas.some(l=>l.potencia==='GLEPA'&&l.numero===10)?'<small>Para a loja nº 10 da GLEPA, a cidade foi identificada pelo endereço e CEP.</small>':''}
+    <a class="jump" href="https://www.google.com/maps/search/?api=1&query=${c.local.join(',')}" target="_blank" rel="noopener noreferrer">${icon('pin')}Ver localidade no Google Maps</a>`);
+}
+
+function totals(){
+  const towns=cities.filter(c=>!c.municipio);
+  const group=key=>towns.filter(c=>c.tipo===key).length;
+  $('totais').innerHTML=[
+    ['Municípios',towns.length],['Com capítulo aberto',group('Aberto')],['Fundações possíveis',group('Fundação')],
+    ['Reativações possíveis',group('Reativação')],['Classes 1 e 2',towns.filter(c=>['1','2'].includes(c.classe)).length]
+  ].map(([text,value])=>`<div><strong>${value}</strong><span>${text}</span></div>`).join('');
+  const groups=[1,2,3,4,5,6,0];
+  $('comparativo').innerHTML=`<table><thead><tr><th>Região</th><th>Fundação</th><th>Reativação</th><th>Classes 1 e 2</th><th>Com capítulo</th></tr></thead><tbody>
+    ${groups.map(n=>{
+      const group=towns.filter(c=>c.regiao===n);
+      const total=key=>group.filter(c=>c.tipo===key).length;
+      const priority=group.filter(c=>['1','2'].includes(c.classe)).length;
+      return `<tr><th><button data-region="${n}">${n?n+'ª Região':'Não atribuída'}</button></th>
+        <td>${total('Fundação')}</td><td>${total('Reativação')}</td><td><b>${priority}</b></td><td>${total('Aberto')}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+function renderLegend(){
+  const items=expansion?classes:powers;
+  $('legenda').innerHTML=['',...Object.keys(items)].map(key=>{
+    const title=!key?'Todas as localidades':expansion?items[key][0]:key;
+    const symbol=!key?icon('layers'):dot(expansion?items[key][1]:items[key]);
+    const number=expansion&&Number(key)?`<span class="class-num"><span>Classe </span>${key}</span>`:'';
+    const shortLabel=expansion&&key==='pendente'?'Pendente':expansion&&key==='aberto'?'Aberto':'';
+    const caption=shortLabel?`<span class="short-label">${shortLabel}</span><span class="caption">${title}</span>`:number?`<span class="caption">${title}</span>`:title;
+    return `<button class="region" data-filter="${key}" title="${title}">${symbol}${number}${caption}<span class="qty"></span></button>`;
+  }).join('');
+}
+
+function renderList(){
+  let html='';
+  if(expansion){
+    const ranked=results.filter(c=>Number(c.classe)).sort(prioridade);
+    const others=results.filter(c=>!Number(c.classe));
+    const row=c=>`<button class="rank-row" data-city="${c.id}">
+      <span class="place"><strong>${c.cidade}</strong><small>${c.municipio?'Distrito de '+c.municipio:regionName(c.regiao)}</small></span>
+      <span class="class-pill" style="--color:${color(c)}">${dot(color(c))}${className(c)}</span>
+      <span class="purpose">${c.tipo}</span><span class="value">${c.lojas.length}<small> ${c.lojas.length===1?'loja':'lojas'}</small></span>
+      <span class="value">${c.jovens==null?'—':fmt(c.jovens)}<small> jovens</small></span>${icon('right')}</button>`;
+    const head=`<div class="rank-row rank-head"><span>Localidade</span><span>Classe</span><span>Situação</span><span>Lojas</span><span>Homens 10–19</span></div>`;
+    if(ranked.length)html=`<section class="rank">${head}${ranked.map(row).join('')}</section>`;
+    for(const [type,title] of [['Distrito','Distritos pendentes'],['Aberto','Com capítulo aberto'],['Sem loja identificada','Sem loja identificada']]){
+      const subset=others.filter(c=>c.tipo===type);
+      if(subset.length)html+=`<details class="more" ${ranked.length?'':'open'}><summary>${title} · ${subset.length}</summary><div class="rank">${head}${subset.map(row).join('')}</div></details>`;
     }
-    const empty=power && !cities.some(c=>c.potencia===power)
-      ? 'Nenhum ponto de '+power+' na fonte.'
-      : 'Nenhuma localidade encontrada.';
-    $('nota').hidden=!!results.length;
-    $('nota').textContent=results.length?'':empty;
-    $('limpar').hidden=!query&&!power;
-    $('resultado').textContent=results.length===1?'1 localidade encontrada':results.length+' localidades encontradas';
-    $('lista').innerHTML=Object.keys(powers).map(key=>{
-      const group=results.filter(c=>c.potencia===key);
+  }else{
+    html=Object.keys(powers).map(key=>{
+      const group=results.filter(c=>powerKey(c)===key);
       if(!group.length)return '';
-      return `<section><h3 class="group-title">${dot(key)}${key}</h3>
-        <div class="cards">${group.map(c=>`<button class="card" data-city="${c.ibge}">
+      return `<section><h3 class="group-title">${dot(powers[key])}${key}</h3>
+        <div class="cards">${group.map(c=>`<button class="card" data-city="${c.id}">
           <strong>${c.cidade}</strong>${icon('right')}
-          ${c.municipio?`<span class="unit">Município de ${c.municipio}</span>`:''}
+          <span class="unit">${count(c.lojas.length,'loja','lojas')} · ${c.potencias.join(' + ')}</span>
+          ${c.municipio?`<span class="unit">Distrito de ${c.municipio}</span>`:''}
         </button>`).join('')}</div></section>`;
-    }).join('')||`<p>${empty}</p>`;
-    reveal.disconnect();
-    for(const el of $('lista').children)reveal.observe(el);
-    refreshMap(animate);
+    }).join('');
   }
+  $('lista').innerHTML=html||'<p>Nenhuma localidade encontrada. Experimente limpar os filtros.</p>';
+}
 
-  function reset() {
-    power='';
-    $('busca').value='';
-    filter();
+function filter(animate=true){
+  const query=plain($('busca').value.trim());
+  const reg=$('regiao').value, type=$('tipo').value;
+  const pool=cities.filter(c=>(expansion||c.lojas.length) && c.key.includes(query) &&
+    (!reg||c.regiao===Number(reg)) && (!type||c.tipo===type));
+  const match=(c,k)=>!k || (expansion?c.classe===k:byPower(c,k));
+  results=pool.filter(c=>match(c,selected));
+  for(const btn of $('legenda').children){
+    const k=btn.dataset.filter;
+    const n=pool.filter(c=>match(c,k)).length;
+    btn.setAttribute('aria-pressed',k===selected);
+    btn.querySelector('.qty').textContent=n;
+    btn.ariaLabel=(expansion&&Number(k)?'Classe '+k+' · ':'')+btn.title+', '+count(n,'localidade','localidades');
   }
-  $('potencias').onclick=e=>{
+  $('nota').hidden=!!results.length;
+  $('nota').textContent=results.length?'':selected==='GOPARÁ'?'Sem cadastro do GOPARÁ nesta base.':'Nenhum resultado com esses filtros.';
+  $('limpar').hidden=!isFocused();
+  const total=count(results.length,'localidade','localidades');
+  $('resultado').textContent=expansion?count(results.filter(c=>Number(c.classe)).length,'oportunidade','oportunidades')+' · '+total:
+    total+' · '+count(getLodges(results).filter(l=>!selected||selected==='Multi'||l.potencia===selected).length,'loja','lojas');
+  renderList();
+  refresh(animate);
+}
+
+function reset(animate=true){
+  selected='';
+  $('tipo').value=$('regiao').value=$('busca').value='';
+  filter(animate);
+}
+
+function changeMode(animate=true){
+  expansion=location.hash==='#expansao';
+  document.body.classList.toggle('expansion',expansion);
+  for(const button of document.querySelectorAll('[data-mode]')){
+    button.setAttribute('aria-pressed',expansion===(button.dataset.mode==='expansao'));
+  }
+  for(const id of ['totais','recorte','metodo','regional'])$(id).hidden=!expansion;
+  $('titulo').textContent=expansion?'Expansão DeMolay':'Lojas Maçônicas';
+  $('total').textContent=expansion?`${cities.filter(c=>!c.municipio).length} municípios e ${cities.filter(c=>c.municipio).length} distritos do Pará`:
+    getLodges(cities).length+' lojas em '+cities.filter(c=>c.lojas.length).length+' localidades';
+  $('atalho').textContent=expansion?'Ver ranking ↓':'Ver localidades ↓';
+  $('dir').textContent=expansion?'Ranking de oportunidades':'Localidades por potência';
+  $('rotulo').textContent=expansion?'Fundação e reativação':'Maçonaria no Pará';
+  $('filtros').textContent=expansion?'Viabilidade':'Potências';
+  $('guia').innerHTML=expansion?
+    '<span class="ring"></span> Reativação · ◇ Distrito · <a href="#metodo">Ver critérios</a>':
+    'Os totais contam localidades. <strong>Multi</strong> reúne as que têm mais de uma potência. Os filtros de cada potência também incluem essas localidades.';
+  renderLegend();
+  reset(animate);
+}
+
+async function start(){
+  const [data,geo,context,units]=await loadData('expansao','unidades');
+  cities=indicadores(data,units);
+  for(const c of cities)c.key=plain([locationName(c),c.alias||'',...c.lojas.map(l=>l.nome+' '+l.numero)].join(' '));
+  totals();
+  refresh=await createMap({
+    geo,context,cities,visible:isVisible,color,label,showCity,reset,focused:isFocused,
+    names:['Ananindeua','Bragança','Barcarena','Tucuruí','Redenção','Marituba','Breves','Abaetetuba','Santa Izabel do Pará','São Miguel do Guamá','Belém','Santarém','Itaituba','Marabá','Altamira','Castelo dos Sonhos','Crepurizão'],
+    showAreas:()=>expansion,
+    showMarker:(c,z)=>!expansion || c.municipio || c.tipo==='Reativação' || ['1','2'].includes(c.classe) ||
+      (isFocused() && results.length<=30) || (z>=7 && c.lojas.length),
+    markerClass:c=>c.municipio?'district':expansion&&c.tipo==='Reativação'?'restart':'',
+    areaStyle:(c,show)=>({
+      fillColor:show?color(c):'var(--pa)',color:show?'var(--paper)':'var(--edge)',
+      weight:show?1.2:.75,fillOpacity:!show?1:c.classe==='pendente'?.5:.88
+    })
+  });
+  $('legenda').onclick=e=>{
     const btn=e.target.closest('button');
     if(!btn)return;
-    power=btn.dataset.power===power?'':btn.dataset.power;
+    selected=btn.dataset.filter===selected?'':btn.dataset.filter;
     filter();
   };
-  $('busca').oninput=()=>filter();
-  $('limpar').onclick=reset;
+  $('busca').oninput=$('regiao').onchange=$('tipo').onchange=()=>filter();
+  $('limpar').onclick=()=>reset();
   $('lista').onclick=e=>{
-    const card=e.target.closest('button');
-    if(card)showCity(cities.find(c=>c.ibge===+card.dataset.city));
+    const card=e.target.closest('[data-city]');
+    if(card)showCity(cities.find(c=>c.id===card.dataset.city));
   };
-  filter(false);
+  $('comparativo').onclick=e=>{
+    const btn=e.target.closest('[data-region]');
+    if(!btn)return;
+    selected='';
+    $('tipo').value=$('busca').value='';
+    $('regiao').value=btn.dataset.region;
+    filter();
+    $('mapa').scrollIntoView();
+  };
+  $('guia').onclick=e=>{
+    if(e.target.closest('a')){
+      e.preventDefault();
+      $('metodo').open=true;
+      $('metodo').scrollIntoView();
+    }
+  };
+  document.querySelector('.mode').onclick=e=>{
+    const b=e.target.closest('[data-mode]');
+    if(!b||b.getAttribute('aria-pressed')==='true')return;
+    location.hash=b.dataset.mode;
+  };
+  // Preserve the selected tab in the URL while scrolling to sections.
+  for(const link of document.querySelectorAll('a[href^="#"]')){
+    link.onclick=e=>{
+      e.preventDefault();
+      $(link.hash.slice(1))?.scrollIntoView();
+    };
+  }
+  window.addEventListener('hashchange',()=>changeMode());
+  changeMode(false);
 }
 start().catch(error=>{console.error(error);$('erro').hidden=false});

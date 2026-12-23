@@ -76,4 +76,54 @@ for(const c of locations){
 assert.deepEqual(powers,{GLEPA:26,GOB:8,'GOPARÁ':0,Multi:7});
 assert.equal(locations.find(c=>c.cidade==='Crepurizão').municipio,'Itaituba');
 assert.equal(locations.find(c=>c.cidade==='Castelo dos Sonhos').municipio,'Altamira');
-console.log('OK · 41 localidades maçônicas · 26 GLEPA · 8 GOB · 0 GOPARÁ · 7 Multi');
+console.log('OK · Referência histórica do My Maps · 41 localidades maçônicas · 26 GLEPA · 8 GOB · 0 GOPARÁ · 7 Multi');
+
+const {classificar,indicadores,prioridade}=require('../indicadores.js');
+const expansion=indicadores(require('../dados/expansao.json'),cities);
+const towns=expansion.filter(c=>!c.municipio);
+const districts=expansion.filter(c=>c.municipio);
+const lodges=expansion.flatMap(c=>c.lojas);
+assert.equal(expansion.length,146);
+assert.equal(new Set(expansion.map(c=>c.id)).size,146);
+assert.equal(towns.length,144);
+assert.equal(new Set(towns.map(c=>c.ibge)).size,144);
+assert.equal(lodges.length,168);
+assert.equal(new Set(lodges.map(l=>l.potencia+'-'+l.numero)).size,168);
+assert.equal(lodges.filter(l=>l.potencia==='GLEPA').length,95);
+assert.equal(lodges.filter(l=>l.potencia==='GOB').length,73);
+assert(lodges.every(l=>l.nome && l.nome!=='Teste' && Number.isInteger(l.numero)));
+assert.equal(towns.reduce((n,c)=>n+c.populacao,0),8120131);
+assert.equal(towns.reduce((n,c)=>n+c.jovens,0),722693);
+assert(Math.abs(towns.reduce((n,c)=>n+c.area,0)-1246000)<2000);
+for(const c of expansion){
+  const geom=polygons.get(c.ibge);
+  const shapes=geom.type==='Polygon'?[geom.coordinates]:geom.coordinates;
+  assert(shapes.some(([outer,...holes])=>inside(c.local,outer)&&!holes.some(hole=>inside(c.local,hole))),c.cidade);
+  assert(c.regiao>=0&&c.regiao<=6);
+  if(c.municipio){
+    assert(!c.populacao && !c.jovens && !c.capitulos.length && c.classe==='pendente');
+  }else{
+    assert(c.populacao>c.jovens && c.jovens>0 && c.area>0 && c.area<160000);
+  }
+  if(c.tipo!=='Aberto')assert(c.proximo.km>0 && c.proximo.capitulos.every(u=>u.status!=='Inativo'));
+}
+assert.deepEqual(districts.map(c=>c.lojas[0].numero).sort(),[3904,4868]);
+assert.equal(expansion.filter(c=>c.lojas.length).length,71);
+assert.deepEqual(['1','2','3','4','aberto','pendente'].map(k=>towns.filter(c=>c.classe===k).length),[7,3,15,24,20,75]);
+assert.deepEqual(['Fundação','Reativação'].map(k=>towns.filter(c=>c.tipo===k).length),[40,9]);
+assert.deepEqual([49999,50000,99999,100000].map(p=>classificar(p,1)),['4','3','3','2']);
+assert.deepEqual([49999,50000,99999,100000].map(p=>classificar(p,2)),['3','1','1','1']);
+assert.equal(classificar(200000,0),'pendente');
+assert.equal(classificar(null,3),'pendente');
+assert.equal(classificar(1000,0,true),'aberto');
+const find=name=>towns.find(c=>c.cidade===name);
+assert.equal(find('Alenquer').tipo,'Reativação');
+assert.equal(find('Santa Izabel do Pará').classe,'1');
+assert.equal(find('Curuá').lojas[0].numero,105);
+assert.equal(find('Óbidos').classe,'3');
+assert(find('São Félix do Xingu').lojas.some(l=>l.numero===4911));
+assert.equal(find('Marituba').classe,'2');
+assert.equal(find('Bragança').classe,'1');
+assert.equal(find('Rondon do Pará').tipo,'Aberto');
+assert.deepEqual(towns.sort(prioridade).slice(0,3).map(c=>c.cidade),['Ananindeua','Bragança','Barcarena']);
+console.log('OK · 168 lojas · 144 municípios · 2 distritos · 40 fundações possíveis · 9 reativações possíveis');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mapa Maçonaria | Lojas Maçônicas no Pará</title>
-<meta name="description" content="Consulte as localidades com lojas maçônicas no Pará por potência. Explore o mapa de GLEPA, GOB, GOPARÁ e locais com múltiplas potências.">
+<meta name="description" content="Consulte lojas maçônicas por potência e indicadores de viabilidade para fundar ou reativar capítulos DeMolay no Pará.">
 <meta name="theme-color" content="#0a213e">
 <meta property="og:title" content="Mapa Maçonaria • Lojas Maçônicas no Pará">
 <meta property="og:type" content="website">
@@ -18,10 +18,12 @@
 <link rel="preload" href="dados/para.json" as="fetch" crossorigin>
 <link rel="preload" href="dados/contexto.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=7">
 <script defer src="lib/leaflet.js"></script>
-<script defer src="cartografia.js?v=6"></script>
-<script defer src="maconaria.js?v=6"></script>
+<script defer src="cartografia.js?v=7"></script>
+<link rel="stylesheet" href="expansao.css?v=7">
+<script defer src="indicadores.js?v=7"></script>
+<script defer src="maconaria.js?v=7"></script>
 </head>
 <body id="inicio" class="lojas">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -60,14 +62,22 @@
 <div class="intro">
 <div class="eyebrow">Maçonaria no Pará</div>
 <h1 id="titulo">Lojas Maçônicas</h1>
-<div class="coverage"><svg><use href="#pin"/></svg><span id="total">41 localidades mapeadas</span></div>
+<div class="coverage"><svg><use href="#pin"/></svg><span id="total">Mapa do Pará</span></div>
 </div>
 </div>
 </section>
 <div class="wrap">
+<div class="mode-bar">
+<div class="mode" role="group" aria-label="Visualização do mapa">
+<button data-mode="potencias" aria-pressed="true"><svg><use href="#temple"/></svg>Potências</button>
+<button data-mode="expansao" aria-pressed="false"><svg><use href="#layers"/></svg>Expansão</button>
+</div>
+<a class="jump" id="atalho" href="#diretorio">Ver localidades</a>
+</div>
+<div id="totais" aria-label="Indicadores estaduais" hidden></div>
 <noscript>Ative o JavaScript para explorar o mapa e o diretório.</noscript>
 <p role="alert" hidden id="erro">Erro ao abrir os dados. <a href="">Tentar novamente</a></p>
-<section id="mapa" aria-label="Mapa de lojas maçônicas por potência">
+<section id="mapa" aria-label="Mapa da maçonaria no Pará">
 <div class="quad" id="quadro">
 <div id="cartografia" aria-label="Mapa interativo do Pará"></div>
 <div class="tools">
@@ -84,25 +94,46 @@
 <div id="ficha"></div>
 </dialog>
 </div>
-<aside aria-label="Filtros de lojas maçônicas">
-<div class="sidehead"><h2>Potências</h2><svg><use href="#filter"/></svg></div>
-<label class="search"><svg><use href="#search"/></svg><input type="search" id="busca" aria-label="Buscar localidade ou município" placeholder="Buscar localidade ou município"></label>
-<div id="potencias" role="group" aria-label="Filtrar por potência"></div>
-<p class="guide"><strong>Multi</strong> indica mais de uma potência na mesma localidade.</p>
-<a href="#diretorio" class="jump">Ver lista de localidades<svg><use href="#arrow"/></svg></a>
+<aside aria-label="Filtros do mapa">
+<div class="sidehead"><h2 id="filtros">Potências</h2><svg><use href="#filter"/></svg></div>
+<label class="search"><svg><use href="#search"/></svg><input type="search" id="busca" aria-label="Buscar localidade, loja ou número" placeholder="Buscar localidade, loja ou nº"></label>
+<div class="filters" id="recorte" hidden>
+<label>Região<select id="regiao"><option value="">Todas</option><option value="1">1ª Região</option><option value="2">2ª Região</option><option value="3">3ª Região</option><option value="4">4ª Região</option><option value="5">5ª Região</option><option value="6">6ª Região</option><option value="0">Não atribuída</option></select></label>
+<label>Situação<select id="tipo"><option value="">Todas</option><option>Fundação</option><option>Reativação</option><option>Aberto</option><option>Distrito</option><option>Sem loja identificada</option></select></label>
+</div>
+<div id="legenda" role="group" aria-label="Legenda e filtros"></div>
+<p class="guide" id="guia"></p>
 </aside>
 </section>
 <section id="diretorio" aria-labelledby="dir">
-<div class="dirhead"><div><div class="eyebrow">Maçonaria no Pará</div><h2 id="dir">Localidades por potência</h2></div></div>
-<p class="source">Cada ponto representa uma localidade. O <a href="https://www.google.com/maps/d/viewer?mid=1RMdf6LKEprO3Ex6cYgW_k71YKEOFAS8" target="_blank" rel="noopener noreferrer">mapa de origem</a> não informa os nomes nem os endereços das lojas.</p>
+<div class="dirhead"><div><div class="eyebrow" id="rotulo">Maçonaria no Pará</div><h2 id="dir">Localidades por potência</h2></div></div>
 <div class="summary"><span id="resultado" role="status"></span><button id="limpar" hidden>Limpar filtros</button></div>
 <div id="lista"></div>
+<section id="regional" hidden>
+<h2>Comparativo por região</h2>
+<p class="source">Totais estaduais por município, sem os dois distritos. Selecione uma região para ver as localidades no mapa.</p>
+<div id="comparativo"></div>
+</section>
+<details id="metodo" hidden><summary>Como calculamos a viabilidade</summary>
+<p>Um município com capítulo regular ou em observação aparece como aberto. Se há apenas capítulos fechados, a oportunidade é de reativação. Nos demais municípios com lojas identificadas, avaliamos a possibilidade de fundação.</p>
+<ul>
+<li><b>Classe 1 · Altamente recomendável</b> · Duas ou mais lojas e pelo menos 50 mil habitantes.</li>
+<li><b>Classe 2 · Recomendável</b> · Uma loja e pelo menos 100 mil habitantes.</li>
+<li><b>Classe 3 · Possível</b> · Duas ou mais lojas e menos de 50 mil habitantes, ou uma loja e população de 50 mil a 99.999.</li>
+<li><b>Classe 4 · Não recomendável</b> · Uma loja e menos de 50 mil habitantes.</li>
+<li><b>Sem classificação</b> · Sem loja identificada nas fontes ou sem população local disponível.</li>
+</ul>
+<p>O ranking ordena as oportunidades por classe e, em seguida, pelo número de homens de 10 a 19 anos. Essa faixa etária serve como referência demográfica. A abertura depende também do interesse local e de patrocínio.</p>
+<p>Castelo dos Sonhos e Crepurizão são analisados à parte. Os dois entram no total de localidades e ficam fora dos totais municipais. As lojas desses distritos não entram na contagem das sedes. As distâncias são estimativas em linha reta entre localidades, sem considerar estradas ou trajetos fluviais.</p>
+<p>Censo 2022 do IBGE · <a href="https://sidra.ibge.gov.br/tabela/4714">População e área</a> · <a href="https://sidra.ibge.gov.br/tabela/9514">Sexo e idade</a></p>
+</details>
+<p class="source">Lojas identificadas nos cadastros da <a href="https://glepa.org/site/lojas/gahoMVd3d4U-3/atr.aspx">GLEPA</a> e do <a href="https://gobpa.org.br/lojas">GOB-PA</a>. Não há listagem individual do GOPARÁ nesta base. Os pontos indicam localidades, sem endereços de reunião.</p>
 </section>
 </div>
 </main>
 <footer><div class="wrap">
 <a class="brand" href="#inicio">Maçonaria&nbsp;<span>Pará</span></a>
-<small>Cartografia do <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE</a> e <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://github.com/kelvins/municipios-brasileiros">Coordenadas municipais</a></small>
+<small>Cartografia do <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">IBGE</a> e <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/">Localidades do IBGE</a></small>
 <a href="#inicio" class="back">Voltar ao topo<svg><use href="#arrow"/></svg></a>
 </div></footer>
 </body></html>

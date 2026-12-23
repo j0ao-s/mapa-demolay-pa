@@ -41,13 +41,16 @@ function viability(c) {
     ['População em 2022',fmt(c.populacao)],['Área em 2022',fmt(c.area,3)+' km²'],
     ['Homens de 10 a 19 anos em 2022',fmt(c.jovens)],['Parcela da população em 2022',fmt(100*c.jovens/c.populacao,2)+'%']
   ] : [];
-  const criteria=c.municipio?'População do distrito indisponível. A classe fica pendente.':
+  const criteria=c.usaPopulacaoMunicipal && c.populacaoReferencia
+    ? `${count(c.lojas.length,'loja','lojas')} no distrito e ${fmt(c.populacaoReferencia)} habitantes em todo o município de ${c.municipio} (IBGE 2026).`
+    : !c.populacaoReferencia?'População de referência indisponível. A classe fica pendente.':
     c.regulares.length?'Há capítulo em funcionamento na cidade.':
     !c.lojas.length?'A classificação exige ao menos uma loja identificada.':
     count(c.lojas.length,'loja','lojas')+' e '+fmt(c.populacao2026)+' habitantes na estimativa de 2026.';
   const referencia=c.classe==='2'?100000:50000;
   const ajuste=c.classe!==c.classeSemMargem
     ? `Com a tolerância de ${tolerancia}%, o corte cai de ${fmt(referencia)} para ${fmt(corte(referencia))} habitantes. Sem o ajuste, seria classe ${c.classeSemMargem}.`
+    : c.usaPopulacaoMunicipal ? 'A estimativa é municipal. A população e o número de jovens do distrito estão indisponíveis.'
     : c.classe!==c.classeAnterior ? `Passou da classe ${c.classeAnterior} para a ${c.classe} pela estimativa de 2026, mesmo sem a tolerância.` : '';
   const nearby=c.proximo;
   return `<div class="veredito" style="--color:${tint}"><strong>${Number(c.classe)?className(c)+' · ':''}${desc}</strong>
@@ -75,11 +78,17 @@ function showCity(c) {
 
 function totals(){
   const towns=cities.filter(c=>!c.municipio);
+  const districts=cities.filter(c=>c.municipio && Number(c.classe));
   const group=key=>towns.filter(c=>c.tipo===key).length;
   $('totais').innerHTML=[
     ['Municípios',towns.length],['Com capítulo aberto',group('Aberto')],['Fundações possíveis',group('Fundação')],
-    ['Reativações possíveis',group('Reativação')],['Classes 1 e 2',towns.filter(c=>['1','2'].includes(c.classe)).length]
+    ['Reativações possíveis',group('Reativação')],['Distritos avaliados',districts.length],['Classes 1 e 2',cities.filter(c=>['1','2'].includes(c.classe)).length]
   ].map(([text,value])=>`<div><strong>${value}</strong><span>${text}</span></div>`).join('');
+  $('distritos').innerHTML=`<span>Distritos · população do município em 2026</span>
+    ${districts.filter(c=>c.usaPopulacaoMunicipal).map(c=>`<button data-city="${c.id}">
+      <b>${c.cidade}</b><span>${c.municipio} · ${fmt(c.populacaoReferencia)}</span>
+      <strong style="--color:${classes[c.classe][1]}">${dot(classes[c.classe][1])}${className(c)} · ${count(c.lojas.length,'loja','lojas')}</strong>
+    </button>`).join('')}`;
   const groups=[1,2,3,4,5,6,0];
   $('comparativo').innerHTML=`<table><thead><tr><th>Região</th><th>Fundação</th><th>Reativação</th><th>Classes 1 e 2</th><th>Com capítulo</th></tr></thead><tbody>
     ${groups.map(n=>{
@@ -110,10 +119,10 @@ function renderList(){
     const others=results.filter(c=>!Number(c.classe));
     const row=c=>`<button class="rank-row" data-city="${c.id}">
       <span class="place"><strong>${c.cidade}</strong><small>${c.municipio?'Distrito de '+c.municipio:regionName(c.regiao)}</small></span>
-      <span class="class-pill" style="--color:${color(c)}">${dot(color(c))}<span>${className(c)}${c.classe!==c.classeSemMargem?`<small>Margem de ${tolerancia}%</small>`:c.classe!==c.classeAnterior?'<small>Reclassificada</small>':''}</span></span>
+      <span class="class-pill" style="--color:${color(c)}">${dot(color(c))}<span>${className(c)}${c.classe!==c.classeSemMargem?`<small>Margem de ${tolerancia}%</small>`:c.usaPopulacaoMunicipal?'<small>Base municipal</small>':c.classe!==c.classeAnterior?'<small>Reclassificada</small>':''}</span></span>
       <span class="purpose">${c.tipo}</span><span class="value">${c.lojas.length}<small> ${c.lojas.length===1?'loja':'lojas'}</small></span>
-      <span class="value population"><small>População 2026 · </small>${c.populacao2026==null?'—':fmt(c.populacao2026)}</span>
-      <span class="value youth">${c.jovens==null?'—':fmt(c.jovens)}<small> jovens em 2022</small></span>${icon('right')}</button>`;
+      <span class="value population"><small>População 2026 · </small>${c.populacaoReferencia==null?'—':fmt(c.populacaoReferencia)}${c.usaPopulacaoMunicipal?`<span class="municipal">${c.municipio}</span>`:''}</span>
+      <span class="value youth">${c.jovens==null?'Sem dados<small> de jovens</small>':fmt(c.jovens)+'<small> jovens em 2022</small>'}</span>${icon('right')}</button>`;
     const head=`<div class="rank-row rank-head"><span>Localidade</span><span>Classe</span><span>Situação</span><span>Lojas</span><span>População<br>2026</span><span>Homens 10–19<br>2022</span></div>`;
     if(ranked.length)html=`<section class="rank">${head}${ranked.map(row).join('')}</section>`;
     for(const [type,title] of [['Distrito','Distritos pendentes'],['Aberto','Com capítulo aberto'],['Sem loja identificada','Sem loja identificada']]){
@@ -171,7 +180,7 @@ function changeMode(animate=true){
   for(const button of document.querySelectorAll('[data-mode]')){
     button.setAttribute('aria-pressed',expansion===(button.dataset.mode==='expansao'));
   }
-  for(const id of ['totais','recorte','metodo','regional'])$(id).hidden=!expansion;
+  for(const id of ['totais','distritos','recorte','metodo','regional'])$(id).hidden=!expansion;
   $('titulo').textContent=expansion?'Expansão DeMolay':'Lojas Maçônicas';
   $('total').textContent=expansion?`${cities.filter(c=>!c.municipio).length} municípios e ${cities.filter(c=>c.municipio).length} distritos do Pará`:
     getLodges(cities).length+' lojas em '+cities.filter(c=>c.lojas.length).length+' localidades';
@@ -211,7 +220,7 @@ async function start(){
   };
   $('busca').oninput=$('regiao').onchange=$('tipo').onchange=()=>filter();
   $('limpar').onclick=()=>reset();
-  $('lista').onclick=e=>{
+  $('distritos').onclick=$('lista').onclick=e=>{
     const card=e.target.closest('[data-city]');
     if(card)showCity(cities.find(c=>c.id===card.dataset.city));
   };

@@ -79,7 +79,8 @@ assert.equal(locations.find(c=>c.cidade==='Castelo dos Sonhos').municipio,'Altam
 console.log('OK · Referência histórica do My Maps · 41 localidades maçônicas · 26 GLEPA · 8 GOB · 0 GOPARÁ · 7 Multi');
 
 const {classificar,indicadores,prioridade}=require('../indicadores.js');
-const expansion=indicadores(require('../dados/expansao.json'),cities);
+const base=require('../dados/expansao.json');
+const expansion=indicadores(base,cities);
 const towns=expansion.filter(c=>!c.municipio);
 const districts=expansion.filter(c=>c.municipio);
 const lodges=expansion.flatMap(c=>c.lojas);
@@ -104,13 +105,37 @@ for(const c of expansion){
   assert(shapes.some(([outer,...holes])=>inside(c.local,outer)&&!holes.some(hole=>inside(c.local,hole))),c.cidade);
   assert(c.regiao>=0&&c.regiao<=6);
   if(c.municipio){
-    assert(!c.populacao && !c.jovens && !c.capitulos.length && c.classe==='pendente');
+    assert(!c.populacao && !c.jovens && !c.capitulos.length && c.classe==='2');
+    assert(c.usaPopulacaoMunicipal);
+    assert.equal(c.populacaoReferencia,towns.find(m=>m.ibge===c.ibge).populacao2026);
+    assert.equal(c.lojas.length,1);
+    assert.equal(c.tipo,'Distrito');
   }else{
+    assert(!c.usaPopulacaoMunicipal);
+    assert.equal(c.populacaoReferencia,c.populacao2026);
     assert(c.populacao>c.jovens && c.jovens>0 && c.area>0 && c.area<160000);
   }
   if(c.tipo!=='Aberto')assert(c.proximo.km>0 && c.proximo.capitulos.every(u=>u.status!=='Inativo'));
 }
 assert.deepEqual(districts.map(c=>c.lojas[0].numero).sort(),[3904,4868]);
+assert.deepEqual(districts.map(c=>[c.cidade,c.municipio,c.populacaoReferencia]),[
+  ['Castelo dos Sonhos','Altamira',140450],['Crepurizão','Itaituba',136990]
+]);
+assert.deepEqual(['1','2','3','4','aberto','pendente'].map(k=>expansion.filter(c=>c.classe===k).length),[8,5,15,23,20,75]);
+const ranking=expansion.filter(c=>Number(c.classe)).sort(prioridade);
+assert.equal(ranking.length,51);
+assert.deepEqual(ranking.slice(11,13).map(c=>c.cidade),['Castelo dos Sonhos','Crepurizão']);
+assert.equal(ranking[23].cidade,'Itupiranga');
+// Uma estimativa local futura substitui a municipal sem alterar os dados da sede.
+const local=base.find(c=>c.municipio);
+const sede=base.find(c=>c.ibge===local.ibge && !c.municipio);
+const simular=patch=>indicadores([sede,{...local,...patch}],cities)[1];
+assert.equal(simular({lojas:[]}).classe,'pendente');
+const comEstimativa=simular({populacao2026:25000});
+assert.equal(comEstimativa.populacaoReferencia,25000);
+assert.equal(comEstimativa.usaPopulacaoMunicipal,false);
+assert.equal(comEstimativa.classe,'4');
+assert.equal(indicadores([local],cities)[0].classe,'pendente');
 assert.equal(expansion.filter(c=>c.lojas.length).length,71);
 assert.deepEqual(['1','2','3','4','aberto','pendente'].map(k=>towns.filter(c=>c.classe===k).length),[8,3,15,23,20,75]);
 assert.deepEqual(['Fundação','Reativação'].map(k=>towns.filter(c=>c.tipo===k).length),[40,9]);
@@ -141,5 +166,5 @@ assert.equal(find('Rondon do Pará').tipo,'Aberto');
 assert.deepEqual(towns.sort(prioridade).slice(0,3).map(c=>c.cidade),['Ananindeua','Bragança','Barcarena']);
 assert.equal(towns[7].cidade,'Salinópolis');
 assert.equal(towns[21].cidade,'Itupiranga');
-console.log('OK · IBGE 2026 · 8.756.324 habitantes · 8 na classe 1 · 3 na classe 2 · 15 na classe 3 · 23 na classe 4');
-console.log('OK · 168 lojas · 144 municípios · 2 distritos · 40 fundações possíveis · 9 reativações possíveis');
+console.log('OK · IBGE 2026 · 8.756.324 habitantes · 8 na classe 1 · 5 na classe 2 · 15 na classe 3 · 23 na classe 4');
+console.log('OK · 168 lojas · 144 municípios · 51 oportunidades · 40 fundações possíveis · 9 reativações possíveis · 2 distritos');

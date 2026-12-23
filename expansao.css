@@ -99,7 +99,6 @@ summary{cursor:pointer;font-weight:750;padding:14px 18px}
   .mode-bar .jump{font-size:12px}
   #totais{display:grid;grid-template-columns:repeat(6,1fr);padding:10px 0;row-gap:10px}
   #totais>div{grid-column:span 2;padding-left:10px;gap:0}
-  #totais>div:nth-child(n+4){grid-column:span 3}
   #totais>div:nth-child(4){border-left:0}
   #totais span{font-size:11px}
   #totais strong{font-size:19px}
@@ -166,4 +165,26 @@ summary{cursor:pointer;font-weight:750;padding:14px 18px}
   .expansion #legenda .region,.expansion .class-num{font-size:10px}
   .expansion #legenda .region{padding:3px;gap:3px}
   .expansion #legenda .qty{min-width:15px;font-size:10px}
+}
+
+#distritos{display:flex;align-items:center;gap:16px;margin-top:10px;font-size:13px}
+#distritos>span{font-weight:750;color:var(--muted);max-width:200px}
+#distritos button{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;column-gap:6px;padding:9px 14px;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+#distritos button:hover{background:var(--soft)}
+#distritos button span{font-size:12px;color:var(--muted)}
+#distritos strong{grid-area:1/2/3/3;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.population .municipal{display:block;color:var(--gold);font-size:12px;font-weight:750}
+@media(max-width:900px){
+  #distritos{gap:8px;flex-wrap:wrap;font-size:12px}
+  #distritos>span{max-width:none;width:100%}
+  #distritos button{padding:7px 10px}
+}
+@media(max-width:700px){
+  .population .municipal{display:inline;margin-left:6px}
+  #distritos{row-gap:4px}
+  #distritos button{display:flex;flex-direction:column;align-items:flex-start;padding:7px 8px}
+  #distritos button span,#distritos strong{font-size:11px}
+  #distritos strong{margin-top:2px}
+  #distritos .dot{margin:0}
+  .rank-row .value.population{display:flex;flex-wrap:wrap;column-gap:3px}
 }

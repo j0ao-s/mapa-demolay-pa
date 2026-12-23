@@ -21,12 +21,16 @@ function distancia([lat,lon],[lat2,lon2]) {
 
 function indicadores(localidades,unidades) {
   const cadastro=new Map(unidades.map(c=>[c.ibge,c]));
+  const municipios=new Map(localidades.filter(c=>!c.municipio).map(c=>[c.ibge,c]));
   const dados=localidades.map(c=>{
     const capitulos=c.municipio ? [] : cadastro.get(c.ibge)?.capitulos || [];
     const regulares=capitulos.filter(u=>u.status==='Regular'||u.status==='Em Observação');
     const aberto=regulares.length>0;
-    const classe=classificar(c.populacao2026,c.lojas.length,aberto);
-    const classeSemMargem=classificar(c.populacao2026,c.lojas.length,aberto,0);
+    // O distrito usa apenas a população de referência. Lojas e capítulos são locais.
+    const usaPopulacaoMunicipal=!!c.municipio && c.populacao2026==null;
+    const populacaoReferencia=usaPopulacaoMunicipal ? municipios.get(c.ibge)?.populacao2026 : c.populacao2026;
+    const classe=classificar(populacaoReferencia,c.lojas.length,aberto);
+    const classeSemMargem=classificar(populacaoReferencia,c.lojas.length,aberto,0);
     const classeAnterior=classificar(c.populacao,c.lojas.length,aberto,0);
     const variacao=c.populacao && c.populacao2026 ? 100*(c.populacao2026-c.populacao)/c.populacao : null;
     const tipo=regulares.length ? 'Aberto' : capitulos.length || c.fechado ? 'Reativação'
@@ -34,7 +38,7 @@ function indicadores(localidades,unidades) {
     const potencias=[...new Set(c.lojas.map(l=>l.potencia))];
     const potencia=potencias.length>1 ? 'Multi' : potencias[0];
     const id=c.municipio ? c.ibge+'-distrito-'+c.cidade.replaceAll(' ','-') : String(c.ibge);
-    return {...c,id,capitulos,regulares,classe,classeSemMargem,classeAnterior,variacao,tipo,potencias,potencia};
+    return {...c,id,capitulos,regulares,populacaoReferencia,usaPopulacaoMunicipal,classe,classeSemMargem,classeAnterior,variacao,tipo,potencias,potencia};
   });
   const abertos=dados.filter(c=>c.regulares.length);
   for(const c of dados) {
@@ -48,7 +52,7 @@ function indicadores(localidades,unidades) {
 
 function prioridade(a,b) {
   return (Number(a.classe)||5)-(Number(b.classe)||5) ||
-    b.jovens-a.jovens || a.cidade.localeCompare(b.cidade,'pt-BR');
+    (b.jovens??-1)-(a.jovens??-1) || a.cidade.localeCompare(b.cidade,'pt-BR');
 }
 
 if(typeof module!=='undefined')module.exports={classificar,indicadores,prioridade,distancia};

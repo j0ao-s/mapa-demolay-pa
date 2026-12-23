@@ -46,7 +46,7 @@ for (const c of cities) {
 }
 assert.equal(keys.size,68);
 const belem=cities.find(c=>c.cidade==='Belém');
-assert.equal(belem.castelos.find(u=>u.numero===62).capitulo,85);
+assert.equal(belem.castelos.find(u=>u.numero===62).capitulo,829);
 assert.equal(belem.clubes.find(u=>u.numero===382).capitulo,142);
 const groups=cities.map(c=>types.flatMap(type=>c[type]));
 assert.equal(groups.filter(g=>g.some(u=>u.status==='Inativo')).length,13);

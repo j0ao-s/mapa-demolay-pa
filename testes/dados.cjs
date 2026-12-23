@@ -141,6 +141,11 @@ assert.deepEqual(['1','2','3','4','aberto','pendente'].map(k=>towns.filter(c=>c.
 assert.deepEqual(['Fundação','Reativação'].map(k=>towns.filter(c=>c.tipo===k).length),[40,9]);
 assert.deepEqual([48999,49000,97999,98000].map(p=>classificar(p,1)),['4','3','3','2']);
 assert.deepEqual([48999,49000,97999,98000].map(p=>classificar(p,2)),['3','1','1','1']);
+// Simula os dois cortes para todos os municípios, sem capítulos abertos.
+for(const [populacao2026,quantidade,classe] of [[49000,2,'1'],[49000,1,'3'],[98000,1,'2']]){
+  const amostra=base.filter(c=>!c.municipio).map(c=>({...c,populacao2026,lojas:lodges.slice(0,quantidade)}));
+  for(const c of indicadores(amostra,[]))assert.equal(c.classe,classe,c.cidade);
+}
 assert.equal(classificar(200000,0),'pendente');
 assert.equal(classificar(null,3),'pendente');
 assert.equal(classificar(1000,0,true),'aberto');

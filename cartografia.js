@@ -154,7 +154,7 @@ async function createMap({
     $('tela').setAttribute('aria-pressed',on);
     $('tela').ariaLabel = $('tela').title = on?'Sair da tela cheia':'Tela cheia';
     $('tela').innerHTML = icon(on?'x':'expand');
-    for (const el of document.querySelectorAll('header,.hero,aside,#diretorio,footer,.skip,.mode-bar,#totais,#distritos')) el.inert=on;
+    for (const el of document.querySelectorAll('header,.hero,aside,#diretorio,footer,.skip,.mode-bar,#totais')) el.inert=on;
     if (on) map.scrollWheelZoom.enable();
     else map.scrollWheelZoom.disable();
   }

@@ -20,10 +20,10 @@
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="estilo.css?v=7">
 <script defer src="lib/leaflet.js"></script>
-<script defer src="cartografia.js?v=9"></script>
-<link rel="stylesheet" href="expansao.css?v=9">
+<script defer src="cartografia.js?v=10"></script>
+<link rel="stylesheet" href="expansao.css?v=10">
 <script defer src="indicadores.js?v=9"></script>
-<script defer src="maconaria.js?v=9"></script>
+<script defer src="maconaria.js?v=10"></script>
 </head>
 <body id="inicio" class="lojas">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,7 +75,6 @@
 <a class="jump" id="atalho" href="#diretorio">Ver localidades</a>
 </div>
 <div id="totais" aria-label="Indicadores estaduais" hidden></div>
-<div id="distritos" hidden></div>
 <noscript>Ative o JavaScript para explorar o mapa e o diretório.</noscript>
 <p role="alert" hidden id="erro">Erro ao abrir os dados. <a href="">Tentar novamente</a></p>
 <section id="mapa" aria-label="Mapa da maçonaria no Pará">
@@ -117,7 +116,7 @@
 </section>
 <details id="metodo" hidden><summary>Como calculamos a viabilidade</summary>
 <p>Um município com capítulo regular ou em observação aparece como aberto. Se há apenas capítulos fechados, a oportunidade é de reativação. Nos demais municípios com lojas identificadas, avaliamos a possibilidade de fundação.</p>
-<p>Usamos a <a href="https://sidra.ibge.gov.br/tabela/6579">população estimada pelo IBGE em 1º de julho de 2026</a>. Para o planejamento, aceitamos até 2% abaixo de 50 mil e 100 mil habitantes. Essa tolerância é uma escolha do projeto e não representa a incerteza estatística do IBGE. A população exibida mantém o valor oficial.</p>
+<p>Usamos a <a href="https://sidra.ibge.gov.br/tabela/6579">população estimada pelo IBGE em 1º de julho de 2026</a>. Aplicamos a mesma tolerância de 2% a todos os municípios e distritos. Os limites de 50 mil e 100 mil habitantes passam a 49 mil e 98 mil. Essa tolerância é uma escolha do projeto e não representa a incerteza estatística do IBGE. A população exibida mantém o valor oficial.</p>
 <ul>
 <li><b>Classe 1 · Altamente recomendável</b> · Duas ou mais lojas e pelo menos 49 mil habitantes.</li>
 <li><b>Classe 2 · Recomendável</b> · Uma loja e pelo menos 98 mil habitantes.</li>

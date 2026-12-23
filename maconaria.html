@@ -20,10 +20,10 @@
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="estilo.css?v=7">
 <script defer src="lib/leaflet.js"></script>
-<script defer src="cartografia.js?v=7"></script>
-<link rel="stylesheet" href="expansao.css?v=7">
-<script defer src="indicadores.js?v=7"></script>
-<script defer src="maconaria.js?v=7"></script>
+<script defer src="cartografia.js?v=8"></script>
+<link rel="stylesheet" href="expansao.css?v=8">
+<script defer src="indicadores.js?v=8"></script>
+<script defer src="maconaria.js?v=8"></script>
 </head>
 <body id="inicio" class="lojas">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -116,14 +116,15 @@
 </section>
 <details id="metodo" hidden><summary>Como calculamos a viabilidade</summary>
 <p>Um município com capítulo regular ou em observação aparece como aberto. Se há apenas capítulos fechados, a oportunidade é de reativação. Nos demais municípios com lojas identificadas, avaliamos a possibilidade de fundação.</p>
+<p>Usamos a <a href="https://sidra.ibge.gov.br/tabela/6579">população estimada pelo IBGE em 1º de julho de 2026</a>. Para o planejamento, aceitamos até 2% abaixo de 50 mil e 100 mil habitantes. Essa tolerância é uma escolha do projeto e não representa a incerteza estatística do IBGE. A população exibida mantém o valor oficial.</p>
 <ul>
-<li><b>Classe 1 · Altamente recomendável</b> · Duas ou mais lojas e pelo menos 50 mil habitantes.</li>
-<li><b>Classe 2 · Recomendável</b> · Uma loja e pelo menos 100 mil habitantes.</li>
-<li><b>Classe 3 · Possível</b> · Duas ou mais lojas e menos de 50 mil habitantes, ou uma loja e população de 50 mil a 99.999.</li>
-<li><b>Classe 4 · Não recomendável</b> · Uma loja e menos de 50 mil habitantes.</li>
+<li><b>Classe 1 · Altamente recomendável</b> · Duas ou mais lojas e pelo menos 49 mil habitantes.</li>
+<li><b>Classe 2 · Recomendável</b> · Uma loja e pelo menos 98 mil habitantes.</li>
+<li><b>Classe 3 · Possível</b> · Duas ou mais lojas e menos de 49 mil habitantes, ou uma loja e população de 49 mil a 97.999.</li>
+<li><b>Classe 4 · Não recomendável</b> · Uma loja e menos de 49 mil habitantes.</li>
 <li><b>Sem classificação</b> · Sem loja identificada nas fontes ou sem população local disponível.</li>
 </ul>
-<p>O ranking ordena as oportunidades por classe e, em seguida, pelo número de homens de 10 a 19 anos. Essa faixa etária serve como referência demográfica. A abertura depende também do interesse local e de patrocínio.</p>
+<p>O ranking ordena as oportunidades por classe e, em seguida, pelo número de homens de 10 a 19 anos do Censo 2022. A participação desses jovens usa a população de 2022 como base. A variação populacional compara a estimativa de 2026 com o Censo 2022. Essa faixa etária serve como referência demográfica. A abertura depende também do interesse local e de patrocínio.</p>
 <p>Castelo dos Sonhos e Crepurizão são analisados à parte. Os dois entram no total de localidades e ficam fora dos totais municipais. As lojas desses distritos não entram na contagem das sedes. As distâncias são estimativas em linha reta entre localidades, sem considerar estradas ou trajetos fluviais.</p>
 <p>Censo 2022 do IBGE · <a href="https://sidra.ibge.gov.br/tabela/4714">População e área</a> · <a href="https://sidra.ibge.gov.br/tabela/9514">Sexo e idade</a></p>
 </details>

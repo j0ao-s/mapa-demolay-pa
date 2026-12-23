@@ -45,7 +45,7 @@
 .metrics dt{font-size:12px;color:var(--muted)}
 .metrics dd{margin:0;font-weight:800;font-size:17px}
 .rank,#comparativo,.more,#metodo{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
-.rank-row{display:grid;grid-template-columns:minmax(0,1.6fr) 1.05fr 1.18fr .45fr .85fr 20px;align-items:center;width:100%;text-align:left;padding:14px 20px;gap:12px;font-size:14px}
+.rank-row{display:grid;grid-template-columns:minmax(0,1.6fr) 1.1fr 1fr .45fr .78fr .9fr 20px;align-items:center;width:100%;text-align:left;padding:14px 20px;gap:12px;font-size:14px}
 .rank-row+.rank-row,#comparativo tbody tr{border-top:1px solid var(--line)}
 .rank-row:hover,#comparativo tbody tr:hover{background:var(--soft)}
 .rank-row:focus-visible{outline-offset:-3px}
@@ -54,6 +54,8 @@
 .rank-row .place small{display:block;font-size:12px;color:var(--muted)}
 .rank-row .value,.rank-head span:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
 .rank-row .value small{display:none}
+.class-pill small{display:block;color:var(--gold);font-size:11px;font-weight:750}
+.lojas #ficha .ajuste{font-weight:750;color:var(--ink)}
 .class-pill{font-size:13px;font-weight:800;gap:5px}
 .purpose{color:var(--muted);font-size:13px}
 #regional{margin:36px 0 22px}
@@ -116,6 +118,8 @@ summary{cursor:pointer;font-weight:750;padding:14px 18px}
   .purpose{text-align:right;max-width:120px}
   .rank-row .value{grid-row:3;color:var(--muted);font-weight:650;font-size:12px}
   .rank-row .value:nth-child(4){text-align:left}
+  .rank-row .value.population{grid-column:1/-1;grid-row:4;text-align:left}
+  .rank-row .value.youth{grid-column:2/4}
   .rank-row .value small{display:inline;font-size:inherit;font-weight:500}
   #comparativo table{table-layout:fixed;font-size:12px;text-align:center}
   #comparativo td,#comparativo th{padding:9px 3px;overflow-wrap:anywhere}

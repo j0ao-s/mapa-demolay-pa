@@ -10,16 +10,18 @@ A aba [Potências](https://j0ao-s.github.io/mapa-demolay-pa/maconaria.html) most
 
 A aba [Expansão](https://j0ao-s.github.io/mapa-demolay-pa/maconaria.html#expansao) cruza [dados/expansao.json](dados/expansao.json) com os capítulos do cadastro DeMolay pelo código IBGE. As contagens estaduais e o comparativo regional consideram os 144 municípios. Cada município com capítulo regular ou em observação é contado uma única vez, inclusive Belém. O ranking separa 40 possibilidades de fundação e 9 de reativação. Outros 75 municípios não têm lojas identificadas nas fontes disponíveis. A região 0 significa que o município ainda não recebeu uma região na planilha.
 
-O código em [indicadores.js](indicadores.js) recalcula as classes ao carregar os dados. Entre os locais sem capítulo aberto e com população informada, aplica-se a primeira regra atendida.
+O código em [indicadores.js](indicadores.js) recalcula as classes ao carregar os dados. A população de referência é a [estimativa municipal do IBGE para 1º de julho de 2026](https://sidra.ibge.gov.br/tabela/6579), variável 9324, associada a cada município pelo código IBGE. Os 144 municípios somam 8.756.324 habitantes. A tolerância de planejamento de 2% reduz os cortes de 50.000 e 100.000 para 49.000 e 98.000, mantendo as estimativas oficiais intactas. O IBGE não definiu essa tolerância.
+
+Entre os locais sem capítulo aberto e com população informada, aplica-se a primeira regra atendida.
 
 | Classe | Lojas identificadas | População | Municípios |
 | --- | --- | --- | ---: |
-| 1 · Altamente recomendável | 2 ou mais | ≥ 50.000 | 7 |
-| 2 · Recomendável | 1 | ≥ 100.000 | 3 |
-| 3 · Possível | 2 ou mais, ou 1 | < 50.000 com duas ou mais lojas, ou 50.000 a 99.999 com uma | 15 |
-| 4 · Não recomendável | 1 | < 50.000 | 24 |
+| 1 · Altamente recomendável | 2 ou mais | ≥ 49.000 | 8 |
+| 2 · Recomendável | 1 | ≥ 98.000 | 3 |
+| 3 · Possível | 2 ou mais, ou 1 | < 49.000 com duas ou mais lojas, ou 49.000 a 97.999 com uma | 15 |
+| 4 · Não recomendável | 1 | < 49.000 | 23 |
 
-O ranking ordena por classe, depois pelo número de homens de 10 a 19 anos em ordem decrescente e por nome em caso de empate. A referência demográfica não estima adesões. A distância até o capítulo regular mais próximo é calculada em linha reta entre as coordenadas das localidades.
+O ranking ordena por classe, depois pelo número de homens de 10 a 19 anos do Censo 2022 em ordem decrescente e por nome em caso de empate. A referência demográfica não estima adesões. A distância até o capítulo regular mais próximo é calculada em linha reta entre as coordenadas das localidades.
 
 ### Atualização e conferência
 
@@ -27,7 +29,7 @@ O ranking ordena por classe, depois pelo número de homens de 10 a 19 anos em or
 - Os 95 registros da [GLEPA](https://glepa.org/site/lojas/gahoMVd3d4U-3/atr.aspx) foram transcritos das capturas enviadas. A sede administrativa, a linha de teste e as repetições entre imagens foram excluídas. Cavaleiros de Malta nº 10 foi associada a Belém pelo endereço e CEP, pois a cidade está em branco na imagem. Templários de Curuá nº 105 fica em Curuá por confirmação do organizador.
 - Os 73 registros do [GOB-PA](https://gobpa.org.br/lojas) seguem os municípios do diretório, incluindo a loja nº 4911 em São Félix do Xingu. Castelo dos Sonhos (nº 3904, Altamira) e Crepurizão (nº 4868, Itaituba) aparecem separadamente das sedes, sem classe até haver população local. A busca também reconhece a grafia Creporizão do IBGE. Não há cadastro individual do GOPARÁ disponível.
 - O organizador confirmou os fechamentos de Alenquer e Santa Izabel do Pará. Alenquer usa o campo `fechado` enquanto faltam nome e número no cadastro. Santa Izabel já tem o capítulo nº 285 inativo.
-- As regiões seguem a planilha de viabilidade. Os dados populacionais coincidem com o Censo 2022. A área foi substituída pelos valores do IBGE por divergências de escala. Fontes do IBGE em [população e área](https://sidra.ibge.gov.br/tabela/4714), [sexo e idade](https://sidra.ibge.gov.br/tabela/9514) e [localidades](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/).
+- As regiões seguem a planilha de viabilidade. O campo `populacao2026` determina a classe. Os campos `populacao` e `jovens` mantêm os valores do Censo 2022 para calcular a proporção de jovens daquele ano. A variação percentual compara a estimativa de 2026 com o Censo 2022. A área foi substituída pelos valores do IBGE por divergências de escala. Fontes do IBGE em [população e área](https://sidra.ibge.gov.br/tabela/4714), [sexo e idade](https://sidra.ibge.gov.br/tabela/9514) e [localidades](https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/).
 - [dados/lojas.json](dados/lojas.json) mantém a referência histórica de 41 pontos do [Google My Maps](https://www.google.com/maps/d/viewer?mid=1RMdf6LKEprO3Ex6cYgW_k71YKEOFAS8). As duas abas consultam a base nova. Os pontos antigos não são somados às lojas individuais.
 
 ## Publicação

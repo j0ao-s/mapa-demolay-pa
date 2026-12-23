@@ -37,18 +37,22 @@ function lodgeList(c){
 function viability(c) {
   const [desc,tint]=classes[c.classe];
   const stats=c.populacao ? [
-    ['Habitantes',fmt(c.populacao)],['Homens de 10 a 19 anos',fmt(c.jovens)],
-    ['Percentual da população',fmt(100*c.jovens/c.populacao,2)+'%'],['Área',fmt(c.area,3)+' km²']
+    ['Estimativa 2026',fmt(c.populacao2026)],['Variação 2022–2026',(c.variacao>0?'+':'')+fmt(c.variacao,2)+'%'],
+    ['População em 2022',fmt(c.populacao)],['Área em 2022',fmt(c.area,3)+' km²'],
+    ['Homens de 10 a 19 anos em 2022',fmt(c.jovens)],['Parcela da população em 2022',fmt(100*c.jovens/c.populacao,2)+'%']
   ] : [];
   const criteria=c.municipio?'População do distrito indisponível. A classe fica pendente.':
     c.regulares.length?'Há capítulo em funcionamento na cidade.':
     !c.lojas.length?'A classificação exige ao menos uma loja identificada.':
-    count(c.lojas.length,'loja','lojas')+' e '+(c.populacao>=100000?'100 mil habitantes ou mais.':
-      c.populacao>=50000?'população de 50 mil a 99.999 habitantes.':'menos de 50 mil habitantes.');
+    count(c.lojas.length,'loja','lojas')+' e '+fmt(c.populacao2026)+' habitantes na estimativa de 2026.';
+  const referencia=c.classe==='2'?100000:50000;
+  const ajuste=c.classe!==c.classeSemMargem
+    ? `Com a tolerância de ${tolerancia}%, o corte cai de ${fmt(referencia)} para ${fmt(corte(referencia))} habitantes. Sem o ajuste, seria classe ${c.classeSemMargem}.`
+    : c.classe!==c.classeAnterior ? `Passou da classe ${c.classeAnterior} para a ${c.classe} pela estimativa de 2026, mesmo sem a tolerância.` : '';
   const nearby=c.proximo;
   return `<div class="veredito" style="--color:${tint}"><strong>${Number(c.classe)?className(c)+' · ':''}${desc}</strong>
-    <small>${criteria}</small></div>
-    ${stats.length?`<h3>Censo 2022 · IBGE</h3><dl class="metrics">${stats.map(([name,value])=>
+    <small>${criteria}</small>${ajuste?`<small class="ajuste">${ajuste}</small>`:''}</div>
+    ${stats.length?`<h3>População e território · IBGE</h3><dl class="metrics">${stats.map(([name,value])=>
       `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>`:''}
     ${c.capitulos.length?`<h3>Histórico de capítulos</h3><ul>${c.capitulos.map(cap=>
       `<li>${unitName(cap)} · ${cap.status==='Inativo'?'Fechado':'Regular'}</li>`).join('')}</ul>`:
@@ -106,10 +110,11 @@ function renderList(){
     const others=results.filter(c=>!Number(c.classe));
     const row=c=>`<button class="rank-row" data-city="${c.id}">
       <span class="place"><strong>${c.cidade}</strong><small>${c.municipio?'Distrito de '+c.municipio:regionName(c.regiao)}</small></span>
-      <span class="class-pill" style="--color:${color(c)}">${dot(color(c))}${className(c)}</span>
+      <span class="class-pill" style="--color:${color(c)}">${dot(color(c))}<span>${className(c)}${c.classe!==c.classeSemMargem?`<small>Margem de ${tolerancia}%</small>`:c.classe!==c.classeAnterior?'<small>Reclassificada</small>':''}</span></span>
       <span class="purpose">${c.tipo}</span><span class="value">${c.lojas.length}<small> ${c.lojas.length===1?'loja':'lojas'}</small></span>
-      <span class="value">${c.jovens==null?'—':fmt(c.jovens)}<small> jovens</small></span>${icon('right')}</button>`;
-    const head=`<div class="rank-row rank-head"><span>Localidade</span><span>Classe</span><span>Situação</span><span>Lojas</span><span>Homens 10–19</span></div>`;
+      <span class="value population"><small>População 2026 · </small>${c.populacao2026==null?'—':fmt(c.populacao2026)}</span>
+      <span class="value youth">${c.jovens==null?'—':fmt(c.jovens)}<small> jovens em 2022</small></span>${icon('right')}</button>`;
+    const head=`<div class="rank-row rank-head"><span>Localidade</span><span>Classe</span><span>Situação</span><span>Lojas</span><span>População<br>2026</span><span>Homens 10–19<br>2022</span></div>`;
     if(ranked.length)html=`<section class="rank">${head}${ranked.map(row).join('')}</section>`;
     for(const [type,title] of [['Distrito','Distritos pendentes'],['Aberto','Com capítulo aberto'],['Sem loja identificada','Sem loja identificada']]){
       const subset=others.filter(c=>c.tipo===type);
@@ -172,7 +177,7 @@ function changeMode(animate=true){
     getLodges(cities).length+' lojas em '+cities.filter(c=>c.lojas.length).length+' localidades';
   $('atalho').textContent=expansion?'Ver ranking ↓':'Ver localidades ↓';
   $('dir').textContent=expansion?'Ranking de oportunidades':'Localidades por potência';
-  $('rotulo').textContent=expansion?'Fundação e reativação':'Maçonaria no Pará';
+  $('rotulo').textContent=expansion?'IBGE 2026 · Tolerância de 2%':'Maçonaria no Pará';
   $('filtros').textContent=expansion?'Viabilidade':'Potências';
   $('guia').innerHTML=expansion?
     '<span class="ring"></span> Reativação · ◇ Distrito · <a href="#metodo">Ver critérios</a>':
@@ -188,7 +193,7 @@ async function start(){
   totals();
   refresh=await createMap({
     geo,context,cities,visible:isVisible,color,label,showCity,reset,focused:isFocused,
-    names:['Ananindeua','Bragança','Barcarena','Tucuruí','Redenção','Marituba','Breves','Abaetetuba','Santa Izabel do Pará','São Miguel do Guamá','Belém','Santarém','Itaituba','Marabá','Altamira','Castelo dos Sonhos','Crepurizão'],
+    names:['Salinópolis','Ananindeua','Bragança','Barcarena','Tucuruí','Redenção','Marituba','Breves','Abaetetuba','Santa Izabel do Pará','São Miguel do Guamá','Belém','Santarém','Itaituba','Marabá','Altamira','Castelo dos Sonhos','Crepurizão'],
     showAreas:()=>expansion,
     showMarker:(c,z)=>!expansion || c.municipio || c.tipo==='Reativação' || ['1','2'].includes(c.classe) ||
       (isFocused() && results.length<=30) || (z>=7 && c.lojas.length),

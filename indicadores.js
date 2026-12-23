@@ -1,13 +1,15 @@
 'use strict';
 
-// Classes derivadas das faixas de população e lojas da planilha de viabilidade.
-function classificar(populacao, lojas, aberto=false) {
+// A tolerância é uma regra de planejamento. A estimativa do IBGE permanece intacta.
+const tolerancia=2;
+const corte=(referencia,percentual=tolerancia)=>Math.ceil(referencia*(100-percentual)/100);
+
+function classificar(populacao, lojas, aberto=false, percentual=tolerancia) {
   if (aberto) return 'aberto';
   if (!lojas || !populacao) return 'pendente';
-  if (lojas>=2 && populacao>=50000) return '1';
-  if (populacao>=100000) return '2';
-  if (lojas>=2 || populacao>=50000) return '3';
-  return '4';
+  if (lojas>=2) return populacao>=corte(50000,percentual)?'1':'3';
+  if (populacao>=corte(100000,percentual)) return '2';
+  return populacao>=corte(50000,percentual)?'3':'4';
 }
 
 function distancia([lat,lon],[lat2,lon2]) {
@@ -22,13 +24,17 @@ function indicadores(localidades,unidades) {
   const dados=localidades.map(c=>{
     const capitulos=c.municipio ? [] : cadastro.get(c.ibge)?.capitulos || [];
     const regulares=capitulos.filter(u=>u.status==='Regular'||u.status==='Em Observação');
-    const classe=classificar(c.populacao,c.lojas.length,regulares.length>0);
+    const aberto=regulares.length>0;
+    const classe=classificar(c.populacao2026,c.lojas.length,aberto);
+    const classeSemMargem=classificar(c.populacao2026,c.lojas.length,aberto,0);
+    const classeAnterior=classificar(c.populacao,c.lojas.length,aberto,0);
+    const variacao=c.populacao && c.populacao2026 ? 100*(c.populacao2026-c.populacao)/c.populacao : null;
     const tipo=regulares.length ? 'Aberto' : capitulos.length || c.fechado ? 'Reativação'
       : c.municipio ? 'Distrito' : classe==='pendente' ? 'Sem loja identificada' : 'Fundação';
     const potencias=[...new Set(c.lojas.map(l=>l.potencia))];
     const potencia=potencias.length>1 ? 'Multi' : potencias[0];
     const id=c.municipio ? c.ibge+'-distrito-'+c.cidade.replaceAll(' ','-') : String(c.ibge);
-    return {...c,id,capitulos,regulares,classe,tipo,potencias,potencia};
+    return {...c,id,capitulos,regulares,classe,classeSemMargem,classeAnterior,variacao,tipo,potencias,potencia};
   });
   const abertos=dados.filter(c=>c.regulares.length);
   for(const c of dados) {

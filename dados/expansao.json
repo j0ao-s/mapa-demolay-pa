@@ -8,6 +8,7 @@
     ],
     "regiao": 1,
     "populacao": 158188,
+    "populacao2026": 173638,
     "jovens": 13653,
     "area": 1610.654,
     "lojas": [
@@ -27,6 +28,7 @@
     ],
     "regiao": 0,
     "populacao": 6136,
+    "populacao2026": 6250,
     "jovens": 555,
     "area": 614.131,
     "lojas": []
@@ -40,6 +42,7 @@
     ],
     "regiao": 0,
     "populacao": 59023,
+    "populacao2026": 63503,
     "jovens": 6114,
     "area": 4344.384,
     "lojas": []
@@ -53,6 +56,7 @@
     ],
     "regiao": 0,
     "populacao": 37765,
+    "populacao2026": 40692,
     "jovens": 4135,
     "area": 8338.438,
     "lojas": []
@@ -66,6 +70,7 @@
     ],
     "regiao": 0,
     "populacao": 18080,
+    "populacao2026": 17246,
     "jovens": 1634,
     "area": 7113.955,
     "lojas": []
@@ -79,6 +84,7 @@
     ],
     "regiao": 3,
     "populacao": 69377,
+    "populacao2026": 76889,
     "jovens": 7253,
     "area": 23645.452,
     "lojas": [
@@ -99,6 +105,7 @@
     ],
     "regiao": 0,
     "populacao": 34280,
+    "populacao2026": 36545,
     "jovens": 3476,
     "area": 72954.798,
     "lojas": []
@@ -112,6 +119,7 @@
     ],
     "regiao": 3,
     "populacao": 126279,
+    "populacao2026": 140450,
     "jovens": 10672,
     "area": 159533.306,
     "lojas": [
@@ -141,6 +149,7 @@
     ],
     "regiao": 0,
     "populacao": 28011,
+    "populacao2026": 30482,
     "jovens": 3261,
     "area": 6913.64,
     "lojas": []
@@ -154,6 +163,7 @@
     ],
     "regiao": 1,
     "populacao": 478778,
+    "populacao2026": 510563,
     "jovens": 35658,
     "area": 190.581,
     "lojas": [
@@ -183,6 +193,7 @@
     ],
     "regiao": 3,
     "populacao": 31850,
+    "populacao2026": 36304,
     "jovens": 3292,
     "area": 11895.27,
     "lojas": [
@@ -202,6 +213,7 @@
     ],
     "regiao": 0,
     "populacao": 44573,
+    "populacao2026": 48216,
     "jovens": 4728,
     "area": 1099.619,
     "lojas": []
@@ -215,6 +227,7 @@
     ],
     "regiao": 0,
     "populacao": 23774,
+    "populacao2026": 24070,
     "jovens": 2528,
     "area": 1811.84,
     "lojas": []
@@ -228,6 +241,7 @@
     ],
     "regiao": 0,
     "populacao": 18290,
+    "populacao2026": 19531,
     "jovens": 1823,
     "area": 17074.053,
     "lojas": []
@@ -241,6 +255,7 @@
     ],
     "regiao": 0,
     "populacao": 31892,
+    "populacao2026": 35640,
     "jovens": 3864,
     "area": 4397.321,
     "lojas": []
@@ -254,6 +269,7 @@
     ],
     "regiao": 0,
     "populacao": 51641,
+    "populacao2026": 57717,
     "jovens": 4435,
     "area": 3759.834,
     "lojas": []
@@ -267,6 +283,7 @@
     ],
     "regiao": 0,
     "populacao": 4031,
+    "populacao2026": 4327,
     "jovens": 379,
     "area": 2956.649,
     "lojas": []
@@ -280,6 +297,7 @@
     ],
     "regiao": 1,
     "populacao": 126650,
+    "populacao2026": 140756,
     "jovens": 11394,
     "area": 1310.338,
     "lojas": [
@@ -304,6 +322,7 @@
     ],
     "regiao": 1,
     "populacao": 1303403,
+    "populacao2026": 1396157,
     "jovens": 90898,
     "area": 1059.466,
     "lojas": [
@@ -603,6 +622,7 @@
     ],
     "regiao": 0,
     "populacao": 18099,
+    "populacao2026": 19191,
     "jovens": 1759,
     "area": 4398.418,
     "lojas": [
@@ -622,6 +642,7 @@
     ],
     "regiao": 0,
     "populacao": 63567,
+    "populacao2026": 69703,
     "jovens": 5309,
     "area": 187.826,
     "lojas": []
@@ -635,6 +656,7 @@
     ],
     "regiao": 0,
     "populacao": 18005,
+    "populacao2026": 19294,
     "jovens": 1366,
     "area": 2816.604,
     "lojas": [
@@ -654,6 +676,7 @@
     ],
     "regiao": 0,
     "populacao": 12622,
+    "populacao2026": 12925,
     "jovens": 1093,
     "area": 586.976,
     "lojas": []
@@ -667,6 +690,7 @@
     ],
     "regiao": 5,
     "populacao": 123082,
+    "populacao2026": 133268,
     "jovens": 11650,
     "area": 2124.734,
     "lojas": [
@@ -691,6 +715,7 @@
     ],
     "regiao": 0,
     "populacao": 24718,
+    "populacao2026": 27635,
     "jovens": 2133,
     "area": 6362.575,
     "lojas": [
@@ -710,6 +735,7 @@
     ],
     "regiao": 0,
     "populacao": 6783,
+    "populacao2026": 6947,
     "jovens": 642,
     "area": 1288.477,
     "lojas": []
@@ -723,6 +749,7 @@
     ],
     "regiao": 2,
     "populacao": 45712,
+    "populacao2026": 46792,
     "jovens": 4440,
     "area": 3941.904,
     "lojas": [
@@ -747,6 +774,7 @@
     ],
     "regiao": 1,
     "populacao": 106968,
+    "populacao2026": 117028,
     "jovens": 11998,
     "area": 9566.572,
     "lojas": [
@@ -766,6 +794,7 @@
     ],
     "regiao": 0,
     "populacao": 24383,
+    "populacao2026": 25019,
     "jovens": 2433,
     "area": 994.691,
     "lojas": []
@@ -779,6 +808,7 @@
     ],
     "regiao": 0,
     "populacao": 23981,
+    "populacao2026": 25683,
     "jovens": 2208,
     "area": 3100.261,
     "lojas": []
@@ -792,6 +822,7 @@
     ],
     "regiao": 0,
     "populacao": 19630,
+    "populacao2026": 18881,
     "jovens": 2153,
     "area": 2419.6,
     "lojas": []
@@ -805,6 +836,7 @@
     ],
     "regiao": 1,
     "populacao": 134184,
+    "populacao2026": 145843,
     "jovens": 13605,
     "area": 3081.367,
     "lojas": [
@@ -824,6 +856,7 @@
     ],
     "regiao": 2,
     "populacao": 77079,
+    "populacao2026": 92311,
     "jovens": 6629,
     "area": 3146.821,
     "lojas": [
@@ -848,6 +881,7 @@
     ],
     "regiao": 5,
     "populacao": 70394,
+    "populacao2026": 75791,
     "jovens": 5729,
     "area": 621.483,
     "lojas": [
@@ -872,6 +906,7 @@
     ],
     "regiao": 5,
     "populacao": 56506,
+    "populacao2026": 60663,
     "jovens": 5233,
     "area": 2901.026,
     "lojas": [
@@ -891,6 +926,7 @@
     ],
     "regiao": 5,
     "populacao": 192256,
+    "populacao2026": 210592,
     "jovens": 15550,
     "area": 1029.3,
     "lojas": [
@@ -925,6 +961,7 @@
     ],
     "regiao": 0,
     "populacao": 20757,
+    "populacao2026": 21514,
     "jovens": 2411,
     "area": 12534.995,
     "lojas": []
@@ -938,6 +975,7 @@
     ],
     "regiao": 0,
     "populacao": 12868,
+    "populacao2026": 13720,
     "jovens": 1169,
     "area": 384.068,
     "lojas": []
@@ -951,6 +989,7 @@
     ],
     "regiao": 4,
     "populacao": 44617,
+    "populacao2026": 47187,
     "jovens": 3839,
     "area": 5829.482,
     "lojas": [
@@ -980,6 +1019,7 @@
     ],
     "regiao": 0,
     "populacao": 26881,
+    "populacao2026": 28253,
     "jovens": 2802,
     "area": 700.59,
     "lojas": []
@@ -993,6 +1033,7 @@
     ],
     "regiao": 0,
     "populacao": 14036,
+    "populacao2026": 15354,
     "jovens": 1300,
     "area": 17085.001,
     "lojas": []
@@ -1006,6 +1047,7 @@
     ],
     "regiao": 0,
     "populacao": 19950,
+    "populacao2026": 21088,
     "jovens": 1833,
     "area": 2369.096,
     "lojas": []
@@ -1019,6 +1061,7 @@
     ],
     "regiao": 0,
     "populacao": 33903,
+    "populacao2026": 37164,
     "jovens": 4021,
     "area": 3617.252,
     "lojas": []
@@ -1032,6 +1075,7 @@
     ],
     "regiao": 3,
     "populacao": 14117,
+    "populacao2026": 15069,
     "jovens": 1531,
     "area": 1431.134,
     "lojas": [
@@ -1051,6 +1095,7 @@
     ],
     "regiao": 0,
     "populacao": 41262,
+    "populacao2026": 45330,
     "jovens": 3681,
     "area": 676.322,
     "lojas": []
@@ -1064,6 +1109,7 @@
     ],
     "regiao": 6,
     "populacao": 58484,
+    "populacao2026": 63306,
     "jovens": 5414,
     "area": 5268.809,
     "lojas": [
@@ -1083,6 +1129,7 @@
     ],
     "regiao": 2,
     "populacao": 28192,
+    "populacao2026": 29154,
     "jovens": 2846,
     "area": 2956.691,
     "lojas": [
@@ -1102,6 +1149,7 @@
     ],
     "regiao": 0,
     "populacao": 8728,
+    "populacao2026": 9208,
     "jovens": 916,
     "area": 11771.669,
     "lojas": []
@@ -1115,6 +1163,7 @@
     ],
     "regiao": 4,
     "populacao": 17898,
+    "populacao2026": 18625,
     "jovens": 1661,
     "area": 3444.285,
     "lojas": [
@@ -1134,6 +1183,7 @@
     ],
     "regiao": 0,
     "populacao": 24703,
+    "populacao2026": 25565,
     "jovens": 2470,
     "area": 1608.014,
     "lojas": []
@@ -1147,6 +1197,7 @@
     ],
     "regiao": 2,
     "populacao": 26362,
+    "populacao2026": 26361,
     "jovens": 2492,
     "area": 7023.948,
     "lojas": [
@@ -1166,6 +1217,7 @@
     ],
     "regiao": 0,
     "populacao": 31786,
+    "populacao2026": 34344,
     "jovens": 3653,
     "area": 8570.286,
     "lojas": []
@@ -1179,6 +1231,7 @@
     ],
     "regiao": 5,
     "populacao": 35797,
+    "populacao2026": 37992,
     "jovens": 3008,
     "area": 785.983,
     "lojas": [
@@ -1198,6 +1251,7 @@
     ],
     "regiao": 0,
     "populacao": 64831,
+    "populacao2026": 69918,
     "jovens": 6519,
     "area": 1996.79,
     "lojas": []
@@ -1211,6 +1265,7 @@
     ],
     "regiao": 0,
     "populacao": 10325,
+    "populacao2026": 10813,
     "jovens": 925,
     "area": 472.605,
     "lojas": []
@@ -1224,6 +1279,7 @@
     ],
     "regiao": 0,
     "populacao": 30329,
+    "populacao2026": 28403,
     "jovens": 3198,
     "area": 5215.555,
     "lojas": []
@@ -1237,6 +1293,7 @@
     ],
     "regiao": 5,
     "populacao": 30955,
+    "populacao2026": 32780,
     "jovens": 3030,
     "area": 1385.209,
     "lojas": [
@@ -1256,6 +1313,7 @@
     ],
     "regiao": 3,
     "populacao": 123314,
+    "populacao2026": 136990,
     "jovens": 10503,
     "area": 62042.472,
     "lojas": [
@@ -1290,6 +1348,7 @@
     ],
     "regiao": 2,
     "populacao": 49754,
+    "populacao2026": 52213,
     "jovens": 5059,
     "area": 7880.109,
     "lojas": [
@@ -1309,6 +1368,7 @@
     ],
     "regiao": 0,
     "populacao": 24042,
+    "populacao2026": 27130,
     "jovens": 2748,
     "area": 53304.563,
     "lojas": []
@@ -1322,6 +1382,7 @@
     ],
     "regiao": 2,
     "populacao": 37707,
+    "populacao2026": 37086,
     "jovens": 3488,
     "area": 2008.315,
     "lojas": [
@@ -1341,6 +1402,7 @@
     ],
     "regiao": 3,
     "populacao": 50881,
+    "populacao2026": 54546,
     "jovens": 5639,
     "area": 8305.454,
     "lojas": [
@@ -1360,6 +1422,7 @@
     ],
     "regiao": 0,
     "populacao": 29569,
+    "populacao2026": 32387,
     "jovens": 2981,
     "area": 1490.186,
     "lojas": []
@@ -1373,6 +1436,7 @@
     ],
     "regiao": 5,
     "populacao": 34353,
+    "populacao2026": 37881,
     "jovens": 3065,
     "area": 469.341,
     "lojas": [
@@ -1392,6 +1456,7 @@
     ],
     "regiao": 0,
     "populacao": 8115,
+    "populacao2026": 8450,
     "jovens": 768,
     "area": 323.984,
     "lojas": []
@@ -1405,6 +1470,7 @@
     ],
     "regiao": 2,
     "populacao": 266533,
+    "populacao2026": 293344,
     "jovens": 24077,
     "area": 15128.058,
     "lojas": [
@@ -1444,6 +1510,7 @@
     ],
     "regiao": 0,
     "populacao": 25971,
+    "populacao2026": 27054,
     "jovens": 2396,
     "area": 807.628,
     "lojas": []
@@ -1457,6 +1524,7 @@
     ],
     "regiao": 0,
     "populacao": 26573,
+    "populacao2026": 28210,
     "jovens": 2189,
     "area": 804.625,
     "lojas": []
@@ -1470,6 +1538,7 @@
     ],
     "regiao": 0,
     "populacao": 111785,
+    "populacao2026": 119859,
     "jovens": 9357,
     "area": 103.214,
     "lojas": [
@@ -1489,6 +1558,7 @@
     ],
     "regiao": 3,
     "populacao": 27094,
+    "populacao2026": 28718,
     "jovens": 2549,
     "area": 8272.629,
     "lojas": [
@@ -1508,6 +1578,7 @@
     ],
     "regiao": 0,
     "populacao": 27881,
+    "populacao2026": 30305,
     "jovens": 3668,
     "area": 6774.065,
     "lojas": []
@@ -1521,6 +1592,7 @@
     ],
     "regiao": 1,
     "populacao": 27198,
+    "populacao2026": 28982,
     "jovens": 2708,
     "area": 871.171,
     "lojas": [
@@ -1540,6 +1612,7 @@
     ],
     "regiao": 1,
     "populacao": 84094,
+    "populacao2026": 92688,
     "jovens": 8424,
     "area": 9094.139,
     "lojas": [
@@ -1559,6 +1632,7 @@
     ],
     "regiao": 0,
     "populacao": 23501,
+    "populacao2026": 26305,
     "jovens": 2160,
     "area": 4988.236,
     "lojas": []
@@ -1572,6 +1646,7 @@
     ],
     "regiao": 3,
     "populacao": 60012,
+    "populacao2026": 64350,
     "jovens": 5502,
     "area": 18152.559,
     "lojas": [
@@ -1591,6 +1666,7 @@
     ],
     "regiao": 0,
     "populacao": 45368,
+    "populacao2026": 50314,
     "jovens": 4517,
     "area": 3763.337,
     "lojas": []
@@ -1604,6 +1680,7 @@
     ],
     "regiao": 0,
     "populacao": 20478,
+    "populacao2026": 21346,
     "jovens": 2138,
     "area": 2808.195,
     "lojas": []
@@ -1617,6 +1694,7 @@
     ],
     "regiao": 2,
     "populacao": 13955,
+    "populacao2026": 14383,
     "jovens": 1267,
     "area": 1564.184,
     "lojas": [
@@ -1636,6 +1714,7 @@
     ],
     "regiao": 0,
     "populacao": 12806,
+    "populacao2026": 13147,
     "jovens": 1037,
     "area": 489.853,
     "lojas": []
@@ -1649,6 +1728,7 @@
     ],
     "regiao": 3,
     "populacao": 33638,
+    "populacao2026": 37570,
     "jovens": 2870,
     "area": 38162.002,
     "lojas": [
@@ -1668,6 +1748,7 @@
     ],
     "regiao": 2,
     "populacao": 60732,
+    "populacao2026": 63836,
     "jovens": 6215,
     "area": 15398.723,
     "lojas": [
@@ -1687,6 +1768,7 @@
     ],
     "regiao": 3,
     "populacao": 52229,
+    "populacao2026": 55774,
     "jovens": 5423,
     "area": 28011.041,
     "lojas": [
@@ -1706,6 +1788,7 @@
     ],
     "regiao": 0,
     "populacao": 33844,
+    "populacao2026": 37078,
     "jovens": 3957,
     "area": 3852.291,
     "lojas": []
@@ -1719,6 +1802,7 @@
     ],
     "regiao": 3,
     "populacao": 68294,
+    "populacao2026": 73301,
     "jovens": 7118,
     "area": 107613.838,
     "lojas": [
@@ -1738,6 +1822,7 @@
     ],
     "regiao": 0,
     "populacao": 17855,
+    "populacao2026": 18886,
     "jovens": 1658,
     "area": 561.71,
     "lojas": []
@@ -1751,6 +1836,7 @@
     ],
     "regiao": 4,
     "populacao": 32467,
+    "populacao2026": 35585,
     "jovens": 3058,
     "area": 14410.567,
     "lojas": [
@@ -1770,6 +1856,7 @@
     ],
     "regiao": 2,
     "populacao": 41097,
+    "populacao2026": 43882,
     "jovens": 3989,
     "area": 11832.323,
     "lojas": [
@@ -1789,6 +1876,7 @@
     ],
     "regiao": 0,
     "populacao": 6885,
+    "populacao2026": 7041,
     "jovens": 677,
     "area": 984.362,
     "lojas": []
@@ -1797,11 +1885,12 @@
     "ibge": 1505502,
     "cidade": "Paragominas",
     "local": [
-      -3.0,
+      -3,
       -47.3554
     ],
     "regiao": 6,
     "populacao": 105550,
+    "populacao2026": 114128,
     "jovens": 9810,
     "area": 19342.565,
     "lojas": [
@@ -1831,6 +1920,7 @@
     ],
     "regiao": 2,
     "populacao": 267836,
+    "populacao2026": 312427,
     "jovens": 23639,
     "area": 6885.794,
     "lojas": [
@@ -1870,6 +1960,7 @@
     ],
     "regiao": 0,
     "populacao": 6931,
+    "populacao2026": 7410,
     "jovens": 597,
     "area": 1671.419,
     "lojas": []
@@ -1883,6 +1974,7 @@
     ],
     "regiao": 0,
     "populacao": 8285,
+    "populacao2026": 8720,
     "jovens": 696,
     "area": 450.224,
     "lojas": []
@@ -1896,6 +1988,7 @@
     ],
     "regiao": 0,
     "populacao": 12832,
+    "populacao2026": 13390,
     "jovens": 1193,
     "area": 3312.708,
     "lojas": []
@@ -1909,6 +2002,7 @@
     ],
     "regiao": 3,
     "populacao": 18668,
+    "populacao2026": 18258,
     "jovens": 1780,
     "area": 7173.194,
     "lojas": [
@@ -1928,6 +2022,7 @@
     ],
     "regiao": 0,
     "populacao": 24984,
+    "populacao2026": 25707,
     "jovens": 2543,
     "area": 3363.749,
     "lojas": []
@@ -1941,6 +2036,7 @@
     ],
     "regiao": 0,
     "populacao": 62503,
+    "populacao2026": 68236,
     "jovens": 7514,
     "area": 25384.96,
     "lojas": [
@@ -1960,6 +2056,7 @@
     ],
     "regiao": 0,
     "populacao": 40597,
+    "populacao2026": 44552,
     "jovens": 4409,
     "area": 17423.017,
     "lojas": []
@@ -1973,6 +2070,7 @@
     ],
     "regiao": 0,
     "populacao": 35577,
+    "populacao2026": 39132,
     "jovens": 3735,
     "area": 14786.953,
     "lojas": []
@@ -1986,6 +2084,7 @@
     ],
     "regiao": 0,
     "populacao": 10851,
+    "populacao2026": 11424,
     "jovens": 940,
     "area": 258.6,
     "lojas": []
@@ -1999,6 +2098,7 @@
     ],
     "regiao": 0,
     "populacao": 11524,
+    "populacao2026": 11807,
     "jovens": 1083,
     "area": 302.939,
     "lojas": []
@@ -2012,6 +2112,7 @@
     ],
     "regiao": 4,
     "populacao": 85597,
+    "populacao2026": 93414,
     "jovens": 6979,
     "area": 3823.809,
     "lojas": [
@@ -2036,6 +2137,7 @@
     ],
     "regiao": 4,
     "populacao": 18384,
+    "populacao2026": 19250,
     "jovens": 1536,
     "area": 4114.627,
     "lojas": [
@@ -2055,6 +2157,7 @@
     ],
     "regiao": 6,
     "populacao": 53143,
+    "populacao2026": 57452,
     "jovens": 4175,
     "area": 8246.394,
     "lojas": [
@@ -2074,6 +2177,7 @@
     ],
     "regiao": 3,
     "populacao": 35769,
+    "populacao2026": 37042,
     "jovens": 3306,
     "area": 7021.321,
     "lojas": [
@@ -2098,6 +2202,7 @@
     ],
     "regiao": 5,
     "populacao": 44772,
+    "populacao2026": 49140,
     "jovens": 3795,
     "area": 226.12,
     "lojas": [
@@ -2111,7 +2216,8 @@
         "numero": 4847,
         "nome": "Cavaleiros de Cristo"
       }
-    ]
+    ],
+    "alias": "Salinas"
   },
   {
     "ibge": 1506302,
@@ -2122,6 +2228,7 @@
     ],
     "regiao": 0,
     "populacao": 24129,
+    "populacao2026": 25925,
     "jovens": 2114,
     "area": 918.563,
     "lojas": []
@@ -2135,6 +2242,7 @@
     ],
     "regiao": 0,
     "populacao": 21087,
+    "populacao2026": 22764,
     "jovens": 1892,
     "area": 278.154,
     "lojas": []
@@ -2148,6 +2256,7 @@
     ],
     "regiao": 0,
     "populacao": 7445,
+    "populacao2026": 7599,
     "jovens": 844,
     "area": 1076.652,
     "lojas": []
@@ -2161,6 +2270,7 @@
     ],
     "regiao": 5,
     "populacao": 73019,
+    "populacao2026": 80039,
     "jovens": 5504,
     "area": 717.662,
     "lojas": [
@@ -2185,6 +2295,7 @@
     ],
     "regiao": 0,
     "populacao": 20370,
+    "populacao2026": 21370,
     "jovens": 1974,
     "area": 1346.502,
     "lojas": []
@@ -2198,6 +2309,7 @@
     ],
     "regiao": 0,
     "populacao": 16548,
+    "populacao2026": 17051,
     "jovens": 1515,
     "area": 10330.214,
     "lojas": []
@@ -2211,6 +2323,7 @@
     ],
     "regiao": 0,
     "populacao": 24624,
+    "populacao2026": 25930,
     "jovens": 1986,
     "area": 457.724,
     "lojas": []
@@ -2224,6 +2337,7 @@
     ],
     "regiao": 4,
     "populacao": 32413,
+    "populacao2026": 29273,
     "jovens": 2929,
     "area": 11591.441,
     "lojas": [
@@ -2248,6 +2362,7 @@
     ],
     "regiao": 3,
     "populacao": 331942,
+    "populacao2026": 364298,
     "jovens": 30148,
     "area": 17898.389,
     "lojas": [
@@ -2287,6 +2402,7 @@
     ],
     "regiao": 0,
     "populacao": 6116,
+    "populacao2026": 6362,
     "jovens": 554,
     "area": 229.51,
     "lojas": []
@@ -2300,6 +2416,7 @@
     ],
     "regiao": 0,
     "populacao": 27461,
+    "populacao2026": 29330,
     "jovens": 2453,
     "area": 537.618,
     "lojas": []
@@ -2313,6 +2430,7 @@
     ],
     "regiao": 0,
     "populacao": 16666,
+    "populacao2026": 17267,
     "jovens": 1423,
     "area": 464.166,
     "lojas": []
@@ -2326,6 +2444,7 @@
     ],
     "regiao": 2,
     "populacao": 21092,
+    "populacao2026": 21475,
     "jovens": 2088,
     "area": 1392.464,
     "lojas": [
@@ -2345,6 +2464,7 @@
     ],
     "regiao": 0,
     "populacao": 30599,
+    "populacao2026": 32655,
     "jovens": 3571,
     "area": 1686.765,
     "lojas": []
@@ -2358,6 +2478,7 @@
     ],
     "regiao": 4,
     "populacao": 65418,
+    "populacao2026": 63393,
     "jovens": 5945,
     "area": 84212.903,
     "lojas": [
@@ -2387,6 +2508,7 @@
     ],
     "regiao": 0,
     "populacao": 14894,
+    "populacao2026": 15439,
     "jovens": 1279,
     "area": 479.441,
     "lojas": []
@@ -2400,6 +2522,7 @@
     ],
     "regiao": 0,
     "populacao": 24255,
+    "populacao2026": 24882,
     "jovens": 2112,
     "area": 3168.384,
     "lojas": []
@@ -2413,6 +2536,7 @@
     ],
     "regiao": 0,
     "populacao": 4430,
+    "populacao2026": 4432,
     "jovens": 404,
     "area": 195.918,
     "lojas": []
@@ -2426,6 +2550,7 @@
     ],
     "regiao": 0,
     "populacao": 20689,
+    "populacao2026": 21505,
     "jovens": 1899,
     "area": 668.434,
     "lojas": []
@@ -2439,6 +2564,7 @@
     ],
     "regiao": 0,
     "populacao": 13664,
+    "populacao2026": 14338,
     "jovens": 1368,
     "area": 1279.889,
     "lojas": []
@@ -2452,6 +2578,7 @@
     ],
     "regiao": 5,
     "populacao": 52894,
+    "populacao2026": 56135,
     "jovens": 5018,
     "area": 1094.564,
     "lojas": [
@@ -2476,6 +2603,7 @@
     ],
     "regiao": 0,
     "populacao": 25643,
+    "populacao2026": 27853,
     "jovens": 2650,
     "area": 1632.251,
     "lojas": []
@@ -2489,6 +2617,7 @@
     ],
     "regiao": 0,
     "populacao": 5847,
+    "populacao2026": 6261,
     "jovens": 560,
     "area": 1298.19,
     "lojas": []
@@ -2502,6 +2631,7 @@
     ],
     "regiao": 0,
     "populacao": 22576,
+    "populacao2026": 25517,
     "jovens": 2316,
     "area": 14419.916,
     "lojas": []
@@ -2515,6 +2645,7 @@
     ],
     "regiao": 1,
     "populacao": 24204,
+    "populacao2026": 25409,
     "jovens": 2172,
     "area": 2857.349,
     "lojas": [
@@ -2534,6 +2665,7 @@
     ],
     "regiao": 6,
     "populacao": 72493,
+    "populacao2026": 75062,
     "jovens": 7375,
     "area": 4430.477,
     "lojas": [
@@ -2553,6 +2685,7 @@
     ],
     "regiao": 0,
     "populacao": 10400,
+    "populacao2026": 10858,
     "jovens": 927,
     "area": 204.97,
     "lojas": []
@@ -2566,6 +2699,7 @@
     ],
     "regiao": 3,
     "populacao": 18782,
+    "populacao2026": 19912,
     "jovens": 1691,
     "area": 1895.883,
     "lojas": [
@@ -2585,6 +2719,7 @@
     ],
     "regiao": 6,
     "populacao": 67585,
+    "populacao2026": 73762,
     "jovens": 6678,
     "area": 5145.361,
     "lojas": [
@@ -2604,6 +2739,7 @@
     ],
     "regiao": 0,
     "populacao": 28595,
+    "populacao2026": 30612,
     "jovens": 2826,
     "area": 868.025,
     "lojas": []
@@ -2617,6 +2753,7 @@
     ],
     "regiao": 3,
     "populacao": 15242,
+    "populacao2026": 15484,
     "jovens": 1412,
     "area": 11991.085,
     "lojas": [
@@ -2636,6 +2773,7 @@
     ],
     "regiao": 4,
     "populacao": 39550,
+    "populacao2026": 43270,
     "jovens": 3260,
     "area": 2512.594,
     "lojas": [
@@ -2655,6 +2793,7 @@
     ],
     "regiao": 2,
     "populacao": 91306,
+    "populacao2026": 96004,
     "jovens": 8379,
     "area": 2084.289,
     "lojas": [
@@ -2679,6 +2818,7 @@
     ],
     "regiao": 6,
     "populacao": 37972,
+    "populacao2026": 39153,
     "jovens": 2887,
     "area": 5088.468,
     "lojas": [
@@ -2698,6 +2838,7 @@
     ],
     "regiao": 3,
     "populacao": 43558,
+    "populacao2026": 45984,
     "jovens": 4072,
     "area": 10791.406,
     "lojas": [
@@ -2717,6 +2858,7 @@
     ],
     "regiao": 0,
     "populacao": 50832,
+    "populacao2026": 54309,
     "jovens": 4366,
     "area": 401.589,
     "lojas": []
@@ -2730,6 +2872,7 @@
     ],
     "regiao": 0,
     "populacao": 58692,
+    "populacao2026": 62398,
     "jovens": 6855,
     "area": 4972.897,
     "lojas": []
@@ -2743,6 +2886,7 @@
     ],
     "regiao": 0,
     "populacao": 15607,
+    "populacao2026": 16686,
     "jovens": 1514,
     "area": 3089.537,
     "lojas": []
@@ -2756,6 +2900,7 @@
     ],
     "regiao": 4,
     "populacao": 52893,
+    "populacao2026": 58508,
     "jovens": 4397,
     "area": 3779.348,
     "lojas": [
@@ -2781,6 +2926,7 @@
     ],
     "regiao": 3,
     "populacao": null,
+    "populacao2026": null,
     "jovens": null,
     "area": null,
     "lojas": [
@@ -2801,6 +2947,7 @@
     ],
     "regiao": 3,
     "populacao": null,
+    "populacao2026": null,
     "jovens": null,
     "area": null,
     "lojas": [

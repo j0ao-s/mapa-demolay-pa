@@ -30,7 +30,7 @@ const reveal = new IntersectionObserver(entries => {
 });
 async function loadData(dataset,...extra){
   return Promise.all([dataset,'para','contexto',...extra].map(async name=>{
-    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=5':name==='expansao'?'?v=7':''));
+    const response=await fetch('dados/'+name+'.json'+(name==='unidades'?'?v=5':name==='expansao'?'?v=8':''));
     if(!response.ok)throw new Error(response.statusText);
     return response.json();
   }));
